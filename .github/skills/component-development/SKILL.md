@@ -25,8 +25,10 @@ Use when creating or changing an exported component or its public properties.
    focus, disabled/invalid/loading states, and caller composition.
    Keep request state and localized copy in the consumer; follow the
    [asynchronous feedback contract](../../../docs/design/ASYNC_FEEDBACK.md).
-   Use structured skeletons for predictable content, and keep placeholder
-   rows decorative rather than exposing fake options or actions.
+   Apply skeleton-loading-first to asynchronous content: require contextual
+   placeholders unless another representation is explicitly justified.
+   Keep placeholder rows decorative rather than exposing fake options or
+   actions; page examples define loading, refresh, success, empty and error.
 5. Use semantic CSS tokens and CSS Modules. Keep source comments to meaningful
    JSDoc/TSDoc for public declarations and properties only.
    Reserve leading and trailing action slots, prevent state-driven layout

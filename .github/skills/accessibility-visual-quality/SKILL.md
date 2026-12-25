@@ -30,6 +30,8 @@ responsive behavior, or theme presentation.
    contrast in light, dark, system, and custom-brand themes. Loading skeletons
    need a localized busy status, must not create fake selectable controls, and
    must preserve known headings and cached content.
+   Require a contextual skeleton for new asynchronous content unless another
+   representation is explicitly justified; inspect it against loaded geometry.
    Follow the [responsive policy](../../../docs/design/RESPONSIVE_COMPONENTS.md)
    when recording actual viewport and nested-container evidence.
 5. Add focused unit tests for observable semantics and state transitions.

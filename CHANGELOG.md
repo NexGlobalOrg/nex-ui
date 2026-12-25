@@ -25,6 +25,8 @@
   standalone loading messages. A shared, opt-in opacity reveal supports local
   content replacements as well as table bodies, without delaying data or
   adding wrappers. The reveal respects reduced and disabled motion.
+- Established skeleton-loading-first guidance for new asynchronous content,
+  with explicit exceptions for operations better represented by progress.
 - Added explicit pending feedback for `CommandSearch` retries while preserving
   the error message and returning focus to the search input.
   Select and MultiSelect now show a decorative spinner in their existing

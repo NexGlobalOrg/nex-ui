@@ -4,6 +4,19 @@ Nex UI owns generic visual and accessibility primitives. Consuming applications
 own request state, retry policy, cancellation, business transitions, and
 localized operation copy.
 
+## Skeleton loading first
+
+Every new asynchronous content component requires a contextual skeleton
+unless the operation explicitly justifies another representation. Consumers
+define initial loading, background refresh, success, empty and error states
+for every new page. An unfinished loading experience prevents feature
+completion. Use action-level feedback for submissions and measured progress for
+transfers; do not fabricate percentages or delay results.
+
+Skeleton geometry, responsiveness, theme contrast and visual transitions
+require manual inspection. Static rules and unit tests cannot establish that a
+placeholder faithfully matches its rendered content.
+
 ## Component contracts
 
 - Use `Button.loading` and `IconButton.loading` for an action that is currently

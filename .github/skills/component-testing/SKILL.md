@@ -20,6 +20,8 @@ Use for unit tests, interaction behavior, coverage, or accessible semantics.
    For loading APIs, cover pending labels, disabled actions, decorative
    indicators, non-interactive skeleton layouts, determinate versus
    indeterminate progress, and reduced motion.
+   Check initial, refresh, success, empty and error states for page examples;
+   justify content-loading exceptions rather than defaulting to a spinner.
 3. Keep test inputs, motion preference, theme, and content deterministic.
    Cover light, dark, system, and custom-brand behavior when observable through
    the component contract.

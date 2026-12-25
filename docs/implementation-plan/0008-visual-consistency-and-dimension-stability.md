@@ -263,6 +263,9 @@ Visual measurements and the full catalog audit remain pending.
 
 ## 36. Implementation Progress
 
+- 2026-12-25: Established skeleton-loading-first in component and
+  accessibility guidance, retaining justified action and progress exceptions.
+  Product-wide visual inspection remains open.
 - 2026-12-24: Began source investigation and recorded verified initial causes.
 - Implemented shared fixes and passed Nex UI's full quality pipeline.
 - Opened the gallery and verified SearchInput clear returns focus and the

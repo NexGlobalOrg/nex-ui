@@ -72,6 +72,10 @@
   `LoadingState` for unstructured work. Keep labels and request lifecycles in
   consumers; placeholder rows must never act or navigate, and cached content
   remains visible during background refresh.
+- Apply skeleton-loading-first to new asynchronous content: use contextual
+  placeholders unless a different representation is explicitly justified.
+  New page examples define initial loading, refresh, success, empty and error
+  states; incomplete loading behavior prevents feature completion.
 - CI installs from the frozen lockfile and runs unit-only `pnpm quality`.
   Hooks must propagate failures; pre-push runs the full suite. Do not publish
   or deploy without authorization.
