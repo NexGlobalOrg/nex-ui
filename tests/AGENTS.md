@@ -4,7 +4,7 @@
   implementation details.
 - Do not skip tests, relax coverage thresholds, or conceal failures.
 - Keep component, theme, source-scanner, and architecture tests focused.
-- Use browser tests for real CSS, responsive behavior, accessibility, and
-  screenshot verification.
-- Keep browser viewport, theme, data and motion deterministic; run axe in
-  both themes and inspect screenshots before accepting baselines.
+- Use isolated Vitest/jsdom unit tests for public behavior and accessible
+  semantics. Do not add browser, integration, visual, screenshot, or E2E suites.
+- Review rendered viewport, theme, motion, and accessibility behavior
+  manually; unit tests do not establish browser geometry.

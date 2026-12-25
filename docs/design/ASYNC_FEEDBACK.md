@@ -9,11 +9,42 @@ localized operation copy.
 - Use `Button.loading` and `IconButton.loading` for an action that is currently
   pending. The native control stays disabled and busy; `loadingLabel` gives the
   pending operation a localized status without replacing its accessible name.
+  A regular button keeps its label group centered with the spinner inline;
+  `IconButton` replaces its decorative glyph with one centered spinner.
 - Use `LoadingState` for a standalone pending message. Its label is required
   and supplied by the consumer.
-- Use `Skeleton` only when the corresponding content is not yet available.
+- Use `SkeletonText`, `SkeletonList`, `SkeletonGrid`, or `SkeletonTable` when
+  the structure of the pending content is predictable. Use `SkeletonRegion`
+  when a consumer composes a different content shape. Their localized labels
+  remain consumer-owned, and placeholder geometry is never interactive.
+  Their live status is outside the busy region so `aria-busy` does not defer
+  the status itself. Multi-select follows the same separation, and a standalone
+  `LoadingState` does not mark its own live message as busy.
+- `CommandSearch` can preserve its error message while an explicit retry is
+  pending. The consumer supplies `retrying` and a localized
+  `retryLoadingLabel`; the retry action is disabled and focus returns to the
+  search input.
   Keep previously loaded content visible during background refresh instead of
   replacing it with placeholders.
+- `DataTable` keeps its real column headers and sort controls mounted while
+  unavailable rows are replaced with decorative skeletons. This preserves
+  keyboard focus; the caller must keep query state and displayed rows aligned.
+  `animateBodyOnMount` optionally fades a newly mounted row body with the
+  shared entry token; reduced and disabled motion omit that animation. Data
+  and interactions never wait for the transition. The loading status remains
+  outside the busy table region.
+- `nexMotionReveal` offers the same optional entry for another newly mounted
+  data region without an extra wrapper or delayed state update.
+- Use the `Skeleton` primitive for a single decorative shape. It provides
+  geometry, theme colors, and reduced-motion behavior but does not announce
+  loading or own the surrounding layout.
+- Card padding belongs to the composition; mirror the loaded layout rather
+  than padding every skeleton shape. `SkeletonTable` provides a focusable
+  scrolling region; use its column sizing properties and the corresponding
+  `DataTable` column properties to preserve intended proportions.
+- Use structured skeleton rows instead of spinners for search results and
+  asynchronously populated options. Keep loading messages outside selectable
+  options so keyboard navigation cannot mistake placeholders for results.
 - Use `ProgressBar` without a value for indeterminate work. Use determinate
   progress components only when a measured value exists; do not fabricate
   percentages or imply completion.

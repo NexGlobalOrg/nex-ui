@@ -28,5 +28,30 @@ describe("IconButton", () => {
     expect(
       screen.getByRole("button", { name: "Close" }).querySelector("svg"),
     ).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("button", { name: "Close" })
+        .querySelector("[data-loading-indicator]"),
+    ).toBeInTheDocument();
+  });
+
+  it("preserves the controlled pressed state for selectable icon actions", () => {
+    render(<IconButton aria-pressed icon="bell" label="Notifications" />);
+
+    expect(
+      screen.getByRole("button", { name: "Notifications" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("replaces a non-icon-sized action glyph with its centered spinner", () => {
+    render(<IconButton icon="search" label="Search" loading size="md" />);
+
+    const button = screen.getByRole("button", { name: "Search" });
+
+    expect(button.className).toContain("_iconButton_");
+    expect(
+      button.querySelector("[data-loading-indicator]"),
+    ).toBeInTheDocument();
+    expect(button.querySelector("svg")).toBeInTheDocument();
   });
 });

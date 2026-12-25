@@ -22,9 +22,14 @@ export default defineConfig({
   build: {
     emptyOutDir: false,
     lib: {
-      entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      entry: {
+        index: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+        "theme-tokens": fileURLToPath(
+          new URL("./src/themes/theme-tokens.ts", import.meta.url),
+        ),
+      },
       formats: ["es"],
-      fileName: "index",
+      fileName: (_format, entryName) => `${entryName}.js`,
       cssFileName: "styles",
     },
     cssCodeSplit: false,

@@ -1,4 +1,8 @@
-/** @type {import('dependency-cruiser').IConfiguration} */
+/**
+ * Enforces dependency boundaries for the Nex UI source tree.
+ *
+ * @type {import('dependency-cruiser').IConfiguration}
+ */
 module.exports = {
   forbidden: [
     {
@@ -35,6 +39,16 @@ module.exports = {
       },
       to: {
         path: "node_modules/lucide-react/",
+      },
+    },
+    {
+      name: "floating-ui-only-in-floating-ui-adapter",
+      severity: "error",
+      from: {
+        pathNot: "^src/adapters/floating-ui-adapter[.]tsx$",
+      },
+      to: {
+        path: "node_modules/@floating-ui/",
       },
     },
   ],

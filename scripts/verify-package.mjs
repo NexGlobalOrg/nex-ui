@@ -113,6 +113,13 @@ async function verifyPackage() {
   }
 }
 
+/**
+ * Confirms package exports expose the supported runtime and type entry points.
+ *
+ * @param packageJson - Parsed package manifest being verified.
+ * @returns No value; throws when required exports or peers are missing.
+ * @throws {Error} When required exports or peer dependencies are missing.
+ */
 function validateExportMap(packageJson) {
   const rootExport = packageJson.exports?.["."];
   const stylesheetExport = packageJson.exports?.["./styles.css"];

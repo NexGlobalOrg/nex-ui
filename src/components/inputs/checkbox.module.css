@@ -1,0 +1,185 @@
+.root {
+  display: grid;
+  min-width: 1.25rem;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: var(--nex-space-1) var(--nex-space-2);
+  color: var(--nex-color-text-primary);
+}
+
+.group {
+  display: grid;
+  min-width: 0;
+  gap: var(--nex-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--nex-color-text-primary);
+}
+
+.groupLegend {
+  margin-block-end: var(--nex-space-2);
+  font-size: var(--nex-font-size-sm);
+  font-weight: var(--nex-font-weight-semibold);
+}
+
+.groupOptions {
+  display: grid;
+  gap: var(--nex-space-2);
+}
+
+.groupDescription {
+  margin: 0;
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-xs);
+}
+
+.groupError {
+  color: var(--nex-color-danger);
+  font-size: var(--nex-font-size-xs);
+}
+
+.control {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--nex-space-2);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  z-index: 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.indicator {
+  position: relative;
+  display: inline-grid;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 1.125rem;
+  grid-column: 1;
+  place-items: center;
+  border: var(--nex-border-width) solid var(--nex-color-input-border);
+  border-radius: var(--nex-radius-sm);
+  background-color: var(--nex-color-input-background);
+  transition:
+    border-color var(--nex-motion-fast) var(--nex-motion-ease),
+    background-color var(--nex-motion-fast) var(--nex-motion-ease),
+    box-shadow var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+:where(.root:not([data-disabled]) .control:hover) .indicator {
+  border-color: var(--nex-color-accent);
+}
+
+.input:focus-visible + .indicator {
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-focus-offset);
+}
+
+.input:checked + .indicator,
+.input:indeterminate + .indicator {
+  border-color: var(--nex-color-accent);
+  background-color: var(--nex-color-accent);
+}
+
+.input:checked + .indicator::after {
+  width: 0.3rem;
+  height: 0.55rem;
+  border: solid var(--nex-color-accent-foreground);
+  border-width: 0 0.12rem 0.12rem 0;
+  content: "";
+  transform: translateY(-0.04rem) rotate(45deg);
+}
+
+.input:indeterminate + .indicator::after {
+  width: 0.55rem;
+  height: 0.12rem;
+  border-radius: 999px;
+  background-color: var(--nex-color-accent-foreground);
+  content: "";
+}
+
+.root[data-invalid] .indicator {
+  border-color: var(--nex-color-danger);
+}
+
+.root[data-disabled] {
+  color: var(--nex-color-text-disabled);
+}
+
+.root[data-disabled] .control {
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .indicator {
+  background-color: var(--nex-color-surface-muted);
+}
+
+.labelText {
+  grid-column: 2;
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-normal);
+}
+
+.description {
+  grid-column: 2;
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-xs);
+}
+
+.error {
+  grid-column: 2;
+  color: var(--nex-color-danger);
+  font-size: var(--nex-font-size-xs);
+}
+
+.root[data-loading] .indicator::after {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 0.12rem solid var(--nex-color-text-disabled);
+  border-top-color: var(--nex-color-accent);
+  border-radius: 50%;
+  content: "";
+  animation: checkbox-spin var(--nex-motion-loading)
+    var(--nex-motion-ease-linear) infinite;
+}
+
+@keyframes checkbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator,
+  .root[data-loading] .indicator::after {
+    animation-duration: 0ms;
+    transition-duration: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .indicator {
+    border-color: CanvasText;
+  }
+
+  .input:checked + .indicator,
+  .input:indeterminate + .indicator {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .input:checked + .indicator::after,
+  .input:indeterminate + .indicator::after {
+    border-color: HighlightText;
+    background-color: HighlightText;
+  }
+}

@@ -10,16 +10,16 @@ and Husky hook source eligible for version control.
 ## Generated files and package distribution
 
 Ignore installed dependencies, local package-manager state, TypeScript build
-metadata, the generated root `dist/`, coverage, and Playwright reports.
+metadata and the generated root `dist/`.
 Preserve `package.json`, `pnpm-lock.yaml`, and `pnpm-workspace.yaml` for
 reproducible installs.
 
 The package manifest's `files` allowlist controls npm tarball contents;
 `.gitignore` controls Git tracking and is not a substitute for package
 verification. Keep source, public interfaces, design tokens, themes, styles,
-component tests, Storybook source, and release documentation. Preserve visual
-regression baselines under `tests/e2e/*-snapshots/`; never add broad image or
-snapshot exclusions.
+component tests, Storybook source, and release documentation. Keep manual
+screenshots and Storybook assets only where they support documentation or
+manual preview; do not add automated visual baselines or snapshot suites.
 
 ## Environment and credentials
 

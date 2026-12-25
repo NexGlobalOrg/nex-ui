@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
+import { parse as parseYaml } from "yaml";
 
 const externalDirectories = new Set([
   ".git",
@@ -21,7 +22,6 @@ const generatedDirectories = new Set([
   "dist",
   "generated",
   "graphify-out",
-  "playwright-report",
   "storybook-static",
   "test-results",
 ]);
@@ -43,8 +43,9 @@ const requiredDocumentation = [
   "docs/distribution/PACKAGE_BUILD.md",
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
-  "skills/README.md",
-  "skills/SKILL_ACTIVATION.md",
+  ".github/skills/README.md",
+  ".github/skills/SKILL_ACTIVATION.md",
+  "docs/engineering/AGENT_ECOSYSTEM.md",
 ];
 const requiredSkillSections = [
   "## Activation",
@@ -66,12 +67,15 @@ const skillMetadataPattern = /^---\s*\n([\s\S]*?)\n---/;
  */
 export async function inspectGovernance(rootDirectory) {
   const findings = [];
-  const entries = await findGovernanceFiles(rootDirectory, rootDirectory);
+  const entries = await findProjectEntries(rootDirectory, rootDirectory);
   const agentEntries = entries.filter(({ path }) =>
     /(^|[/\\])agents\.md$/i.test(path),
   );
   const skillFiles = entries
     .filter(({ path, generated }) => !generated && path.endsWith("SKILL.md"))
+    .map(({ path }) => path);
+  const customAgentFiles = entries
+    .filter(({ path, generated }) => !generated && path.endsWith(".agent.md"))
     .map(({ path }) => path);
   let config;
   try {
@@ -108,6 +112,12 @@ export async function inspectGovernance(rootDirectory) {
       ? config.specialized
       : {};
   const requiredBoundaries = new Set(["."]);
+  /**
+   * Checks whether a registry path is a safe, non-root relative directory.
+   *
+   * @param path - Registry path to validate.
+   * @returns Whether the path is a safe relative directory.
+   */
   const isValidBoundary = (path) =>
     typeof path === "string" &&
     path !== "." &&
@@ -203,6 +213,7 @@ export async function inspectGovernance(rootDirectory) {
       .filter((entry) => !entry.generated)
       .map((entry) => entry.path),
     ...skillFiles,
+    ...customAgentFiles,
   ]) {
     const source = await readFile(fileName, "utf8");
     const lineCount =
@@ -233,12 +244,17 @@ export async function inspectGovernance(rootDirectory) {
         continue;
       }
       if (!cleanTarget) continue;
-      const candidates = cleanTarget.startsWith(".")
-        ? [resolve(dirname(fileName), cleanTarget)]
-        : [
-            resolve(rootDirectory, cleanTarget),
-            resolve(dirname(fileName), cleanTarget),
-          ];
+      let referenceBases;
+      if (cleanTarget.startsWith(".github/")) {
+        referenceBases = [rootDirectory];
+      } else if (cleanTarget.startsWith(".")) {
+        referenceBases = [dirname(fileName)];
+      } else {
+        referenceBases = [rootDirectory, dirname(fileName)];
+      }
+      const candidates = referenceBases.map((base) =>
+        resolve(base, cleanTarget),
+      );
       const valid = await Promise.all(candidates.map(fileExists));
       if (!valid.some(Boolean)) {
         findings.push(
@@ -253,6 +269,18 @@ export async function inspectGovernance(rootDirectory) {
   for (const fileName of skillFiles) {
     const source = await readFile(fileName, "utf8");
     const relativeFileName = relative(rootDirectory, fileName);
+    const skillPath = relativeFileName.split(sep);
+    if (
+      skillPath.length !== 4 ||
+      skillPath[0] !== ".github" ||
+      skillPath[1] !== "skills" ||
+      skillPath[3] !== "SKILL.md"
+    ) {
+      findings.push(
+        `${relativeFileName}: skills must be under .github/skills.`,
+      );
+      continue;
+    }
     const metadata = source.match(skillMetadataPattern)?.[1];
     const name = metadata?.match(/^name:\s*([^\r\n]+)$/m)?.[1]?.trim();
     const description = metadata
@@ -266,7 +294,7 @@ export async function inspectGovernance(rootDirectory) {
       continue;
     }
 
-    if (name !== relativeFileName.split("/").at(-2)) {
+    if (name !== skillPath[2]) {
       findings.push(`${relativeFileName} name must match its directory.`);
     }
 
@@ -281,8 +309,8 @@ export async function inspectGovernance(rootDirectory) {
     const catalogEntry = `./${name}/SKILL.md`;
 
     for (const catalogPath of [
-      "skills/README.md",
-      "skills/SKILL_ACTIVATION.md",
+      ".github/skills/README.md",
+      ".github/skills/SKILL_ACTIVATION.md",
     ]) {
       const catalog = await readFile(
         join(rootDirectory, catalogPath),
@@ -298,6 +326,15 @@ export async function inspectGovernance(rootDirectory) {
   if (skillNames.size === 0) {
     findings.push("At least one operational skill is required.");
   }
+
+  findings.push(
+    ...(await validateAgentSystem(
+      rootDirectory,
+      config.agentSystem,
+      entries,
+      skillNames,
+    )),
+  );
 
   const rootAgentPath = join(rootDirectory, "AGENTS.md");
   const rootAgent = await readFile(rootAgentPath, "utf8").catch(() => "");
@@ -336,6 +373,7 @@ export async function inspectGovernance(rootDirectory) {
   }
 
   const qualityCommand = packageJson.scripts?.quality ?? "";
+  const qualitySteps = qualityCommand.split("&&").map((step) => step.trim());
 
   for (const mandatoryCheck of [
     "check:source-comments",
@@ -344,22 +382,386 @@ export async function inspectGovernance(rootDirectory) {
     "lint:styles",
     "check:theme",
     "lint:architecture",
-    "test",
-    "test:e2e",
+    "test:coverage",
     "docs:check",
     "format:check",
     "build",
     "package:verify",
     "verify:consumer",
   ]) {
-    if (!qualityCommand.includes(mandatoryCheck)) {
+    if (!qualitySteps.includes(`pnpm ${mandatoryCheck}`)) {
       findings.push(`Canonical quality command omits ${mandatoryCheck}.`);
+    }
+  }
+  if (
+    /(?:^|\s)(?:test:e2e|e2e|integration|browser|playwright|cypress|puppeteer|selenium)(?:$|\s)/i.test(
+      qualityCommand,
+    )
+  ) {
+    findings.push(
+      "Canonical quality command must remain unit-only and omit E2E, integration, browser, and visual automation.",
+    );
+  }
+
+  const prohibitedDependencies = [
+    "@axe-core/playwright",
+    "@playwright/test",
+    "playwright",
+    "playwright-core",
+    "cypress",
+    "puppeteer",
+    "selenium",
+  ];
+  for (const section of [
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+  ]) {
+    const dependencies = packageJson[section] ?? {};
+    for (const dependency of Object.keys(dependencies)) {
+      if (
+        prohibitedDependencies.some((name) =>
+          dependency.toLowerCase().includes(name),
+        )
+      ) {
+        findings.push(
+          `Unit-only policy forbids testing dependency ${dependency}.`,
+        );
+      }
+    }
+  }
+
+  for (const scriptName of Object.keys(packageJson.scripts ?? {})) {
+    if (/(?:^|:)e2e(?:$|:)|integration|browser|visual/i.test(scriptName)) {
+      findings.push(`Unit-only policy forbids testing script ${scriptName}.`);
+    }
+  }
+
+  for (const { path, generated } of entries) {
+    const relativePath = relative(rootDirectory, path).replaceAll(sep, "/");
+    const isTestingArtifact =
+      relativePath === "test-results" || relativePath === "playwright-report";
+    if (generated && !isTestingArtifact) continue;
+    if (
+      /^(?:playwright|cypress|wdio)\.config\./.test(relativePath) ||
+      /^(?:e2e|integration|cypress)(?:\/|$)/i.test(relativePath) ||
+      /(?:^|\/)(?:__e2e__|__integration__|integration-tests)(?:\/|$)/i.test(
+        relativePath,
+      ) ||
+      /(?:^|\/)(?:tests?|__tests__)\/(?:e2e|integration)(?:\/|$)/i.test(
+        relativePath,
+      ) ||
+      /(?:^|\/)[^/]+\.(?:e2e|integration)\.(?:test|spec)\.[cm]?[jt]sx?$/i.test(
+        relativePath,
+      ) ||
+      isTestingArtifact
+    ) {
+      findings.push(
+        `Unit-only policy forbids testing-exclusive infrastructure: ${relativePath}.`,
+      );
     }
   }
 
   return findings;
 }
 
+/**
+ * Validates custom-agent discovery, frontmatter, capabilities, and skill ownership.
+ *
+ * @param rootDirectory - Package root used to resolve registered paths.
+ * @param agentSystem - Agent-system registry from `agents.config.json`.
+ * @param entries - Discovered governance files and their generated status.
+ * @param skillNames - Skill identifiers validated from their canonical files.
+ * @returns Actionable findings for missing, orphaned, or invalid agent profiles.
+ */
+async function validateAgentSystem(
+  rootDirectory,
+  agentSystem,
+  entries,
+  skillNames,
+) {
+  const findings = [];
+  if (!agentSystem || typeof agentSystem !== "object") {
+    return ["agents.config.json must define an agentSystem registry."];
+  }
+
+  const {
+    agentsDirectory,
+    skillsDirectory,
+    inventory,
+    maxDefinitionLines,
+    requiredSections,
+    allowedTools,
+    readOnlyAgents,
+    agents,
+    capabilities,
+  } = agentSystem;
+
+  if (agentsDirectory !== ".github/agents") {
+    findings.push("agentSystem.agentsDirectory must use .github/agents.");
+  }
+  if (agentSystem.harness !== "vscode-copilot") {
+    findings.push(
+      "agentSystem.harness must identify vscode-copilot discovery.",
+    );
+  }
+  if (skillsDirectory !== ".github/skills") {
+    findings.push("agentSystem.skillsDirectory must use .github/skills.");
+  }
+  const resolvedInventory =
+    typeof inventory === "string" ? resolve(rootDirectory, inventory) : "";
+  const inventoryRelativePath =
+    resolvedInventory === "" ? "" : relative(rootDirectory, resolvedInventory);
+  const inventoryPathIsSafe =
+    typeof inventory === "string" &&
+    !isAbsolute(inventory) &&
+    inventoryRelativePath !== ".." &&
+    !inventoryRelativePath.startsWith(`..${sep}`);
+  if (!inventoryPathIsSafe || !(await fileExists(resolvedInventory))) {
+    findings.push(
+      "agentSystem.inventory must reference an existing ecosystem inventory.",
+    );
+  }
+  if (
+    !Number.isInteger(maxDefinitionLines) ||
+    maxDefinitionLines <= 0 ||
+    maxDefinitionLines > 200
+  ) {
+    findings.push("agentSystem.maxDefinitionLines must be between 1 and 200.");
+  }
+  if (!Array.isArray(requiredSections) || requiredSections.length === 0) {
+    findings.push(
+      "agentSystem.requiredSections must list required profile sections.",
+    );
+  }
+  if (
+    !Array.isArray(allowedTools) ||
+    allowedTools.length === 0 ||
+    allowedTools.some((tool) => typeof tool !== "string" || tool.trim() === "")
+  ) {
+    findings.push("agentSystem.allowedTools must list supported tool names.");
+  }
+  if (!Array.isArray(agents) || agents.length === 0) {
+    findings.push("agentSystem.agents must list registered profile names.");
+  }
+  if (
+    !Array.isArray(readOnlyAgents) ||
+    readOnlyAgents.some((name) => typeof name !== "string")
+  ) {
+    findings.push(
+      "agentSystem.readOnlyAgents must list read-only profile names.",
+    );
+  }
+  if (!Array.isArray(capabilities) || capabilities.length === 0) {
+    findings.push(
+      "agentSystem.capabilities must assign implemented capabilities to owners.",
+    );
+  }
+
+  const agentNames = Array.isArray(agents) ? agents : [];
+  const registeredNames = new Set();
+  for (const name of agentNames) {
+    if (typeof name !== "string" || !/^[a-z0-9-]+$/.test(name)) {
+      findings.push(`Invalid agentSystem agent name: ${String(name)}.`);
+    } else if (registeredNames.has(name)) {
+      findings.push(`Agent ${name} is registered more than once.`);
+    } else {
+      registeredNames.add(name);
+    }
+  }
+  for (const name of Array.isArray(readOnlyAgents) ? readOnlyAgents : []) {
+    if (!registeredNames.has(name)) {
+      findings.push(`Read-only agent ${String(name)} is not registered.`);
+    }
+  }
+
+  const capabilityIds = new Set();
+  const capabilityOwners = new Set();
+  for (const capability of Array.isArray(capabilities) ? capabilities : []) {
+    if (!capability || typeof capability !== "object") {
+      findings.push("Every agent capability must be an object.");
+      continue;
+    }
+    const { id, owner, status } = capability;
+    if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) {
+      findings.push("Every agent capability must have a kebab-case id.");
+    } else if (capabilityIds.has(id)) {
+      findings.push(`Capability ${id} is registered more than once.`);
+    } else {
+      capabilityIds.add(id);
+    }
+    if (!registeredNames.has(owner)) {
+      findings.push(`Capability ${String(id)} has no registered agent owner.`);
+    } else {
+      capabilityOwners.add(owner);
+    }
+    if (status !== "implemented" && status !== "planned") {
+      findings.push(`Capability ${String(id)} must be implemented or planned.`);
+    }
+  }
+  for (const name of registeredNames) {
+    if (!capabilityOwners.has(name)) {
+      findings.push(`Agent ${name} has no owned capability.`);
+    }
+  }
+
+  const agentFiles = entries
+    .filter(
+      ({ path, generated }) =>
+        !generated &&
+        relative(rootDirectory, path).startsWith(".github/agents/") &&
+        path.endsWith(".agent.md"),
+    )
+    .map(({ path }) => path);
+  const misplacedAgentFiles = entries
+    .filter(
+      ({ path, generated }) =>
+        !generated &&
+        path.endsWith(".agent.md") &&
+        !relative(rootDirectory, path).startsWith(".github/agents/"),
+    )
+    .map(({ path }) => relative(rootDirectory, path));
+  for (const relativePath of misplacedAgentFiles) {
+    findings.push(`${relativePath} must be stored under .github/agents/.`);
+  }
+  const discoveredNames = new Set();
+  const displayNames = new Set();
+
+  for (const fileName of agentFiles) {
+    const relativePath = relative(rootDirectory, fileName);
+    const profileName = relativePath
+      .slice(`${agentsDirectory}/`.length)
+      .replace(/\.agent\.md$/, "");
+
+    if (!registeredNames.has(profileName)) {
+      findings.push(`${relativePath} is not registered in agentSystem.agents.`);
+    }
+    discoveredNames.add(profileName);
+
+    const source = await readFile(fileName, "utf8");
+    const lineCount =
+      source === ""
+        ? 0
+        : source.split(/\r\n|\n|\r/).length -
+          (/\r\n$|[\r\n]$/.test(source) ? 1 : 0);
+    if (
+      Number.isInteger(maxDefinitionLines) &&
+      lineCount > maxDefinitionLines
+    ) {
+      findings.push(
+        `${relativePath} exceeds the ${maxDefinitionLines}-line agent definition limit.`,
+      );
+    }
+
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    if (frontmatter === null) {
+      findings.push(`${relativePath} is missing YAML frontmatter.`);
+      continue;
+    }
+
+    let metadata;
+    try {
+      metadata = parseYaml(frontmatter[1]);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      findings.push(`${relativePath} has invalid YAML frontmatter: ${detail}`);
+      continue;
+    }
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+      findings.push(`${relativePath} frontmatter must be a YAML mapping.`);
+      continue;
+    }
+
+    if (typeof metadata.name !== "string" || metadata.name.trim() === "") {
+      findings.push(`${relativePath} must declare a non-empty agent name.`);
+    } else if (displayNames.has(metadata.name)) {
+      findings.push(`Agent display name "${metadata.name}" is duplicated.`);
+    } else {
+      displayNames.add(metadata.name);
+    }
+    if (
+      typeof metadata.description !== "string" ||
+      metadata.description.trim() === ""
+    ) {
+      findings.push(
+        `${relativePath} must declare a non-empty agent description.`,
+      );
+    }
+    if (metadata.target !== "github-copilot") {
+      findings.push(`${relativePath} must target github-copilot.`);
+    }
+    if (
+      !Array.isArray(metadata.tools) ||
+      metadata.tools.length === 0 ||
+      metadata.tools.some(
+        (tool) => !Array.isArray(allowedTools) || !allowedTools.includes(tool),
+      )
+    ) {
+      findings.push(
+        `${relativePath} must use tools from agentSystem.allowedTools.`,
+      );
+    }
+    if (
+      readOnlyAgents?.includes(profileName) &&
+      (!Array.isArray(metadata.tools) ||
+        metadata.tools.length !== 2 ||
+        !metadata.tools.includes("read") ||
+        !metadata.tools.includes("search"))
+    ) {
+      findings.push(
+        `${relativePath} is read-only and may use only read and search tools.`,
+      );
+    }
+    if (
+      !Array.isArray(metadata.skills) ||
+      metadata.skills.length === 0 ||
+      metadata.skills.some((skill) => !skillNames.has(skill))
+    ) {
+      findings.push(`${relativePath} must reference existing skills.`);
+    }
+    for (const section of Array.isArray(requiredSections)
+      ? requiredSections
+      : []) {
+      if (typeof section === "string" && !source.includes(section)) {
+        findings.push(`${relativePath} is missing ${section}.`);
+      }
+    }
+  }
+
+  for (const name of registeredNames) {
+    if (!discoveredNames.has(name)) {
+      findings.push(`Registered agent ${name} has no .agent.md definition.`);
+    }
+  }
+
+  if (inventoryPathIsSafe && (await fileExists(resolvedInventory))) {
+    const inventoryContent = await readFile(resolvedInventory, "utf8");
+    for (const name of registeredNames) {
+      if (!inventoryContent.includes(name)) {
+        findings.push(`Agent ecosystem inventory omits ${name}.`);
+      }
+    }
+    for (const capability of Array.isArray(capabilities) ? capabilities : []) {
+      if (
+        typeof capability?.id === "string" &&
+        !inventoryContent.includes(capability.id)
+      ) {
+        findings.push(
+          `Agent ecosystem inventory omits capability ${capability.id}.`,
+        );
+      }
+    }
+  }
+
+  return findings;
+}
+
+/**
+ * Extracts local Markdown references from project instruction text.
+ *
+ * @param source - Markdown or instruction text to inspect.
+ * @returns Referenced Markdown paths, excluding external URLs and anchors.
+ */
 function instructionReferences(source) {
   const references = [];
   for (const match of source.matchAll(
@@ -374,11 +776,15 @@ function instructionReferences(source) {
   return references;
 }
 
-async function findGovernanceFiles(
-  directory,
-  rootDirectory,
-  generated = false,
-) {
+/**
+ * Recursively inventories project paths for governance and test-policy checks.
+ *
+ * @param directory - Directory whose entries are inspected.
+ * @param rootDirectory - Repository root used to identify generated paths.
+ * @param generated - Whether an ancestor is generated output.
+ * @returns Sorted project paths with their generated status.
+ */
+async function findProjectEntries(directory, rootDirectory, generated = false) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nestedFiles = await Promise.all(
     entries
@@ -391,17 +797,11 @@ async function findGovernanceFiles(
           generated ||
           generatedDirectories.has(entry.name) ||
           generatedDirectories.has(relative(rootDirectory, path));
-        return findGovernanceFiles(path, rootDirectory, isGenerated);
+        return findProjectEntries(path, rootDirectory, isGenerated);
       }),
   );
   const localFiles = entries
-    .filter(
-      (entry) =>
-        entry.isFile() &&
-        (/^agents\.md$/i.test(entry.name) ||
-          entry.name === "SKILL.md" ||
-          entry.name === "package.json"),
-    )
+    .filter((entry) => entry.isFile() || entry.isDirectory())
     .map((entry) => ({ path: join(directory, entry.name), generated }));
 
   return [...localFiles, ...nestedFiles.flat()].sort((a, b) =>
@@ -409,6 +809,12 @@ async function findGovernanceFiles(
   );
 }
 
+/**
+ * Checks whether a file can be read, treating missing paths as absent.
+ *
+ * @param fileName - Candidate file path.
+ * @returns Whether the path is a readable file.
+ */
 async function fileExists(fileName) {
   try {
     await readFile(fileName);
@@ -426,6 +832,12 @@ async function fileExists(fileName) {
   }
 }
 
+/**
+ * Checks whether a directory can be enumerated.
+ *
+ * @param path - Candidate directory path.
+ * @returns Whether the directory exists.
+ */
 async function directoryExists(path) {
   try {
     await readdir(path);
@@ -436,6 +848,11 @@ async function directoryExists(path) {
   }
 }
 
+/**
+ * Runs governance validation for the current package directory.
+ *
+ * @returns Zero when governance is complete, otherwise one.
+ */
 async function runCheck() {
   const rootDirectory = process.cwd();
   const findings = await inspectGovernance(rootDirectory);

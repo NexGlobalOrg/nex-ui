@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 
 set -e
+pnpm implementation:validate -- --staged
 pnpm check:source-comments
 pnpm lint
 pnpm typecheck

@@ -1,0 +1,96 @@
+.region {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.srOnly {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.textLines {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: var(--nex-space-2);
+}
+
+.textLine {
+  max-width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--nex-space-4);
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.list {
+  display: grid;
+  gap: var(--nex-space-2);
+}
+
+.listRow {
+  display: flex;
+  min-width: 0;
+  min-height: var(--nex-control-height-lg);
+  align-items: center;
+  gap: var(--nex-space-3);
+}
+
+.listCopy {
+  min-width: 0;
+  flex: 1;
+}
+
+.fixedShape {
+  flex: 0 0 auto;
+}
+
+.tableRegion {
+  overflow-x: auto;
+}
+
+.tableRegion:focus-visible {
+  border-radius: var(--nex-radius-sm);
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-space-1);
+}
+
+.table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--nex-space-3);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border);
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-semibold);
+  text-align: start;
+}
+
+.table td {
+  padding: var(--nex-space-3);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border);
+}
+
+.avatarText {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--nex-space-2);
+}

@@ -1,3 +1,5 @@
 #!/usr/bin/env sh
 
+set -e
 pnpm quality
+pnpm implementation:push-range -- "$1"

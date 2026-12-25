@@ -5,11 +5,15 @@ Nex UI uses Semantic Versioning and publishes
 links the package to the public `GabrielAlmeidaFlores/nex-ui` repository.
 Publication runs only for a published GitHub Release; the workflow reruns
 `pnpm quality` and uses that repository's `GITHUB_TOKEN` with `packages: write`.
+The separate publish job rebuilds and verifies its package on its own runner
+before publishing; it does not reuse the verification job's build directory.
 
 For each release:
 
 1. Update `package.json` and `CHANGELOG.md` intentionally and keep the React
-   peer range compatible.
+   peer range compatible. Keep implementation records and linked changelog
+   entries consistent; the release workflow validates the checked-out
+   traceability documents before quality and tag verification.
 2. Install from the frozen lockfile, run `pnpm audit`, and run `pnpm quality`.
    Resolve all known advisories before publishing.
 3. Review the packed file list, declarations, CSS, bundle size, and isolated

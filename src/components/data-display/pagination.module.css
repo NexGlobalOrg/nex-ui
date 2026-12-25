@@ -1,0 +1,119 @@
+.root {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nex-space-3);
+  container: pagination / inline-size;
+}
+
+.range {
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-xs);
+}
+
+.controls {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: var(--nex-space-3);
+}
+
+.pages {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--nex-space-1);
+}
+
+.desktopPages,
+.tabletPages,
+.mobilePages {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--nex-space-1);
+}
+
+.mobileIndicator {
+  flex: 0 1 auto;
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.pages :where(button) {
+  min-width: var(--nex-control-height-sm);
+}
+
+.currentPage {
+  border: var(--nex-border-width) solid var(--nex-color-border);
+  color: var(--nex-color-primary);
+  font-weight: var(--nex-font-weight-semibold);
+}
+
+.ellipsis {
+  padding: 0 var(--nex-space-1);
+  color: var(--nex-color-text-muted);
+}
+
+.pageSize {
+  width: 7rem;
+  min-width: 7rem;
+}
+
+@container pagination (max-width: 40rem) {
+  .root {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@container pagination (max-width: 28rem) {
+  .pages {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .pageSize {
+    width: 5.75rem;
+    min-width: 5.75rem;
+  }
+
+  .mobileIndicator {
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@container pagination (max-width: 18rem) {
+  .controls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .pages,
+  .mobilePages {
+    width: 100%;
+  }
+
+  .mobilePages {
+    justify-content: space-between;
+  }
+}

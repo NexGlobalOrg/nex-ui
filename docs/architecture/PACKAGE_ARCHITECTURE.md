@@ -25,10 +25,12 @@ cross-repository workspace. See
 
 ## Implemented and planned
 
-Implemented: Button, IconButton, Icon, TextInput, Badge, Card, EmptyState,
-Spinner, Skeleton, LoadingState, ProgressBar, CircularProgress, Popover,
-ThemeProvider, ThemeScope, and ThemeSwitcher.
+Implemented: Button, IconButton, Icon, TextInput, Select, Checkbox,
+CheckboxGroup, RadioGroup, Switch, Badge, Card, EmptyState, Spinner, Skeleton,
+SkeletonText, SkeletonRegion, SkeletonList, SkeletonGrid, SkeletonTable,
+LoadingState, ProgressBar, CircularProgress, Popover, ThemeProvider, ThemeScope,
+and ThemeSwitcher.
 
-Planned according to actual product needs: generic Select/Combobox,
+Planned according to actual product needs: generic Combobox,
 DatePicker/Calendar, DataTable, Toast/Alert, Tabs, and layout primitives.
 NexSignVault's EnvelopeTable and business status mapping remain product-owned.

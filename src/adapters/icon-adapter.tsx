@@ -2,15 +2,19 @@ import {
   Activity,
   AlertCircle,
   ArrowDownToLine,
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ArrowUp,
   Bell,
   Check,
   CheckCheck,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   ChevronsUpDown,
   Clock3,
   CircleHelp,
@@ -48,9 +52,11 @@ export type IconName =
   | "activity"
   | "alert-circle"
   | "arrow-down-to-line"
+  | "arrow-down"
   | "arrow-left"
   | "arrow-right"
   | "arrow-up-right"
+  | "arrow-up"
   | "bell"
   | "check"
   | "check-check"
@@ -58,6 +64,8 @@ export type IconName =
   | "chevron-left"
   | "chevron-right"
   | "chevrons-up-down"
+  | "chevrons-left"
+  | "chevrons-right"
   | "clock-3"
   | "circle-help"
   | "command"
@@ -92,7 +100,9 @@ export type IconRenderAttributes = Omit<
   SVGProps<SVGSVGElement>,
   "strokeWidth"
 > & {
+  /** Icon size passed through to the SVG renderer. */
   readonly size?: number | string;
+  /** SVG stroke width for the selected icon. */
   readonly strokeWidth?: number;
 };
 
@@ -100,9 +110,11 @@ const iconComponents = {
   activity: Activity,
   "alert-circle": AlertCircle,
   "arrow-down-to-line": ArrowDownToLine,
+  "arrow-down": ArrowDown,
   "arrow-left": ArrowLeft,
   "arrow-right": ArrowRight,
   "arrow-up-right": ArrowUpRight,
+  "arrow-up": ArrowUp,
   bell: Bell,
   check: Check,
   "check-check": CheckCheck,
@@ -110,6 +122,8 @@ const iconComponents = {
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
   "chevrons-up-down": ChevronsUpDown,
+  "chevrons-left": ChevronsLeft,
+  "chevrons-right": ChevronsRight,
   "clock-3": Clock3,
   "circle-help": CircleHelp,
   command: Command,

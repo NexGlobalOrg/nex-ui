@@ -34,12 +34,46 @@ components. These screenshots are from the gallery with its theme selector.
 
 ## Public components
 
-Implemented: `Button`, `IconButton`, `Icon`, `TextInput`, `Badge`, `Card`,
-`EmptyState`, `Spinner`, `Skeleton`, `LoadingState`, `ProgressBar`,
-`CircularProgress`, `Popover`, `ThemeProvider`, `ThemeScope`, and
-`ThemeSwitcher`.
+Implemented: `Button`, `IconButton`, `Icon`, `TextInput`, `Select`, `MultiSelect`,
+`Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Badge`, `Card`,
+`EmptyState`, `Spinner`, `Skeleton`, `SkeletonRegion`, `SkeletonText`,
+`SkeletonGrid`, `SkeletonList`, `SkeletonTable`, `LoadingState`, `ProgressBar`,
+`CircularProgress`, `Popover`, `CommandSearch`, `ThemeProvider`, `ThemeScope`,
+and `ThemeSwitcher`.
 
-Generic `Select`/`Combobox`, `DatePicker`/`Calendar`, `DataTable`,
+The skeleton compositions provide caller-labelled busy regions for predictable
+text, grid, list, and table content. Placeholder rows remain decorative and
+non-interactive; applications retain ownership of loading state and localized
+copy.
+
+`Select` provides a controlled or uncontrolled select-only combobox with
+grouped options, typeahead, a collision-aware themed listbox, and localized
+loading, empty, and validation copy. `ThemeSwitcher` composes this canonical
+control rather than rendering a native select.
+
+`MultiSelect` composes a named trigger and focus-managed dialog with the public
+CheckboxGroup. It supports repeated native form values, including association
+with an external form, while leaving search and option fetching to consumers.
+
+`Checkbox` and `RadioGroup` preserve native input semantics and form
+interoperability while owning checked, mixed, focus, disabled, loading, and
+invalid visuals. `CheckboxGroup` composes the public Checkbox and serializes
+selected values as repeated form entries. `Switch` exposes a boolean preference
+with native form behavior and a styled ARIA switch visual.
+
+`FileInput` provides a localized file-selection action with native file and
+form semantics. Consumers handle selected-file feedback, validation and upload.
+
+`FileDropzone` provides native selection and drag-and-drop feedback with
+caller-owned validation callbacks. `FileUpload` presents caller-supplied file
+progress, status, removal and retry contracts without reading files or
+performing upload transport.
+
+`CommandSearch` composes a caller-rendered trigger with a responsive,
+keyboard-navigable popover. The consumer provides translated copy, grouped
+results, loading/error/empty states, and explicit selection behavior.
+
+Generic `Combobox`, `DatePicker`/`Calendar`, `DataTable`,
 `Toast`/`Alert`, `Tabs`, and layout primitives are planned, not implemented.
 See the [component inventory](./docs/design/COMPONENT_INVENTORY.md) for current
 status.
@@ -70,11 +104,12 @@ function App() {
 }
 ```
 
-The package identity is `@gabrielalmeidaflores/nex-ui` version `0.1.0`,
-configured for GitHub Packages. After its first GitHub Release, install
-versions from the registry. GitHub Packages requires authentication for npm
-installs, including public packages. Configure the scope and a user-level
-classic token with only the `read:packages` permission:
+The working package identity is `@gabrielalmeidaflores/nex-ui` version
+`0.8.1`; this version is an unpublished local integration build. The registry
+install example below remains pinned to the published `0.1.0` release.
+GitHub Packages requires authentication for npm installs, including public
+packages. Configure the scope and a user-level classic token with only the
+`read:packages` permission:
 
 ```ini
 @gabrielalmeidaflores:registry=https://npm.pkg.github.com

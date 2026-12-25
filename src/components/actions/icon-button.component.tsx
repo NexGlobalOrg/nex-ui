@@ -2,6 +2,7 @@ import { Button } from "@/components/actions/button.component.js";
 import type { ButtonProps } from "@/components/actions/button.types.js";
 import { Icon } from "@/components/actions/icon.js";
 import type { IconName } from "@/adapters/icon-adapter.js";
+import buttonStyles from "@/components/actions/button.module.css";
 
 /**
  * Properties for an icon-only button with a required accessible name.
@@ -20,13 +21,24 @@ export interface IconButtonProps extends Omit<ButtonProps, "children"> {
  * @returns A Nex UI Button containing the requested icon.
  */
 export function IconButton({
+  className = "",
   icon,
   label,
   size = "icon",
   ...props
 }: IconButtonProps) {
+  const buttonClassName = [buttonStyles.iconButton, className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <Button {...props} aria-label={label} size={size} variant="ghost">
+    <Button
+      {...props}
+      aria-label={label}
+      className={buttonClassName}
+      size={size}
+      variant="ghost"
+    >
       <Icon name={icon} />
     </Button>
   );

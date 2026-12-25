@@ -13,8 +13,6 @@ yarn-error.log*
 
 # Test reports and coverage
 /coverage/
-/test-results/
-/playwright-report/
 
 # Environment files and private credentials
 .env

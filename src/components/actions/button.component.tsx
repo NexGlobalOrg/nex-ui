@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { forwardRef, useId, type ForwardedRef } from "react";
 
 import styles from "@/components/actions/button.module.css";
 import { Spinner } from "@/components/feedback/spinner.component.js";
@@ -31,30 +31,34 @@ const loadingIndicatorSizes = {
 } satisfies Record<ButtonSize, number>;
 
 /**
- * Renders an accessible native button with shared Nex UI variants and sizes.
+ * Renders the native button that owns Nex UI's visual and loading behavior.
  *
  * @remarks
- * It defaults to `type="button"`, supports controlled native behavior, and
- * prevents activation while loading. Theme colors come from semantic tokens.
+ * Custom content layout keeps compound children in the caller's intended
+ * flex/grid context. The forwarded ref targets the semantic button element.
  *
- * @param props - Native button attributes and Nex UI visual states.
- * @returns A styled native button.
+ * @param props - Native attributes, visual variants, and pending state.
+ * @param ref - Optional ref to the rendered button element.
+ * @returns A styled native button and optional loading announcement.
  */
-export function Button({
-  children,
-  className = "",
-  disabled = false,
-  loading = false,
-  loadingLabel,
-  size = "md",
-  type = "button",
-  variant = "primary",
-  ...buttonAttributes
-}: ButtonProps) {
+function renderButton(
+  {
+    children,
+    className = "",
+    contentLayout = "inline",
+    disabled = false,
+    loading = false,
+    loadingLabel,
+    size = "md",
+    type = "button",
+    variant = "primary",
+    ...buttonAttributes
+  }: ButtonProps,
+  ref: ForwardedRef<HTMLButtonElement>,
+) {
   const loadingDescriptionId = useId();
   const isDisabled = disabled || loading;
   const hasLoadingLabel = loading && loadingLabel !== undefined;
-  const hasInlineLoadingIndicator = loading && size !== "icon";
   const buttonClassName = [
     styles.button,
     buttonVariants[variant],
@@ -77,17 +81,32 @@ export function Button({
         aria-busy={loading || buttonAttributes["aria-busy"]}
         aria-describedby={describedBy || undefined}
         className={buttonClassName}
-        data-loading={hasInlineLoadingIndicator || undefined}
+        data-content-layout={contentLayout}
+        data-loading={loading || undefined}
+        data-size={size}
         disabled={isDisabled}
+        ref={ref}
         type={type}
       >
-        {loading && (
-          <Spinner
-            className={styles.loadingSpinner}
-            size={loadingIndicatorSizes[size]}
-          />
+        {contentLayout === "custom" ? (
+          <>
+            {loading && (
+              <span className={styles.loadingSpinner} data-loading-indicator="">
+                <Spinner size={loadingIndicatorSizes[size]} />
+              </span>
+            )}
+            {children}
+          </>
+        ) : (
+          <span className={styles.buttonContent}>
+            {loading && (
+              <span className={styles.loadingSpinner} data-loading-indicator="">
+                <Spinner size={loadingIndicatorSizes[size]} />
+              </span>
+            )}
+            <span className={styles.buttonLabel}>{children}</span>
+          </span>
         )}
-        {children}
       </button>
       {hasLoadingLabel && (
         <span
@@ -102,3 +121,12 @@ export function Button({
     </>
   );
 }
+
+/**
+ * Public ref-forwarding action primitive for Nex UI consumers.
+ *
+ * @remarks
+ * It preserves native button semantics while centralizing variants, disabled
+ * behavior, loading announcements, and content composition.
+ */
+export const Button = forwardRef(renderButton);

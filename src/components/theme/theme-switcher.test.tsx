@@ -10,14 +10,19 @@ const labels = {
   system: "Sistema",
 };
 
+/**
+ * Displays provider mode and resolved color scheme for the test.
+ *
+ * @returns A test-readable summary of theme state.
+ */
 function ThemeSummary() {
   const { mode, resolvedTheme } = useTheme();
 
-  return <output>{`${mode}:${resolvedTheme}`}</output>;
+  return <div role="status">{`${mode}:${resolvedTheme}`}</div>;
 }
 
 describe("ThemeSwitcher", () => {
-  it("updates the provider preference with localized labels", () => {
+  it("updates the provider preference with localized labels", async () => {
     render(
       <ThemeProvider defaultMode="light" storage={null}>
         <ThemeSwitcher label="Tema" labels={labels} />
@@ -25,11 +30,14 @@ describe("ThemeSwitcher", () => {
       </ThemeProvider>,
     );
 
-    fireEvent.change(screen.getByRole("combobox", { name: "Tema" }), {
-      target: { value: "dark" },
+    const themeSelect = screen.getByRole("combobox", {
+      name: "Tema Claro",
     });
 
+    fireEvent.click(themeSelect);
+    fireEvent.click(await screen.findByRole("option", { name: "Escuro" }));
+
     expect(screen.getByText("dark:dark")).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "Sistema" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Tema Escuro" })).toBeVisible();
   });
 });

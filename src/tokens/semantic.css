@@ -6,8 +6,9 @@
   --nex-color-foreground: #18181b;
   --nex-color-surface: #fff;
   --nex-color-surface-raised: #fff;
-  --nex-color-surface-overlay: rgb(255 255 255 / 96%);
+  --nex-color-surface-overlay: rgb(255 255 255);
   --nex-color-surface-muted: #f4f4f5;
+  --nex-color-skeleton: #d4d4d8;
   --nex-color-border: #e4e4e7;
   --nex-color-border-subtle: #f0f0f1;
   --nex-color-border-strong: #a1a1aa;
@@ -17,17 +18,33 @@
   --nex-color-text-disabled: #a1a1aa;
   --nex-color-primary: #18181b;
   --nex-color-primary-foreground: #fff;
-  --nex-color-primary-hover: #27272a;
-  --nex-color-primary-active: #3f3f46;
+  --nex-color-primary-hover: color-mix(
+    in srgb,
+    var(--nex-color-primary) 88%,
+    #000
+  );
+  --nex-color-primary-active: color-mix(
+    in srgb,
+    var(--nex-color-primary) 76%,
+    #000
+  );
   --nex-color-secondary: #f4f4f5;
   --nex-color-secondary-foreground: #18181b;
-  --nex-color-accent: #e4e4e7;
-  --nex-color-accent-foreground: #18181b;
+  --nex-color-accent: color-mix(
+    in srgb,
+    var(--nex-color-primary) 8%,
+    var(--nex-color-surface)
+  );
+  --nex-color-accent-foreground: var(--nex-color-primary);
   --nex-color-input-background: #fff;
   --nex-color-input-border: #d4d4d8;
   --nex-color-input-placeholder: #a1a1aa;
-  --nex-color-focus-ring: #18181b;
-  --nex-color-selection: #d4d4d8;
+  --nex-color-focus-ring: var(--nex-color-primary);
+  --nex-color-selection: color-mix(
+    in srgb,
+    var(--nex-color-primary) 18%,
+    var(--nex-color-surface)
+  );
   --nex-color-overlay: rgb(9 9 11 / 42%);
   --nex-color-shadow: rgb(24 24 27 / 12%);
   --nex-color-success: #166534;
@@ -51,8 +68,9 @@
   --nex-color-foreground: #fafafa;
   --nex-color-surface: #111113;
   --nex-color-surface-raised: #18181b;
-  --nex-color-surface-overlay: rgb(24 24 27 / 96%);
+  --nex-color-surface-overlay: rgb(24 24 27);
   --nex-color-surface-muted: #27272a;
+  --nex-color-skeleton: #52525b;
   --nex-color-border: #3f3f46;
   --nex-color-border-subtle: #27272a;
   --nex-color-border-strong: #71717a;
@@ -62,17 +80,41 @@
   --nex-color-text-disabled: #71717a;
   --nex-color-primary: #fafafa;
   --nex-color-primary-foreground: #18181b;
-  --nex-color-primary-hover: #e4e4e7;
-  --nex-color-primary-active: #d4d4d8;
+  --nex-color-primary-hover: color-mix(
+    in srgb,
+    var(--nex-color-primary) 88%,
+    #fff
+  );
+  --nex-color-primary-active: color-mix(
+    in srgb,
+    var(--nex-color-primary) 76%,
+    #fff
+  );
   --nex-color-secondary: #27272a;
   --nex-color-secondary-foreground: #fafafa;
-  --nex-color-accent: #3f3f46;
-  --nex-color-accent-foreground: #fafafa;
+  --nex-color-accent: color-mix(
+    in srgb,
+    var(--nex-color-primary) 24%,
+    var(--nex-color-surface)
+  );
+  --nex-color-accent-foreground: color-mix(
+    in srgb,
+    var(--nex-color-primary) 52%,
+    var(--nex-color-text-primary)
+  );
   --nex-color-input-background: #09090b;
   --nex-color-input-border: #52525b;
   --nex-color-input-placeholder: #71717a;
-  --nex-color-focus-ring: #e4e4e7;
-  --nex-color-selection: #52525b;
+  --nex-color-focus-ring: color-mix(
+    in srgb,
+    var(--nex-color-primary) 65%,
+    var(--nex-color-text-primary) 35%
+  );
+  --nex-color-selection: color-mix(
+    in srgb,
+    var(--nex-color-primary) 30%,
+    var(--nex-color-surface)
+  );
   --nex-color-overlay: rgb(0 0 0 / 72%);
   --nex-color-shadow: rgb(0 0 0 / 48%);
   --nex-color-success: #86efac;

@@ -1,81 +1,54 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
-import { describe, expect, it } from "vitest";
+import { basename, join } from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const filesystem = vi.hoisted(() => new Map<string, string>());
+
+vi.mock("node:fs/promises", () => ({
+  readdir: async () =>
+    [...filesystem.keys()].map((path) => ({
+      name: basename(path),
+      isDirectory: () => false,
+      isFile: () => true,
+    })),
+  readFile: async (path: string) => filesystem.get(path),
+}));
 
 import { inspectSourceComments } from "@scripts/check-source-comments.mjs";
 
-describe("independent source comment scanner", () => {
-  it("distinguishes actual comments from strings and JSDoc", async () => {
-    const temporaryDirectory = await mkdtemp(
-      join(tmpdir(), "nex-ui-comments-"),
+const root = "/source-comments";
+
+beforeEach(() => filesystem.clear());
+
+describe("non-ESLint source comment scanner", () => {
+  it("distinguishes CSS strings from actual comments", async () => {
+    filesystem.set(
+      join(root, "style.css"),
+      '.example::before { content: "/* literal text */"; }',
     );
-
-    try {
-      await writeFile(
-        join(temporaryDirectory, "clean.mjs"),
-        `const example = "// not a source comment";\n/** Documented API. */\nexport function run() { return example; }\n`,
-      );
-      await writeFile(
-        join(temporaryDirectory, "style.css"),
-        `.example::before { content: "/* literal text */"; }\n`,
-      );
-
-      await expect(inspectSourceComments(temporaryDirectory)).resolves.toEqual(
-        [],
-      );
-    } finally {
-      await rm(temporaryDirectory, { force: true, recursive: true });
-    }
+    await expect(inspectSourceComments(root)).resolves.toEqual([]);
   });
 
-  it("detects source, CSS, HTML, and TypeScript suppression comments", async () => {
-    const temporaryDirectory = await mkdtemp(
-      join(tmpdir(), "nex-ui-comments-"),
+  it("detects CSS and HTML comments while leaving JavaScript to ESLint", async () => {
+    filesystem.set(join(root, "source.ts"), "// checked by ESLint\n");
+    filesystem.set(join(root, "style.css"), "/* style note */");
+    filesystem.set(join(root, "page.html"), "<!-- note -->");
+    const findings = await inspectSourceComments(root);
+    expect(findings).toHaveLength(2);
+    expect(findings.some((finding) => finding.includes("page.html:1"))).toBe(
+      true,
     );
-
-    try {
-      await writeFile(join(temporaryDirectory, "source.ts"), "// standalone\n");
-      await writeFile(
-        join(temporaryDirectory, "style.css"),
-        "/* style note */",
-      );
-      await writeFile(join(temporaryDirectory, "page.html"), "<!-- note -->");
-      await writeFile(
-        join(temporaryDirectory, "suppression.ts"),
-        "/** @ts-ignore */\nexport const value = 1;\n",
-      );
-
-      const findings = await inspectSourceComments(temporaryDirectory);
-
-      expect(findings).toHaveLength(4);
-      expect(
-        findings.some((finding) => finding.includes("suppression.ts:1")),
-      ).toBe(true);
-      expect(findings.some((finding) => finding.includes("page.html:1"))).toBe(
-        true,
-      );
-    } finally {
-      await rm(temporaryDirectory, { force: true, recursive: true });
-    }
+    expect(findings.some((finding) => finding.includes("style.css:1"))).toBe(
+      true,
+    );
   });
 
   it("distinguishes shell comments from multiline quoted text", async () => {
-    const temporaryDirectory = await mkdtemp(
-      join(tmpdir(), "nex-ui-comments-"),
+    filesystem.set(
+      join(root, "script.sh"),
+      '#!/usr/bin/env sh\necho "quoted text\n# this is string content\n"\n# actual source comment\n',
     );
-
-    try {
-      await writeFile(
-        join(temporaryDirectory, "script.sh"),
-        `#!/usr/bin/env sh\necho "quoted text\n# this is string content\n"\n# actual source comment\n`,
-      );
-
-      await expect(inspectSourceComments(temporaryDirectory)).resolves.toEqual([
-        "script.sh:5 contains a prohibited source comment or suppression directive.",
-      ]);
-    } finally {
-      await rm(temporaryDirectory, { force: true, recursive: true });
-    }
+    await expect(inspectSourceComments(root)).resolves.toEqual([
+      "script.sh:5 contains a prohibited source comment or suppression directive.",
+    ]);
   });
 });

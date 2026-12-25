@@ -3,37 +3,21 @@ import { extname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import tsParser from "@typescript-eslint/parser";
 import { parse } from "parse5";
 import postcss from "postcss";
 
-const sourceExtensions = new Set([
-  ".cjs",
-  ".css",
-  ".html",
-  ".js",
-  ".jsx",
-  ".mjs",
-  ".mts",
-  ".sh",
-  ".ts",
-  ".tsx",
-]);
+const sourceExtensions = new Set([".css", ".html", ".sh"]);
 const ignoredDirectories = new Set([
   ".git",
   "coverage",
   "dist",
   "node_modules",
-  "playwright-report",
   "storybook-static",
   "test-results",
 ]);
-const eslintDirectivePattern =
-  /\beslint-(?:disable|enable|next-line|line)\b|\beslint\s+[\w/@*-]+\s*:/i;
-const typeScriptDirectivePattern = /@ts-(?:ignore|nocheck|expect-error)\b/i;
 
 /**
- * Finds prohibited source comments using language-aware parsers.
+ * Finds prohibited comments in non-ESLint languages.
  *
  * @param rootDirectory - Project directory scanned recursively.
  * @returns Relative paths and line numbers for comment violations.
@@ -49,19 +33,9 @@ export async function inspectSourceComments(rootDirectory) {
     const relativeFileName = relative(rootDirectory, fileName);
 
     for (const comment of comments) {
-      const isDocumentation =
-        comment.kind === "javascript" &&
-        comment.type === "Block" &&
-        comment.value.startsWith("*");
-      const hasForbiddenDirective =
-        eslintDirectivePattern.test(comment.value) ||
-        typeScriptDirectivePattern.test(comment.value);
-
-      if (!isDocumentation || hasForbiddenDirective) {
-        findings.push(
-          `${relativeFileName}:${comment.line} contains a prohibited source comment or suppression directive.`,
-        );
-      }
+      findings.push(
+        `${relativeFileName}:${comment.line} contains a prohibited source comment or suppression directive.`,
+      );
     }
   }
 
@@ -92,6 +66,14 @@ async function listSourceFiles(directory) {
   return [...localFiles, ...nestedFiles.flat()].sort();
 }
 
+/**
+ * Collects comments from a supported non-ESLint source format.
+ *
+ * @param source - File contents to parse.
+ * @param extension - Source extension that selects the parser.
+ * @param fileName - File path passed to the CSS parser for diagnostics.
+ * @returns Comments with source kind and line information.
+ */
 function collectComments(source, extension, fileName) {
   if (extension === ".css") {
     const comments = [];
@@ -116,25 +98,16 @@ function collectComments(source, extension, fileName) {
     return collectShellComments(source);
   }
 
-  const parsedSource = tsParser.parse(source, {
-    ecmaFeatures: {
-      jsx: extension === ".jsx" || extension === ".tsx",
-    },
-    ecmaVersion: "latest",
-    loc: true,
-    sourceType: extension === ".cjs" ? "script" : "module",
-    filePath: fileName,
-  });
-  const comments = parsedSource.comments ?? [];
-
-  return comments.map((comment) => ({
-    kind: "javascript",
-    line: comment.loc?.start.line ?? 1,
-    type: comment.type,
-    value: comment.value,
-  }));
+  return [];
 }
 
+/**
+ * Recursively collects HTML comment nodes, including template contents.
+ *
+ * @param node - Parsed HTML node to inspect.
+ * @param comments - Accumulator shared by recursive calls.
+ * @returns All HTML comments found below the node.
+ */
 function collectHtmlComments(node, comments = []) {
   if (node.nodeName === "#comment") {
     comments.push({
@@ -156,6 +129,12 @@ function collectHtmlComments(node, comments = []) {
   return comments;
 }
 
+/**
+ * Finds shell comment lines while respecting multiline quoting.
+ *
+ * @param source - Shell script contents.
+ * @returns Shell comments with one-based source line numbers.
+ */
 function collectShellComments(source) {
   let activeQuote;
 

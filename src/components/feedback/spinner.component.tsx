@@ -25,11 +25,17 @@ export function Spinner({ className = "", label, size = 16 }: SpinnerProps) {
   const style = { height: size, width: size };
 
   return label === undefined ? (
-    <span aria-hidden="true" className={spinnerClassName} style={style} />
+    <span
+      aria-hidden="true"
+      className={spinnerClassName}
+      data-nex-motion-loading=""
+      style={style}
+    />
   ) : (
     <span
       aria-label={label}
       className={spinnerClassName}
+      data-nex-motion-loading=""
       role="status"
       style={style}
     />

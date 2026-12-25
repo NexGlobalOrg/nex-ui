@@ -1,0 +1,42 @@
+.upload {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--nex-space-2);
+  padding: var(--nex-space-4);
+  border: var(--nex-border-width) solid var(--nex-color-border);
+  border-radius: var(--nex-radius-lg);
+  background-color: var(--nex-color-surface);
+}
+
+.metadata {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nex-space-2);
+}
+
+.nameGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--nex-space-1);
+}
+
+.name {
+  overflow-wrap: anywhere;
+  color: var(--nex-color-text-primary);
+  font-weight: var(--nex-font-weight-medium);
+}
+
+.size,
+.status {
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-sm);
+}
+
+.error {
+  color: var(--nex-color-danger);
+  font-size: var(--nex-font-size-sm);
+}

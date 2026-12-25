@@ -1,5 +1,6 @@
 @import url("./tokens/primitives.css");
 @import url("./tokens/semantic.css");
+@import url("./motion/motion.css");
 
 :root,
 [data-nex-theme] {

@@ -1,0 +1,159 @@
+.root {
+  display: grid;
+  min-width: 0;
+  gap: var(--nex-space-1);
+  color: var(--nex-color-text-primary);
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  gap: var(--nex-space-2);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2rem;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  width: 2.5rem;
+  height: 1.375rem;
+  flex: 0 0 2.5rem;
+  align-items: center;
+  border: var(--nex-border-width) solid var(--nex-color-input-border);
+  border-radius: 999px;
+  background-color: var(--nex-color-input-background);
+  transition:
+    border-color var(--nex-motion-fast) var(--nex-motion-ease),
+    background-color var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+.thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline-start: 0.125rem;
+  border-radius: 50%;
+  background-color: var(--nex-color-text-secondary);
+  box-shadow: var(--nex-shadow-sm);
+  transition:
+    background-color var(--nex-motion-fast) var(--nex-motion-ease),
+    transform var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+:where(.root:not([data-disabled]) .control:hover) .track {
+  border-color: var(--nex-color-accent);
+}
+
+.input:focus-visible + .track {
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-focus-offset);
+}
+
+.root[data-checked] .track {
+  border-color: var(--nex-color-accent);
+  background-color: var(--nex-color-accent);
+}
+
+.root[data-checked] .thumb {
+  background-color: var(--nex-color-accent-foreground);
+  transform: translateX(1.125rem);
+}
+
+.root[data-invalid] .track {
+  border-color: var(--nex-color-danger);
+}
+
+.root[data-disabled] {
+  color: var(--nex-color-text-disabled);
+}
+
+.root[data-disabled] .control {
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .track {
+  background-color: var(--nex-color-surface-muted);
+}
+
+.root[data-loading] .thumb {
+  opacity: 0;
+}
+
+.loadingIndicator {
+  position: absolute;
+  inset-inline: 0.5rem auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0.12rem solid var(--nex-color-text-disabled);
+  border-top-color: var(--nex-color-accent);
+  border-radius: 50%;
+  animation: switch-spin var(--nex-motion-loading) var(--nex-motion-ease-linear)
+    infinite;
+}
+
+.root[data-checked][data-loading] .loadingIndicator {
+  inset-inline: auto 0.5rem;
+}
+
+.labelText {
+  min-width: 0;
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.description,
+.error {
+  padding-inline-start: calc(2.5rem + var(--nex-space-2));
+  font-size: var(--nex-font-size-xs);
+}
+
+.description {
+  color: var(--nex-color-text-secondary);
+}
+
+.error {
+  color: var(--nex-color-danger);
+}
+
+@keyframes switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb,
+  .loadingIndicator {
+    animation-duration: 0ms;
+    transition-duration: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .track {
+    border-color: CanvasText;
+  }
+
+  .root[data-checked] .track {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .root[data-checked] .thumb {
+    background-color: HighlightText;
+  }
+}

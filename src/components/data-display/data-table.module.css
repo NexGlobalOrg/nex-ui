@@ -1,0 +1,65 @@
+.region {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+
+.srOnly {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.region:focus-visible {
+  border-radius: var(--nex-radius-sm);
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-space-1);
+}
+
+.table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  color: var(--nex-color-text-primary);
+  text-align: start;
+}
+
+.table th {
+  padding: var(--nex-space-3);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border);
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-semibold);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--nex-space-3);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border-subtle);
+}
+
+.sortButton {
+  min-height: var(--nex-control-height-sm);
+  gap: var(--nex-space-2);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+.sortIndicator {
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sortButton {
+    scroll-behavior: auto;
+  }
+}

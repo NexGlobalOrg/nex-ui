@@ -15,6 +15,7 @@ const focusableSelector = [
  *
  * @param dialogRef - Reference to the active dialog container.
  * @param onClose - Callback used when Escape is pressed.
+ * @returns No value; focus listeners are managed by the effect lifecycle.
  */
 export function useDialogFocus(
   dialogRef: RefObject<HTMLElement | null>,
@@ -42,6 +43,12 @@ export function useDialogFocus(
     const initialFocus = firstFocusable ?? dialog;
     initialFocus.focus();
 
+    /**
+     * Keeps Tab navigation inside the dialog and handles Escape dismissal.
+     *
+     * @param event - Keyboard event received from the document.
+     * @returns No value; updates focus or invokes the dismissal callback.
+     */
     function handleKeyDown(event: KeyboardEvent): void {
       const isEscape = event.key === "Escape";
       const isTab = event.key === "Tab";

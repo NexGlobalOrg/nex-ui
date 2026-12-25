@@ -6,34 +6,59 @@ import type {
 } from "@/themes/theme-preference.js";
 
 /**
+ * Semantic color roles that applications may safely customize at runtime.
+ *
+ * @remarks
+ * Theme tooling can consume this tuple without parsing the stylesheet.
+ */
+export const themeColorTokens = [
+  "background",
+  "foreground",
+  "surface",
+  "surface-raised",
+  "surface-overlay",
+  "surface-muted",
+  "skeleton",
+  "border",
+  "border-subtle",
+  "border-strong",
+  "text-primary",
+  "text-secondary",
+  "text-muted",
+  "text-disabled",
+  "primary",
+  "primary-foreground",
+  "primary-hover",
+  "primary-active",
+  "secondary",
+  "secondary-foreground",
+  "accent",
+  "accent-foreground",
+  "input-background",
+  "input-border",
+  "input-placeholder",
+  "focus-ring",
+  "selection",
+  "overlay",
+  "success",
+  "success-background",
+  "success-border",
+  "warning",
+  "warning-background",
+  "warning-border",
+  "danger",
+  "danger-background",
+  "danger-border",
+  "info",
+  "info-background",
+  "info-border",
+  "shadow",
+] as const;
+
+/**
  * Semantic color roles that applications may safely customize.
  */
-export type ThemeColorToken =
-  | "background"
-  | "foreground"
-  | "surface"
-  | "surface-raised"
-  | "surface-overlay"
-  | "surface-muted"
-  | "border"
-  | "border-subtle"
-  | "border-strong"
-  | "text-primary"
-  | "text-secondary"
-  | "text-muted"
-  | "primary"
-  | "primary-foreground"
-  | "primary-hover"
-  | "primary-active"
-  | "secondary"
-  | "secondary-foreground"
-  | "accent"
-  | "accent-foreground"
-  | "focus-ring"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info";
+export type ThemeColorToken = (typeof themeColorTokens)[number];
 
 /**
  * Restricted runtime customization contract merged over complete defaults.
@@ -43,65 +68,49 @@ export interface ThemeConfiguration {
   readonly colors?: Partial<Record<ThemeColorToken, string>>;
   /** Application-provided font families using a restricted CSS grammar. */
   readonly typography?: {
+    /** Sans-serif font stack override. */
     readonly sans?: string;
+    /** Monospaced font stack override. */
     readonly mono?: string;
   };
   /** Approved border-radius token overrides. */
   readonly radii?: {
+    /** Small radius token. */
     readonly sm?: string;
+    /** Medium radius token. */
     readonly md?: string;
+    /** Large radius token. */
     readonly lg?: string;
+    /** Extra-large radius token. */
     readonly xl?: string;
   };
   /** Approved spacing token overrides. */
   readonly spacing?: {
+    /** Compact density spacing value. */
     readonly compact?: string;
+    /** Comfortable density spacing value. */
     readonly comfortable?: string;
   };
   /** Focus indicator overrides. */
   readonly focus?: {
+    /** Focus ring color override. */
     readonly color?: string;
+    /** Focus ring width override. */
     readonly width?: string;
   };
   /** Named elevation presets avoid arbitrary CSS injection. */
   readonly elevation?: {
+    /** Small shadow preset. */
     readonly sm?: "none" | "subtle";
+    /** Medium shadow preset. */
     readonly md?: "none" | "raised";
   };
   /** Density preset applied to the scoped element. */
   readonly density?: "comfortable" | "compact";
 }
 
-const themeColorTokens: readonly ThemeColorToken[] = [
-  "background",
-  "foreground",
-  "surface",
-  "surface-raised",
-  "surface-overlay",
-  "surface-muted",
-  "border",
-  "border-subtle",
-  "border-strong",
-  "text-primary",
-  "text-secondary",
-  "text-muted",
-  "primary",
-  "primary-foreground",
-  "primary-hover",
-  "primary-active",
-  "secondary",
-  "secondary-foreground",
-  "accent",
-  "accent-foreground",
-  "focus-ring",
-  "success",
-  "warning",
-  "danger",
-  "info",
-];
-
 const colorValuePattern =
-  /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\([\d\s.,%+-]+\)|[a-z]+)$/i;
+  /^(?:#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})|(?:rgb|hsl)a?\([\d\s.,%+-]+\)|[a-z]+)$/i;
 const fontValuePattern = /^[\w\s"',-]+$/;
 const lengthValuePattern = /^(?:0|(?:\d+|\d*\.\d+)(?:px|rem|em))$/;
 const configurationKeys = [
@@ -190,6 +199,7 @@ export function themeConfigurationToVariables(
  * @param element - DOM element that owns theme inheritance.
  * @param resolvedTheme - Light or dark mode applied to the scope.
  * @param configuration - Optional application branding overrides.
+ * @returns No value; updates the element's theme attributes and variables.
  */
 export function applyThemeToElement(
   element: HTMLElement,
@@ -258,12 +268,48 @@ export function parseThemeConfiguration(value: unknown): ThemeConfiguration {
   }
 
   const parsedConfiguration: {
+    /** Parsed semantic color overrides. */
     colors?: Partial<Record<ThemeColorToken, string>>;
-    typography?: { sans?: string; mono?: string };
-    radii?: { sm?: string; md?: string; lg?: string; xl?: string };
-    spacing?: { compact?: string; comfortable?: string };
-    focus?: { color?: string; width?: string };
-    elevation?: { sm?: "none" | "subtle"; md?: "none" | "raised" };
+    /** Parsed sans-serif and monospaced font stacks. */
+    typography?: {
+      /** Parsed sans-serif font stack. */
+      sans?: string;
+      /** Parsed monospaced font stack. */
+      mono?: string;
+    };
+    /** Parsed border-radius token values. */
+    radii?: {
+      /** Parsed small radius. */
+      sm?: string;
+      /** Parsed medium radius. */
+      md?: string;
+      /** Parsed large radius. */
+      lg?: string;
+      /** Parsed extra-large radius. */
+      xl?: string;
+    };
+    /** Parsed compact and comfortable spacing values. */
+    spacing?: {
+      /** Parsed compact spacing. */
+      compact?: string;
+      /** Parsed comfortable spacing. */
+      comfortable?: string;
+    };
+    /** Parsed focus ring color and width. */
+    focus?: {
+      /** Parsed focus ring color. */
+      color?: string;
+      /** Parsed focus ring width. */
+      width?: string;
+    };
+    /** Parsed named shadow presets. */
+    elevation?: {
+      /** Parsed small shadow preset. */
+      sm?: "none" | "subtle";
+      /** Parsed medium shadow preset. */
+      md?: "none" | "raised";
+    };
+    /** Parsed scoped density preset. */
     density?: "comfortable" | "compact";
   } = {};
 
@@ -315,6 +361,12 @@ export function parseThemeConfiguration(value: unknown): ThemeConfiguration {
   return parsedConfiguration;
 }
 
+/**
+ * Validates color keys and values against the supported semantic palette.
+ *
+ * @param value - Untrusted color override object.
+ * @returns Validated semantic color overrides.
+ */
 function parseColorOverrides(
   value: unknown,
 ): Partial<Record<ThemeColorToken, string>> {
@@ -336,9 +388,25 @@ function parseColorOverrides(
   return parsedColors;
 }
 
-function parseTypography(value: unknown): { sans?: string; mono?: string } {
+/**
+ * Validates application-provided sans-serif and monospaced font stacks.
+ *
+ * @param value - Untrusted typography override object.
+ * @returns Validated font stack overrides.
+ */
+function parseTypography(value: unknown): {
+  /** Validated sans-serif font stack. */
+  sans?: string;
+  /** Validated monospaced font stack. */
+  mono?: string;
+} {
   const entries = requireObjectEntries(value, "typography");
-  const parsedFonts: { sans?: string; mono?: string } = {};
+  const parsedFonts: {
+    /** Parsed sans-serif font stack. */
+    sans?: string;
+    /** Parsed monospaced font stack. */
+    mono?: string;
+  } = {};
 
   for (const [key, fontFamily] of entries) {
     const isSupportedFamily = key === "sans" || key === "mono";
@@ -355,6 +423,15 @@ function parseTypography(value: unknown): { sans?: string; mono?: string } {
   return parsedFonts;
 }
 
+/**
+ * Validates a named map of supported CSS length values.
+ *
+ * @typeParam K - Union of permitted property names.
+ * @param value - Untrusted length map.
+ * @param supportedKeys - Keys accepted in this map.
+ * @param propertyName - Configuration section used in validation errors.
+ * @returns Validated named lengths.
+ */
 function parseLengthMap<K extends string>(
   value: unknown,
   supportedKeys: readonly K[],
@@ -378,9 +455,25 @@ function parseLengthMap<K extends string>(
   return parsedValues;
 }
 
-function parseFocus(value: unknown): { color?: string; width?: string } {
+/**
+ * Validates the focus ring color and width overrides.
+ *
+ * @param value - Untrusted focus configuration.
+ * @returns Validated focus ring overrides.
+ */
+function parseFocus(value: unknown): {
+  /** Validated focus ring color. */
+  color?: string;
+  /** Validated focus ring width. */
+  width?: string;
+} {
   const entries = requireObjectEntries(value, "focus");
-  const parsedFocus: { color?: string; width?: string } = {};
+  const parsedFocus: {
+    /** Parsed focus ring color. */
+    color?: string;
+    /** Parsed focus ring width. */
+    width?: string;
+  } = {};
 
   for (const [key, focusValue] of entries) {
     const isValidColor =
@@ -408,13 +501,23 @@ function parseFocus(value: unknown): { color?: string; width?: string } {
   return parsedFocus;
 }
 
+/**
+ * Validates the supported small and medium elevation presets.
+ *
+ * @param value - Untrusted elevation configuration.
+ * @returns Validated named elevation presets.
+ */
 function parseElevation(value: unknown): {
+  /** Small shadow preset. */
   sm?: "none" | "subtle";
+  /** Medium shadow preset. */
   md?: "none" | "raised";
 } {
   const entries = requireObjectEntries(value, "elevation");
   const parsedElevation: {
+    /** Parsed small shadow preset. */
     sm?: "none" | "subtle";
+    /** Parsed medium shadow preset. */
     md?: "none" | "raised";
   } = {};
 
@@ -440,6 +543,13 @@ function parseElevation(value: unknown): {
   return parsedElevation;
 }
 
+/**
+ * Rejects non-object configuration sections and returns their entries.
+ *
+ * @param value - Untrusted section value.
+ * @param propertyName - Section name used in the validation error.
+ * @returns String keys paired with their untrusted values.
+ */
 function requireObjectEntries(
   value: unknown,
   propertyName: string,

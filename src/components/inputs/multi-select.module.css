@@ -1,0 +1,84 @@
+.root {
+  display: grid;
+  min-width: 0;
+  gap: var(--nex-space-1);
+}
+
+.trigger {
+  width: 100%;
+  justify-content: space-between;
+  color: var(--nex-color-text-primary);
+  border-color: var(--nex-color-input-border);
+  background-color: var(--nex-color-input-background);
+  text-align: start;
+}
+
+.trigger:hover:not(:disabled) {
+  background-color: var(--nex-color-surface-muted);
+}
+
+.trigger[aria-invalid="true"] {
+  border-color: var(--nex-color-danger);
+}
+
+.value {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  transition: transform var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+.trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.placeholder {
+  color: var(--nex-color-input-placeholder);
+}
+
+.popover {
+  min-width: 0;
+  padding: var(--nex-space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition-duration: 0ms;
+  }
+}
+
+.dialogContent {
+  max-height: min(24rem, calc(100dvh - 2rem));
+  overflow-y: auto;
+}
+
+.description,
+.status {
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-sm);
+}
+
+.status {
+  display: block;
+  padding: var(--nex-space-3);
+}
+
+.error {
+  color: var(--nex-color-danger);
+  font-size: var(--nex-font-size-xs);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

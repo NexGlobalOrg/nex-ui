@@ -1,0 +1,65 @@
+.root {
+  display: flex;
+  min-width: 0;
+  min-height: var(--nex-interactive-target-min-size);
+  align-items: center;
+  padding-inline-start: var(--nex-space-3);
+  border-radius: var(--nex-radius-md);
+  color: var(--nex-color-text-muted);
+  background: var(--nex-color-input-background);
+  box-shadow: inset 0 0 0 var(--nex-border-width) var(--nex-color-input-border);
+}
+
+.root:focus-within {
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-focus-offset);
+}
+
+.root:has(input[aria-invalid="true"]) {
+  box-shadow: inset 0 0 0 var(--nex-border-width) var(--nex-color-danger);
+}
+
+.root > input {
+  width: 0;
+  min-width: 0;
+  flex: 1 1 0;
+  padding-inline: var(--nex-space-2);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.root > input:focus-visible {
+  outline: none;
+}
+
+.root > svg {
+  flex: 0 0 auto;
+}
+
+.root > input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.pendingSlot,
+.actionSlot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.pendingSlot {
+  width: var(--nex-font-size-sm);
+}
+
+.actionSlot {
+  width: var(--nex-interactive-target-min-size);
+  height: var(--nex-interactive-target-min-size);
+}
+
+.clearButton {
+  width: var(--nex-interactive-target-min-size);
+  min-width: var(--nex-interactive-target-min-size);
+  flex: 0 0 auto;
+}

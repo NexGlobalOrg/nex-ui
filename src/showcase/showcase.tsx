@@ -14,7 +14,7 @@ const themeLabels = {
  */
 export function Showcase() {
   return (
-    <ThemeProvider defaultMode="light">
+    <ThemeProvider defaultMode="system">
       <ShowcaseContents />
     </ThemeProvider>
   );
@@ -52,7 +52,12 @@ function ShowcaseContents() {
       </header>
       <div className="showcaseGrid">
         {componentStories.map((story) => (
-          <section className="showcaseCard" key={story.title}>
+          <section
+            className={
+              story.wide ? "showcaseCard showcaseCardWide" : "showcaseCard"
+            }
+            key={story.title}
+          >
             <h2>{story.title}</h2>
             <div className="showcaseExample">{story.render()}</div>
           </section>

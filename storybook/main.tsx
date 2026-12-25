@@ -8,10 +8,11 @@ import { Showcase } from "@/showcase/showcase.js";
 /**
  * Resolves the initial visual theme and mounts the component gallery.
  *
+ * @returns No value; mounts the showcase into the document root.
  * @throws {Error} When the gallery root element is absent.
  */
 function bootstrapShowcase(): void {
-  applyInitialTheme({ defaultMode: "light" });
+  applyInitialTheme({ defaultMode: "system" });
   const rootElement = document.getElementById("root");
 
   if (rootElement === null) {

@@ -34,6 +34,8 @@ export function ProgressBar({
     <progress
       aria-label={label}
       className={progressClassName}
+      data-nex-motion-indeterminate={value === undefined ? "true" : undefined}
+      data-nex-motion-progress=""
       max={max}
       value={value}
     />

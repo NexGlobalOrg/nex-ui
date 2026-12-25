@@ -1,0 +1,56 @@
+.dropzone {
+  display: flex;
+  min-height: 10rem;
+  box-sizing: border-box;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nex-space-1);
+  padding: var(--nex-space-6);
+  border: var(--nex-border-width) dashed var(--nex-color-border);
+  border-radius: var(--nex-radius-lg);
+  color: var(--nex-color-text-primary);
+  background-color: var(--nex-color-surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone.dragging {
+  border-color: var(--nex-color-primary);
+  background-color: var(--nex-color-surface-muted);
+}
+
+.label {
+  min-height: var(--nex-interactive-target-min-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--nex-font-weight-medium);
+}
+
+.description {
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-normal);
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.input:focus-visible + .label {
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-focus-offset);
+  border-radius: var(--nex-button-radius);
+}
+
+.input:disabled ~ * {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
