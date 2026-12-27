@@ -216,7 +216,13 @@ Record deviations.
 `verify-consumer.mjs` gained `--registry <version>` mode and the publish job
 runs it after publication; the release skill, `AGENTS.md`, and the release
 process guide require verified publication; focused tests and `pnpm quality`
-passed. Registry publication evidence pending.
+passed.
+
+2026-12-27: a force-pushed branch reports the previous remote tip as
+`github.event.before`, which is no longer present in a fresh checkout, so the
+push range validation failed with an invalid revision range. The quality
+workflow now falls back to the merge base with the default branch when the
+recorded base commit is absent. Registry publication evidence pending.
 
 ## 37. Related Resources
 
