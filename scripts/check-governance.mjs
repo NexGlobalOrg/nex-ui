@@ -73,7 +73,7 @@ const packageAuthorName = "NexGlobal";
 const packageAuthorUrl = "https://github.com/NexGlobalOrg";
 const packageLicense = "UNLICENSED";
 const packageRegistry = "https://npm.pkg.github.com";
-const restrictiveRegistry = "npmjs.org";
+const npmRegistryDomain = "npmjs.org";
 const skillMetadataPattern = /^---\s*\n([\s\S]*?)\n---/;
 const credentialTextExtensions = new Set([
   ".cjs",
@@ -246,16 +246,45 @@ function validatePackageManifest(packageJson) {
   if (packageJson.publishConfig?.access !== "public") {
     findings.push("Package publishConfig must declare public access.");
   }
-  if (
-    typeof packageJson.publishConfig === "object" &&
-    packageJson.publishConfig !== null &&
-    JSON.stringify(packageJson.publishConfig).includes(restrictiveRegistry)
-  ) {
+  if (referencesNpmRegistry(packageJson.publishConfig)) {
     findings.push(
       "Conflicting npmjs.com publishing configuration is not allowed.",
     );
   }
   return findings;
+}
+
+/**
+ * Reports whether publish configuration targets the npm registry host.
+ *
+ * @param configuration - Package publish configuration value to inspect.
+ * @returns Whether any configuration key or string value uses the npm host.
+ */
+function referencesNpmRegistry(configuration) {
+  if (typeof configuration !== "object" || configuration === null) return false;
+  return Object.entries(configuration).some(([name, value]) =>
+    [name, typeof value === "string" ? value : ""].some(usesNpmRegistryHost),
+  );
+}
+
+/**
+ * Compares resolved hostname labels instead of substring-matching a URL.
+ *
+ * @param text - Publish configuration key or string value to inspect.
+ * @returns Whether the text resolves to the npm registry host.
+ */
+function usesNpmRegistryHost(text) {
+  for (const candidate of [text, `https://${text}`]) {
+    let hostname;
+    try {
+      hostname = new URL(candidate, "https://registry.invalid").hostname;
+    } catch {
+      continue;
+    }
+    const labelSuffix = hostname.split(".").slice(-2).join(".");
+    if (labelSuffix === npmRegistryDomain) return true;
+  }
+  return false;
 }
 
 /**

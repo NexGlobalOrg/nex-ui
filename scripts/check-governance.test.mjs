@@ -407,6 +407,23 @@ describe("instruction governance", () => {
     );
   });
 
+  it("matches npm registry configuration by host instead of URL substrings", async () => {
+    const packagePath = join(root, "package.json");
+    const packageJson = JSON.parse(filesystem.files.get(packagePath));
+    packageJson.publishConfig["//registry.npmjs.org/:_authToken"] = "conflict";
+    filesystem.files.set(packagePath, JSON.stringify(packageJson));
+    expect((await inspectGovernance(root)).join("\n")).toContain(
+      "Conflicting npmjs.com publishing configuration is not allowed.",
+    );
+
+    delete packageJson.publishConfig["//registry.npmjs.org/:_authToken"];
+    packageJson.publishConfig.registry = "https://npm.pkg.github.com/npmjs.org";
+    filesystem.files.set(packagePath, JSON.stringify(packageJson));
+    expect((await inspectGovernance(root)).join("\n")).not.toContain(
+      "Conflicting npmjs.com publishing configuration is not allowed.",
+    );
+  });
+
   it("requires the root and newly discovered package or application boundaries", async () => {
     filesystem.files.delete(join(root, "AGENTS.md"));
     write("packages/new/package.json", "{}");

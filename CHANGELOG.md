@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- [IMP-0098 — Package registry host validation](docs/implementation-plan/0098-package-registry-host-validation.md): COMPLETED: the governance and package verification validators now detect npm registry publish configuration by resolved hostname labels instead of URL substrings, clearing the two CodeQL pull request alerts without suppressing the rule or changing the findings.
+
 ### Changed
 
 - [IMP-0097 — CodeQL pull request analysis](docs/implementation-plan/0097-codeql-pull-request-analysis.md): COMPLETED: the historical CodeQL commit now uses a scoped Conventional Commit subject and descriptive body, the pull request analysis workflow is recorded in an implementation record, and the outgoing branch history passes Commitlint and implementation traceability without weakening either gate.

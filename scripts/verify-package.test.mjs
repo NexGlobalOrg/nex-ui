@@ -140,6 +140,31 @@ describe("packed package metadata and exports", () => {
     );
   });
 
+  it("matches npm registry configuration by host instead of URL substrings", async () => {
+    const packageJson = await readPackageJson();
+    const npmRegistryConfiguration = validatePackageMetadata({
+      ...packageJson,
+      publishConfig: {
+        ...packageJson.publishConfig,
+        "//registry.npmjs.org/:_authToken": "secret",
+      },
+    }).join("\n");
+    expect(npmRegistryConfiguration).toContain(
+      "Package publishConfig must not reference the npmjs registry.",
+    );
+
+    const githubPackagesPath = validatePackageMetadata({
+      ...packageJson,
+      publishConfig: {
+        ...packageJson.publishConfig,
+        registry: `${packageJson.publishConfig.registry}/npmjs.org`,
+      },
+    }).join("\n");
+    expect(githubPackagesPath).not.toContain(
+      "Package publishConfig must not reference the npmjs registry.",
+    );
+  });
+
   it("rejects missing export targets and absent packed files", async () => {
     const packageJson = await readPackageJson();
     const missingThemeExport = {
