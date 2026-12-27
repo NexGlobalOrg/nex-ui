@@ -12,8 +12,10 @@
   font-size: var(--nex-button-font-size-md);
   font-weight: var(--nex-font-weight-medium);
   line-height: var(--nex-line-height-normal);
+  max-width: 100%;
   min-height: var(--nex-interactive-target-min-size);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
   cursor: pointer;
   transition:
     color var(--nex-motion-fast) var(--nex-motion-ease),
@@ -24,15 +26,18 @@
 
 .buttonContent {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: var(--nex-space-2);
+  gap: var(--nex-button-content-gap);
 }
 
 .buttonLabel {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
-  gap: var(--nex-space-2);
+  gap: var(--nex-button-content-gap);
 }
 
 .loadingSpinner {
@@ -192,6 +197,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button {
-    transition-duration: 0ms;
+    transition-duration: var(--nex-motion-instant);
   }
 }

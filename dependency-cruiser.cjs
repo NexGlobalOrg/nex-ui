@@ -51,6 +51,41 @@ module.exports = {
         path: "node_modules/@floating-ui/",
       },
     },
+    {
+      name: "no-library-to-showcase",
+      severity: "error",
+      comment:
+        "Published library source must not depend on the documentation application.",
+      from: {
+        path: "^src/",
+      },
+      to: {
+        path: "^showcase/",
+      },
+    },
+    {
+      name: "showcase-public-api-only",
+      severity: "error",
+      comment:
+        "Showcase code consumes Nex UI through public entry points and stylesheet only.",
+      from: {
+        path: "^showcase/",
+      },
+      to: {
+        path: "^src/",
+        pathNot: "^src/(?:index[.]ts|styles[.]css)$",
+      },
+    },
+    {
+      name: "sugar-high-only-in-showcase-highlighter",
+      severity: "error",
+      from: {
+        pathNot: "^showcase/src/adapters/code-highlighter-adapter[.]ts$",
+      },
+      to: {
+        path: "node_modules/sugar-high/",
+      },
+    },
   ],
   options: {
     doNotFollow: {

@@ -98,6 +98,29 @@ describe("FileUpload", () => {
     expect(onRetry).not.toHaveBeenCalled();
   });
 
+  it("presents a structured item with file iconography, metadata and status icon", () => {
+    const file = new File(["content"], "very-long-workspace-agreement.pdf");
+    const { container } = render(
+      <FileUpload
+        file={file}
+        onRemove={() => undefined}
+        removeLabel="Remove long agreement"
+        sizeLabel="12 KB"
+        status="success"
+        statusLabel="Uploaded"
+      />,
+    );
+
+    expect(
+      screen.getByRole("article", { name: file.name }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("12 KB")).toBeInTheDocument();
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("Uploaded");
+    expect(status.querySelector("svg")).not.toBeNull();
+    expect(container.querySelectorAll("svg").length).toBeGreaterThanOrEqual(2);
+  });
+
   it("renders idle and successful file rows without invented actions", () => {
     const file = new File(["content"], "completed.pdf");
     render(

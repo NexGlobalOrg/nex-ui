@@ -2,14 +2,14 @@
 
 The supported entry points are:
 
-- `@gabrielalmeidaflores/nex-ui` for components, theme contracts, and
+- `@nexglobalorg/nex-ui` for components, theme contracts, and
   preference hooks.
-- `@gabrielalmeidaflores/nex-ui/styles.css` for the required token and
+- `@nexglobalorg/nex-ui/styles.css` for the required token and
   component styles.
 
-The current public components are `Button`, `IconButton`, `Icon`, `TextInput`, `FileInput`,
+The current public components are `Button`, `IconButton`, `Icon`, `TextInput`, `TextArea`, `FileInput`,
 `FileDropzone`, `FileUpload`,
-`Select`, `MultiSelect`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`,
+`AsyncSelect`, `Select`, `MultiSelect`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`,
 `Badge`, `Card`,
 `PageHeader`, `EmptyState`, `Spinner`, `Skeleton`, `SkeletonText`, `SkeletonRegion`,
 `SkeletonList`, `SkeletonGrid`, `SkeletonTable`, `LoadingState`, `ProgressBar`,
@@ -22,6 +22,14 @@ component files are not package exports.
 trigger-anchored dialog. Consumers own filtering, loading, errors, localized
 copy, and selected values; the component owns combobox keyboard navigation,
 focus restoration, and responsive overlay presentation.
+
+`AsyncSelect<Value>` provides a generic searchable selection control whose
+options are loaded asynchronously by a consumer callback. It owns configurable
+search debouncing, page resets on search changes, near-bottom pagination,
+stale/duplicate request guards with abort signals, selected-value preservation
+outside the loaded page, loading skeletons, empty/error/retry states,
+active-descendant keyboard navigation, and custom option rendering through the
+shared `Popover`. It performs no HTTP requests or product data mapping.
 
 `Select<Value>` provides a typed, controlled or uncontrolled selection value
 through a select-only combobox. It keeps DOM focus on the trigger while an
@@ -45,6 +53,15 @@ message separately from the busy options region.
 `url`). Date, time, color, file, range, number, and password presentation
 require dedicated components rather than inheriting browser-specific picker
 or spinner UI from the generic text field.
+
+`TextArea` wraps a semantic native textarea with Nex UI-owned styling and
+supports controlled or uncontrolled values, labels, descriptions, error
+messages, required, disabled, read-only, and invalid states, `minRows` and
+`maxRows` bounds, an optional `autoResize` height that follows content within
+those bounds, and an optional localized `characterCountLabel` counter that
+reports the current character count and optional native `maxLength` limit. It
+prevents horizontal resizing and overflow, forwards its native ref, and keeps
+caller `aria-describedby` associations alongside its own feedback ids.
 
 `FileInput` preserves native file selection, form attributes, keyboard focus,
 and file change events behind a theme-aware action. The caller supplies its
@@ -101,6 +118,26 @@ preference. An explicit `portalRoot` is available when the consumer owns a
 suitable host. Dialogs retain focus management by default; listbox composites
 may keep focus on their trigger and control their active descendant.
 
+`DropdownMenu` renders a localized icon-only trigger and a contextual action
+menu built on `Popover`. It supports item labels, optional contextual
+accessible labels, approved icons, disabled and loading states, destructive
+variant separation, arrow/Home/End/Tab/Escape keyboard behavior, focus
+restoration, collision-aware placement and portal stacking. Choosing an item
+closes the menu and invokes the caller action; destructive confirmation remains
+consumer-owned.
+
+`Dialog` renders a named modal surface structured into a header, an
+independently scrollable body, and an optional `footer`. Its header composes
+caller-owned title and description content with an optional localized close
+action (`closeLabel`, disabled through `closeDisabled`). The `footer` slot owns
+action controls; place cancel before the primary action so the primary action
+trails in left-to-right layouts and actions wrap in narrow containers. `size`
+selects `sm`, `md` (default), or `lg` widths while keeping the surface within
+the viewport height and constraining the body scroll. Focus trapping, focus
+restoration, overlay layering, motion, reduced-motion behavior, and portal
+theme mirroring remain owned by the component. `AlertDialog` composes `Dialog`
+and renders its cancel and confirmation actions through the shared footer.
+
 Public properties are Nex UI-owned. Icons use `IconName` rather than Lucide
 types. Status badges use generic variants; callers own domain-to-variant
 mapping. Theme switcher labels are supplied by the consumer.
@@ -132,3 +169,10 @@ Consumers must import the stylesheet and place components under a
 `ThemeProvider` when they need preference controls. See the [README](../../README.md)
 for minimal usage and [theme architecture](../design/THEME_ARCHITECTURE.md)
 for preference behavior.
+Every exported public UI component is documented in the standalone showcase
+(`showcase/src/documentation/`), which is the authoritative usage reference
+for its purpose, examples, interactive property controls, states, keyboard and
+accessibility behavior, responsive, theme, and motion guidance, and TypeScript
+properties generated from the exported `*Props` contracts. `pnpm
+docs:components` fails when a public component lacks documentation or when the
+generated property reference is stale.

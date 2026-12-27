@@ -8,6 +8,14 @@ external standards; the `IMP-####` records, mandatory record sections,
 commit-body requirements, hooks, and validation rules below are Nex UI
 conventions.
 
+## Mandatory workflow
+
+Every feature, fix, refactor, documentation, dependency, and configuration
+change follows the
+[mandatory implementation workflow](./IMPLEMENTATION_WORKFLOW.md). The record
+and changelog entry are created and validated before implementation; actual
+validation evidence and atomic commit boundaries are completed before closure.
+
 ## Record lifecycle
 
 Create one descriptive record under `docs/implementation-plan/` before
@@ -19,9 +27,11 @@ do not manufacture issue, PR, ADR, release, or test data.
 
 Use the statuses `PLANNED`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`,
 `CANCELLED`, and `SUPERSEDED`. Preserve actual status changes in the record.
-Only mark work complete after acceptance criteria, tests, and applicable
-quality checks pass. Record verified evidence as work proceeds, including
-meaningful deviations. A retrospective record must identify itself as
+Every record must define a concrete Validation Plan before implementation
+starts; implementers follow that plan and record the actual test and
+quality-gate results. Only mark work complete after acceptance criteria,
+tests, and applicable quality checks pass. Record verified evidence as work
+proceeds, including meaningful deviations. A retrospective record must identify itself as
 retrospective and must not invent original intent.
 
 ## Changelog
@@ -46,13 +56,20 @@ Every ordinary implementation commit ends with
 `Implementation: IMP-####`. Use `Related-Implementation:` for another
 repository's identifier. Breaking changes follow Conventional Commits and
 document old/new contracts, affected consumers, migration, and rollback.
-Development commits must remain coherent and independently valid. The hosted
-`main` ruleset currently allows squash merging only; preserve that policy and
-retain implementation references in the final squash message.
+Commit completed, coherent units of work atomically as each feature, fix, or
+documentation change is finished; do not batch unrelated work. Development
+commits must remain coherent and independently valid. The hosted `main`
+ruleset currently allows squash merging only; preserve that policy and retain
+implementation references in the final squash message.
 
 Automated dependency updates, release operations, merge commits, and reverts
-must use narrowly defined message forms; none may be used as a generic
-enforcement bypass. Historical commits are not retroactively rewritten.
+must use narrowly defined message forms; none may be a generic enforcement
+bypass. Release Please release-PR commits use the exact
+`chore(release): release X.Y.Z` subject (optionally with a GitHub PR suffix),
+must update only `package.json` and `.release-please-manifest.json`, and must
+carry the same version in both files; the range validator checks that narrow
+shape instead of ordinary commitlint/trailer rules for those commits only.
+Historical commits are not retroactively rewritten.
 
 ## Validation ownership
 
@@ -73,8 +90,11 @@ range remain unchanged.
 
 ## Release and remote governance
 
-The existing release workflow validates and publishes the package after a
-GitHub release is published. This implementation does not publish packages,
-create tags, change versions, or change hosted rules. The `main` ruleset
-already requires the `quality` status, so new governance checks must remain
-inside that job. Remote changes require separate authorization.
+The release workflow triggers on `main` pushes and explicit manual dispatch. It
+validates the incoming commit range and runs the complete quality pipeline
+before Release Please version planning, build and consumer verification,
+idempotent GitHub Packages publication, and post-publication tag/GitHub Release
+creation. Release PR commits use the narrow automated-release policy described
+above. The `main` ruleset already requires the `quality` status, so new
+governance checks must remain inside that job. Remote rule or setting changes
+require separate authorization.

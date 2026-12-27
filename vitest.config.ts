@@ -11,14 +11,17 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": new URL("./src", import.meta.url).pathname,
+      "@showcase": new URL("./showcase/src", import.meta.url).pathname,
       "@scripts": new URL("./scripts", import.meta.url).pathname,
     },
   },
   test: {
     environment: "jsdom",
+    maxWorkers: "50%",
     setupFiles: ["./tests/setup.ts"],
     include: [
       "src/**/*.test.{ts,tsx}",
+      "showcase/src/**/*.test.{ts,tsx}",
       "tests/**/*.test.{ts,tsx}",
       "scripts/**/*.test.mjs",
       "packages/eslint-plugin-nex-ui/tests/**/*.test.mjs",

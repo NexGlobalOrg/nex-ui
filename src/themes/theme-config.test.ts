@@ -49,9 +49,9 @@ describe("theme configuration", () => {
       "--nex-spacing-comfortable": "8px",
       "--nex-color-focus-ring": "#333333",
       "--nex-focus-width": "3px",
-      "--nex-shadow-sm": "0 1px 2px var(--nex-color-shadow)",
-      "--nex-shadow-md": "0 8px 24px var(--nex-color-shadow)",
-      "--nex-density-scale": "0.875",
+      "--nex-shadow-sm": "var(--nex-elevation-sm)",
+      "--nex-shadow-md": "var(--nex-elevation-md)",
+      "--nex-density-scale": "var(--nex-density-scale-compact)",
     });
   });
 

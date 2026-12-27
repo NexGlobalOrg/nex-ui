@@ -4,9 +4,9 @@ title: "Consolidation and readiness audit"
 repository: nex-ui
 area: "engineering-governance"
 type: "governance"
-status: IN_PROGRESS
+status: SUPERSEDED
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 completed: null
 related_implementations: []
 related_issues: []
@@ -39,7 +39,9 @@ Subsequent development requires a reliable package and quality foundation.
 ## 5. Objectives
 
 Review requirements, package behavior and governance, correct verified
-defects, execute quality gates, and document readiness.
+defects, execute quality gates, and document readiness. Establish a canonical
+design-governance hierarchy for Nex UI components and reusable compositions,
+and verify that the consuming application applies it consistently.
 
 ## 6. Non-Objectives
 
@@ -55,6 +57,10 @@ thresholds, documentation standards, and unrelated work.
 
 Applicable requirements and checks are verified, findings are addressed or
 explicitly blocked, and the final classification is supported by evidence.
+Design-system, shared-pattern, and consumer UX ownership are explicit;
+reusable page archetypes and anti-patterns are documented; verified visual
+defects are corrected; and remaining manual viewport/theme evidence is
+reported as verified or open.
 
 ## 9. Existing Implementation Analysis
 
@@ -99,6 +105,12 @@ remote action was performed. The component inventory now reflects public
 search, table, filter, pagination, and filter-popover exports.
 ESLint also rejects common focused, skipped, conditional, and todo Vitest
 declarations in test source and tooling.
+This audit now also owns the design-governance hierarchy: Nex UI owns
+tokens/components and application-independent compositions, while consumers
+own product-specific UX decisions. A manual NexSignVault review identified
+unintended primary-action competition, edge-to-edge resource cards,
+file-name-heavy actions, and inline create forms; remediation and full visual
+verification remain in progress.
 
 ## 17. Affected Files and Modules
 
@@ -137,7 +149,9 @@ The workflow correction does not change consumer localization.
 
 ## 25. Theme and UI/UX Considerations
 
-The workflow correction does not change component presentation; rendered
+The package design-system and component contracts remain canonical in Nex UI.
+Shared composition guidance and visual anti-pattern examples are being
+consolidated here; application-specific UX remains consumer-owned. Rendered
 layout and theme matrices remain outstanding.
 
 ## 26. Error Handling
@@ -160,13 +174,16 @@ quality pipeline; do not add browser or integration suites.
 scripts/release-workflow.test.mjs` passed 16 tests.
 The latest `pnpm quality` run passed 163 tests with 93.90% statements, 94.00%
 lines, 91.25% functions, and 86.98% branches.
+The latest sequential `pnpm quality` run passed 205 tests across 45 files,
+with 93.45% statements, 93.50% lines, 90.35% functions, and 87.27% branches.
 
 ## 30. Quality Gate Results
 
 The initial `pnpm quality` run failed on three unit-test timeouts during
 concurrent reviews. A later sequential run passed lint, types, Stylelint,
 architecture, coverage, build, package verification, and the isolated
-package consumer.
+package consumer. The latest full run also passed formatting, governance,
+package verification, and isolated consumer validation for Nex UI 0.9.10.
 
 ## 31. Migration and Compatibility
 
@@ -187,6 +204,10 @@ staging or changing unrelated files.
 No release job has been run remotely. The visual matrix, comprehensive review,
 and Graphify semantic freshness remain outstanding. Dynamic test property
 names and renamed test imports are not resolved by the new ESLint selectors.
+The design-governance and application review has begun but does not yet
+establish consistent behavior across every component, viewport, or theme.
+The existing Storybook captures predate the final application corrections;
+no browser client is connected for a post-change visual review.
 
 ## 35. Implementation Deviations
 
@@ -205,13 +226,30 @@ test timeouts; the later sequential quality run passed.
   changing the existing relative-import restrictions.
 - Passed the full quality pipeline after the independent-review corrections.
 - Corrected stale catalog entries against the current public exports.
+- 2026-12-25: Extended the readiness audit to establish design-system versus
+  composition ownership, document reusable page patterns and visual
+  anti-patterns, and apply those rules to the current NexSignVault UI.
+- The latest sequential `pnpm quality` passed all 205 Nex UI unit tests,
+  production build, package verification, and isolated consumer verification.
+  Manual post-change review of Storybook and consumer screens remains open.
+
+- 2026-12-26 reconciliation (IMP-0085): classified IMP-0009 as SUPERSEDED. Reconciled as SUPERSEDED (IMP-0085): the final comprehensive readiness validation IMP-0083 re-executed the repository-wide readiness gates and package/consumer verification, replacing this earlier consolidation audit scope. Previous release-workflow fixes remain in the tree.
 
 ## 37. Related Resources
 
 - [Release process](../distribution/RELEASE_PROCESS.md)
 - [Visual stability](./0008-visual-consistency-and-dimension-stability.md)
+- [Design governance](../design/README.md)
 
 ## 38. Final Outcome
 
-The release configuration has focused unit coverage. The complete audit and
-final validation remain in progress.
+Reconciled as SUPERSEDED (IMP-0085): the final comprehensive readiness validation IMP-0083 re-executed the repository-wide readiness gates and package/consumer verification, replacing this earlier consolidation audit scope. Previous release-workflow fixes remain in the tree.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

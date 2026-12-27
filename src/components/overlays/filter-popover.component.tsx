@@ -83,6 +83,7 @@ export function FilterPopover({
     <Popover
       anchorElement={anchorElement}
       className={resolvedClassName}
+      fallbackSides={["top"]}
       id={id}
       labelledBy={titleId}
       onClose={onClose}

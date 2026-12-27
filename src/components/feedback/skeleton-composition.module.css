@@ -75,17 +75,49 @@
 }
 
 .table th {
+  height: var(--nex-interactive-target-min-size);
   padding: var(--nex-space-3);
   border-bottom: var(--nex-border-width) solid var(--nex-color-border);
   color: var(--nex-color-text-muted);
   font-size: var(--nex-font-size-xs);
-  font-weight: var(--nex-font-weight-semibold);
+  font-weight: var(--nex-font-weight-medium);
+  line-height: var(--nex-line-height-normal);
   text-align: start;
+  vertical-align: middle;
 }
 
 .table td {
   padding: var(--nex-space-3);
   border-bottom: var(--nex-border-width) solid var(--nex-color-border);
+}
+
+.table th[data-alignment="left"],
+.table td[data-alignment="left"] {
+  text-align: left;
+}
+
+.table th[data-alignment="center"],
+.table td[data-alignment="center"] {
+  text-align: center;
+}
+
+.table th[data-alignment="right"],
+.table td[data-alignment="right"] {
+  text-align: right;
+}
+
+.tableCell {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.tableCell[data-alignment="center"] {
+  justify-content: center;
+}
+
+.tableCell[data-alignment="right"] {
+  justify-content: flex-end;
 }
 
 .avatarText {

@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -33,6 +34,15 @@ describe("IconButton", () => {
         .getByRole("button", { name: "Close" })
         .querySelector("[data-loading-indicator]"),
     ).toBeInTheDocument();
+  });
+
+  it("forwards the native button ref", () => {
+    const buttonRef = createRef<HTMLButtonElement>();
+    render(<IconButton icon="search" label="Search" ref={buttonRef} />);
+
+    expect(buttonRef.current).toBe(
+      screen.getByRole("button", { name: "Search" }),
+    );
   });
 
   it("preserves the controlled pressed state for selectable icon actions", () => {

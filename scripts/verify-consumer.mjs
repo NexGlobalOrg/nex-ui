@@ -40,6 +40,8 @@ async function verifyConsumer() {
     );
     runCommand(packageManager, ["exec", "tsc", "--noEmit"], consumerDirectory);
     runCommand(packageManager, ["exec", "vite", "build"], consumerDirectory);
+    await verifyBuiltStylesheet(consumerDirectory);
+    runCommand("node", ["verify-runtime.mjs"], consumerDirectory);
 
     const packageMetadata = JSON.parse(
       await readFile(join(packageRoot, "package.json"), "utf8"),
@@ -104,7 +106,7 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
           typecheck: "tsc --noEmit",
         },
         dependencies: {
-          "@gabrielalmeidaflores/nex-ui": `file:${archivePath}`,
+          "@nexglobalorg/nex-ui": `file:${archivePath}`,
           react: "18.3.1",
           "react-dom": "18.3.1",
         },
@@ -137,17 +139,37 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
     [
       'import { createElement } from "react";',
       'import { createRoot } from "react-dom/client";',
-      'import { Button, MultiSelect, SkeletonGrid, SkeletonList, SkeletonRegion, SkeletonTable, SkeletonText, Switch, TextInput, ThemeProvider, ThemeSwitcher, type MultiSelectOption } from "@gabrielalmeidaflores/nex-ui";',
-      'import "@gabrielalmeidaflores/nex-ui/styles.css";',
+      'import { Button, MultiSelect, SkeletonGrid, SkeletonList, SkeletonRegion, SkeletonTable, SkeletonText, Switch, TextInput, ThemeProvider, ThemeSwitcher, parseThemeConfiguration, themeConfigurationToVariables, type MultiSelectOption, type ThemeConfiguration } from "@nexglobalorg/nex-ui";',
+      'import { themeColorTokens } from "@nexglobalorg/nex-ui/theme-tokens";',
+      'import "@nexglobalorg/nex-ui/styles.css";',
       "",
       'const statusOptions: readonly MultiSelectOption<"draft" | "sent">[] = [',
       '  { label: "Draft", value: "draft" },',
       '  { label: "Sent", value: "sent" },',
       "];",
       "",
+      "const customTheme: ThemeConfiguration = {",
+      "  colors: {",
+      '    background: "#ffffff",',
+      '    primary: "#1d4ed8",',
+      "  },",
+      '  density: "compact",',
+      "};",
+      "const generatedThemeVariables = themeConfigurationToVariables(",
+      "  parseThemeConfiguration(customTheme),",
+      ");",
+      "const supportsThemeTokens =",
+      '  themeColorTokens.includes("primary") &&',
+      '  generatedThemeVariables["--nex-color-primary"] === "#1d4ed8" &&',
+      '  generatedThemeVariables["--nex-density-scale"] ===',
+      '    "var(--nex-density-scale-compact)";',
+      "if (!supportsThemeTokens) {",
+      '  throw new Error("Public theme tokens or custom theme variables are unavailable.");',
+      "}",
+      "",
       "const application = createElement(",
       "  ThemeProvider,",
-      '  { initialMode: "light", storage: null },',
+      '  { initialMode: "light", storage: null, theme: customTheme },',
       "  createElement(",
       '    "main",',
       "    null,",
@@ -181,6 +203,30 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
     ].join("\n"),
   );
   await writeFile(
+    join(consumerDirectory, "verify-runtime.mjs"),
+    [
+      'import { Button, ThemeProvider, parseThemeConfiguration, themeConfigurationToVariables } from "@nexglobalorg/nex-ui";',
+      'import { themeColorTokens } from "@nexglobalorg/nex-ui/theme-tokens";',
+      "",
+      "const hasPublicComponents =",
+      '  typeof Button !== "undefined" && typeof ThemeProvider === "function";',
+      "const hasThemeToken =",
+      '  Array.isArray(themeColorTokens) && themeColorTokens.includes("primary");',
+      "const generatedThemeVariables = themeConfigurationToVariables(",
+      '  parseThemeConfiguration({ colors: { primary: "#1d4ed8" } }),',
+      ");",
+      "if (",
+      "  !hasPublicComponents ||",
+      "  !hasThemeToken ||",
+      '  generatedThemeVariables["--nex-color-primary"] !== "#1d4ed8"',
+      ") {",
+      '  throw new Error("Installed package public runtime exports failed verification.");',
+      "}",
+      'console.log("Verified installed package runtime exports.");',
+      "",
+    ].join("\n"),
+  );
+  await writeFile(
     join(consumerDirectory, "tsconfig.json"),
     JSON.stringify(
       {
@@ -205,11 +251,62 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
 }
 
 /**
+ * Recursively lists files under one directory.
+ *
+ * @param directory - Directory to traverse.
+ * @returns Absolute file paths in traversal order.
+ */
+async function listFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const entryPath = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await listFiles(entryPath)));
+    } else if (entry.isFile()) {
+      files.push(entryPath);
+    }
+  }
+  return files;
+}
+
+/**
+ * Verifies the consumer build emitted public Nex UI theme styles.
+ *
+ * @param consumerDirectory - Build directory containing Vite output.
+ * @returns No value; throws when CSS is missing public theme tokens.
+ */
+async function verifyBuiltStylesheet(consumerDirectory) {
+  const outputFiles = await listFiles(join(consumerDirectory, "dist"));
+  const cssFiles = outputFiles.filter((fileName) => fileName.endsWith(".css"));
+  if (cssFiles.length === 0) {
+    throw new Error("Vite consumer build did not emit a CSS bundle.");
+  }
+  const cssContent = (
+    await Promise.all(cssFiles.map((fileName) => readFile(fileName, "utf8")))
+  ).join("\n");
+  for (const token of [
+    "--nex-theme",
+    "--nex-color-background",
+    "--nex-color-primary",
+  ]) {
+    if (!cssContent.includes(token)) {
+      throw new Error(
+        `Consumer stylesheet does not contain public theme token ${token}.`,
+      );
+    }
+  }
+}
+
+/**
  * Runs a command synchronously and raises an error for unsuccessful exits.
  *
  * @param command - Executable to launch.
  * @param args - Command-line arguments.
  * @param cwd - Working directory for the process.
+ *
+ * @throws {Error} When the command exits with a nonzero status.
+ *
  * @returns No value; throws when the command exits unsuccessfully.
  */
 function runCommand(command, args, cwd) {

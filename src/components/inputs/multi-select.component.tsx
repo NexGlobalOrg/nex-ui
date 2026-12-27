@@ -254,7 +254,9 @@ export function MultiSelect<Value extends string = string>({
         <Popover
           anchorElement={anchorElement}
           className={styles["popover"] ?? ""}
+          collisionPadding={8}
           {...(description === undefined ? {} : { describedBy: descriptionId })}
+          fallbackSides={["top"]}
           id={dialogId}
           labelledBy={labelId}
           matchAnchorWidth

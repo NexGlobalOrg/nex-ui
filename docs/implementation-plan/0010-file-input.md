@@ -189,3 +189,12 @@ scoped ownership rule. The package quality gate passed.
 The file-selection primitive is implemented and unit-tested. Manual browser
 and assistive-technology verification remains outside the automated unit
 strategy; file validation and uploads remain consumer responsibilities.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

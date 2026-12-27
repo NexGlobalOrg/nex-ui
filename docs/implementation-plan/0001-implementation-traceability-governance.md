@@ -67,7 +67,8 @@ must operate on staged content and must not silently include unrelated work.
 ## 7. Requirements
 
 Use sequential repository-local `IMP-####` identifiers, descriptive
-kebab-case filenames, YAML frontmatter, and the documented 38-section record
+kebab-case filenames, YAML frontmatter, and the documented numbered record
+including its Validation Plan section
 structure. Keep the changelog concise and retain existing release content.
 Require conventional commit type and scope, a focused body, and a valid
 implementation trailer. Run static validation from lint; validate Git state in
@@ -302,3 +303,12 @@ Blocked after implementation and applicable validation. No commit was created
 because the existing mixed worktree cannot be safely staged as task-only
 changes. The record remains `BLOCKED` until an attributable atomic commit can
 be produced without including unrelated work.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

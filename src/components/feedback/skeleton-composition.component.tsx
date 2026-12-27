@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import type { DataTableAlignment } from "@/components/data-display/data-table-layout.js";
+
+import { dataTableColumnMinWidths } from "@/components/data-display/data-table-layout.js";
 import { Skeleton } from "@/components/feedback/skeleton.component.js";
 import styles from "@/components/feedback/skeleton-composition.module.css";
 
@@ -230,6 +233,8 @@ export interface SkeletonTableColumn {
   readonly width?: CSSProperties["width"];
   /** Optional minimum column width retained when the container is narrow. */
   readonly minWidth?: CSSProperties["minWidth"];
+  /** Single alignment of the heading and decorative cell contents. */
+  readonly alignment?: DataTableAlignment;
   /** Optional CSS width for a text, badge, or action placeholder. */
   readonly placeholderWidth?: CSSProperties["width"];
   /** Whether the heading is available to assistive technology but visually hidden. */
@@ -291,9 +296,14 @@ export function SkeletonTable({
           <tr>
             {columns.map((column) => (
               <th
+                data-alignment={column.alignment ?? "left"}
                 key={column.id}
                 scope="col"
-                style={{ minWidth: column.minWidth, width: column.width }}
+                style={{
+                  minWidth: column.minWidth ?? dataTableColumnMinWidths.default,
+                  textAlign: column.alignment ?? "left",
+                  width: column.width,
+                }}
               >
                 {column.headerVisuallyHidden ? (
                   <span className={styles["srOnly"] ?? ""}>{column.label}</span>
@@ -333,7 +343,14 @@ export function SkeletonTableBody({
       {rowIndexes.map((rowIndex) => (
         <tr key={rowIndex}>
           {columns.map((column) => (
-            <td key={column.id}>{renderTableCell(column)}</td>
+            <td data-alignment={column.alignment ?? "left"} key={column.id}>
+              <span
+                className={styles["tableCell"] ?? ""}
+                data-alignment={column.alignment ?? "left"}
+              >
+                {renderTableCell(column)}
+              </span>
+            </td>
           ))}
         </tr>
       ))}

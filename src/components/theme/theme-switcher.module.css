@@ -9,6 +9,6 @@
 }
 
 .select {
-  width: min(9rem, 100%);
+  width: var(--nex-theme-control-width);
   min-width: 0;
 }

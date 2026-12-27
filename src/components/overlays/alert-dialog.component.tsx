@@ -5,12 +5,11 @@ import {
   Dialog,
   type DialogProps,
 } from "@/components/overlays/dialog.component.js";
-import styles from "@/components/overlays/alert-dialog.module.css";
 
 /** Props for a generic confirmation dialog that presents explicit actions. */
 export interface AlertDialogProps extends Omit<
   DialogProps,
-  "children" | "closeOnBackdrop" | "closeOnEscape"
+  "children" | "closeOnBackdrop" | "closeOnEscape" | "footer"
 > {
   /** Localized label for the cancel action. */
   readonly cancelLabel?: string;
@@ -65,26 +64,28 @@ export function AlertDialog({
       {...dialogProps}
       closeOnBackdrop={false}
       closeOnEscape
+      footer={
+        <>
+          <Button onClick={cancel} variant="secondary">
+            {cancelLabel}
+          </Button>
+          <Button
+            loading={confirmLoading}
+            {...(confirmLoadingLabel === undefined
+              ? {}
+              : { loadingLabel: confirmLoadingLabel })}
+            onClick={onConfirm}
+            variant={destructive ? "destructive" : "primary"}
+          >
+            {confirmLabel}
+          </Button>
+        </>
+      }
       onClose={cancel}
       {...(onOpenChange === undefined ? {} : { onOpenChange })}
       role="alertdialog"
     >
       {children}
-      <div className={styles["actions"]}>
-        <Button onClick={cancel} variant="secondary">
-          {cancelLabel}
-        </Button>
-        <Button
-          loading={confirmLoading}
-          {...(confirmLoadingLabel === undefined
-            ? {}
-            : { loadingLabel: confirmLoadingLabel })}
-          onClick={onConfirm}
-          variant={destructive ? "destructive" : "primary"}
-        >
-          {confirmLabel}
-        </Button>
-      </div>
     </Dialog>
   );
 }

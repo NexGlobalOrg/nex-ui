@@ -9,18 +9,18 @@
 .legend {
   margin-block-end: var(--nex-space-2);
   font-size: var(--nex-font-size-sm);
-  font-weight: var(--nex-font-weight-semibold);
+  font-weight: var(--nex-font-weight-medium);
 }
 
 .options {
   display: grid;
-  gap: var(--nex-space-2);
+  gap: var(--nex-spacing-compact);
 }
 
 .option {
   position: relative;
   display: flex;
-  min-height: 1.25rem;
+  min-height: var(--nex-space-5);
   align-items: flex-start;
   gap: var(--nex-space-2);
   cursor: pointer;
@@ -28,9 +28,9 @@
 
 .input {
   position: absolute;
-  z-index: 1;
-  width: 1.125rem;
-  height: 1.125rem;
+  z-index: var(--nex-z-local);
+  width: var(--nex-control-indicator-size);
+  height: var(--nex-control-indicator-size);
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -38,12 +38,12 @@
 
 .indicator {
   display: inline-grid;
-  width: 1.125rem;
-  height: 1.125rem;
-  flex: 0 0 1.125rem;
+  width: var(--nex-control-indicator-size);
+  height: var(--nex-control-indicator-size);
+  flex: 0 0 var(--nex-control-indicator-size);
   place-items: center;
   border: var(--nex-border-width) solid var(--nex-color-input-border);
-  border-radius: 50%;
+  border-radius: var(--nex-radius-full);
   background-color: var(--nex-color-input-background);
   transition:
     border-color var(--nex-motion-fast) var(--nex-motion-ease),
@@ -64,9 +64,9 @@
 }
 
 .input:checked + .indicator::after {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
+  width: var(--nex-space-2);
+  height: var(--nex-space-2);
+  border-radius: var(--nex-radius-full);
   background-color: var(--nex-color-accent);
   content: "";
 }
@@ -113,7 +113,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .indicator {
-    transition-duration: 0ms;
+    transition-duration: var(--nex-motion-instant);
   }
 }
 

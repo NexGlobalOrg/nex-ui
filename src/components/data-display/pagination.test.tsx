@@ -187,7 +187,7 @@ describe("Pagination", () => {
     vi.stubGlobal("ResizeObserver", MockResizeObserver);
     const onPageChange = vi.fn();
 
-    render(
+    const { rerender } = render(
       <Pagination
         labels={{
           ...labels,
@@ -213,6 +213,21 @@ describe("Pagination", () => {
     expect(onPageChange).toHaveBeenCalledWith(2);
     fireEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(onPageChange).toHaveBeenCalledWith(4);
+    rerender(
+      <Pagination
+        labels={{
+          ...labels,
+          page: (pageNumber) => `Página ${pageNumber}`,
+        }}
+        onPageChange={onPageChange}
+        onPageSizeChange={vi.fn()}
+        page={3}
+        pageSize={10}
+        pageSizeOptions={[10, 25]}
+        totalItems={70}
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Página 3 / 7");
   });
 
   it("uses reduced tablet page tokens inside a 600px container", async () => {
@@ -303,5 +318,32 @@ describe("Pagination", () => {
         totalItems: 10,
       }),
     ).toThrow("Pagination requires safe, positive page values.");
+  });
+
+  it("keeps the shared footer root and control groups while preserving caller classes", () => {
+    render(
+      <Pagination
+        className="table-pagination"
+        labels={labels}
+        onPageChange={vi.fn()}
+        onPageSizeChange={vi.fn()}
+        page={1}
+        pageSize={10}
+        pageSizeOptions={[10, 25]}
+        totalItems={68}
+      />,
+    );
+
+    const navigation = screen.getByRole("navigation", { name: "Result pages" });
+    expect(navigation.className).toContain("table-pagination");
+    expect(navigation.className).toContain("root");
+    expect(navigation.querySelectorAll("button").length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("combobox", { name: /Rows per page/ }),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute(
+      "data-size",
+      "sm",
+    );
   });
 });

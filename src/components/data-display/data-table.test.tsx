@@ -5,6 +5,7 @@ import {
   DataTable,
   type DataTableColumn,
 } from "@/components/data-display/data-table.component.js";
+import { dataTableColumnAlignments } from "@/components/data-display/data-table-layout.js";
 import { MotionProvider } from "@/providers/motion-provider.js";
 
 /**
@@ -177,6 +178,161 @@ describe("DataTable", () => {
     expect(screen.getByRole("columnheader", { name: "Title" })).toBe(heading);
     expect(heading.style.minWidth).toBe("12rem");
     expect(heading.style.width).toBe("40%");
+  });
+
+  it("uses each column's alignment for headings, loaded cells, and skeletons", () => {
+    const alignedColumns: readonly DataTableColumn<DocumentRow>[] = [
+      {
+        alignment: "center",
+        header: "Title",
+        id: "title",
+        minWidth: "12rem",
+        renderCell: (row) => row.title,
+        sortKey: "title",
+      },
+      {
+        alignment: "right",
+        header: "Status",
+        id: "status",
+        renderCell: (row) => row.status,
+      },
+      {
+        alignment: "left",
+        header: "Identifier",
+        id: "id",
+        renderCell: (row) => row.id,
+      },
+    ];
+    const loading = {
+      columns: [{ id: "status", label: "Status", shape: "badge" as const }],
+      label: "Loading documents",
+      rows: 1,
+    };
+    const { rerender } = render(
+      <DataTable
+        columns={alignedColumns}
+        getRowId={(row) => row.id}
+        label="Documents"
+        loading={loading}
+        onSortChange={vi.fn()}
+        rows={[]}
+      />,
+    );
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers[0]?.style.minWidth).toBe("12rem");
+    expect(headers[0]?.style.textAlign).toBe("center");
+    expect(headers[0]).toHaveAttribute("data-alignment", "center");
+    expect(headers[0]?.className).toContain("sortableCell");
+    expect(headers[1]?.style.minWidth).toBe("10rem");
+    expect(headers[1]?.style.textAlign).toBe("right");
+    expect(headers[1]).toHaveAttribute("data-alignment", "right");
+    expect(headers[2]?.style.minWidth).toBe("10rem");
+    expect(headers[2]?.style.textAlign).toBe("left");
+    expect(headers[2]).toHaveAttribute("data-alignment", "left");
+    expect(document.querySelectorAll("tbody td")).toHaveLength(3);
+    expect(document.querySelectorAll("tbody td")[0]).toHaveAttribute(
+      "data-alignment",
+      "center",
+    );
+    expect(document.querySelectorAll("tbody td > span")[0]).toHaveAttribute(
+      "data-alignment",
+      "center",
+    );
+    expect(document.querySelectorAll("tbody td > span")[1]).toHaveAttribute(
+      "data-alignment",
+      "right",
+    );
+    expect(document.querySelectorAll("tbody td > span")[2]).toHaveAttribute(
+      "data-alignment",
+      "left",
+    );
+
+    rerender(
+      <DataTable
+        columns={alignedColumns}
+        getRowId={(row) => row.id}
+        label="Documents"
+        onSortChange={vi.fn()}
+        rows={rows}
+      />,
+    );
+    const cells = screen.getAllByRole("cell");
+    expect(cells[0]?.style.textAlign).toBe("center");
+    expect(cells[1]?.style.textAlign).toBe("right");
+    expect(cells[2]?.style.textAlign).toBe("left");
+    expect(cells[0]).toHaveAttribute("data-alignment", "center");
+    expect(cells[1]).toHaveAttribute("data-alignment", "right");
+    expect(cells[2]).toHaveAttribute("data-alignment", "left");
+    expect(cells[0]?.firstElementChild).toHaveAttribute(
+      "data-alignment",
+      "center",
+    );
+    expect(cells[1]?.firstElementChild).toHaveAttribute(
+      "data-alignment",
+      "right",
+    );
+    const sortButton = screen.getByRole("button", { name: "Title" });
+    expect(sortButton.querySelector("svg")).toHaveAttribute(
+      "data-alignment",
+      "center",
+    );
+    expect(
+      sortButton.querySelector("svg")?.previousElementSibling,
+    ).toHaveTextContent("Title");
+    expect(sortButton.className).toContain("sortButton");
+  });
+
+  it("defaults columns to left alignment and shares it with sortable headers", () => {
+    render(
+      <DataTable
+        columns={[
+          {
+            header: "Title",
+            id: "title",
+            renderCell: (row) => row.title,
+            sortKey: "title",
+          },
+          {
+            header: "Status",
+            id: "status",
+            renderCell: (row) => row.status,
+          },
+        ]}
+        getRowId={(row) => row.id}
+        label="Documents"
+        onSortChange={vi.fn()}
+        rows={rows}
+      />,
+    );
+
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers[0]).toHaveAttribute("data-alignment", "left");
+    expect(headers[1]).toHaveAttribute("data-alignment", "left");
+    const cells = screen.getAllByRole("cell");
+    expect(cells[0]).toHaveAttribute("data-alignment", "left");
+    expect(cells[0]?.firstElementChild).toHaveAttribute(
+      "data-alignment",
+      "left",
+    );
+    expect(screen.getByRole("button", { name: "Title" })).toHaveAttribute(
+      "type",
+      "button",
+    );
+  });
+
+  it("exposes semantic alignment defaults for table column responsibilities", () => {
+    expect(dataTableColumnAlignments).toEqual({
+      action: "center",
+      date: "left",
+      default: "left",
+      description: "left",
+      email: "left",
+      number: "right",
+      person: "left",
+      resource: "left",
+      selection: "center",
+      status: "center",
+    });
   });
 
   it("preserves the focused sort control while new rows load", () => {

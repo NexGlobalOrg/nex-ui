@@ -19,6 +19,8 @@ describe("meaningful-documentation", () => {
            * The adapter is the only layer that knows the transport shape.
            */`,
           'const description = "/** Format: email */";',
+          "/** Renders a labelled workspace option with its selection state. */ function WorkspaceOption() {}",
+          "/** Resolves the active language from stored or configured preferences. */ function getInitialLanguage() {}",
         ],
         invalid: [
           {
@@ -48,6 +50,18 @@ describe("meaningful-documentation", () => {
           {
             code: "/** Initialize variables. */ const value = 1;",
             errors: [{ messageId: "placeholder" }],
+          },
+          {
+            code: "/** Renders a button. */ function Button() {}",
+            errors: [{ messageId: "repetitive" }],
+          },
+          {
+            code: "/** Workspace option. */ const WorkspaceOption = 1;",
+            errors: [{ messageId: "repetitive" }],
+          },
+          {
+            code: "/** Returns the value. */ function getValue() {}",
+            errors: [{ messageId: "repetitive" }],
           },
         ],
       },

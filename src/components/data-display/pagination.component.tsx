@@ -202,6 +202,7 @@ export function Pagination({
   const [layout, setLayout] = useState<"desktop" | "tablet" | "mobile">(
     "desktop",
   );
+  const [isNarrow, setIsNarrow] = useState(false);
   useEffect(() => {
     const root = rootRef.current;
     if (root === null || typeof ResizeObserver === "undefined") {
@@ -215,6 +216,7 @@ export function Pagination({
      * @returns No value; state is updated for the matching layout.
      */
     const updateLayout = (width: number): void => {
+      setIsNarrow(width <= 288);
       if (width <= 448) {
         setLayout("mobile");
       } else if (width <= 640) {
@@ -245,7 +247,7 @@ export function Pagination({
   const tabletPageTokens = getTabletPageTokens(safePage, pageCount);
   const mobilePageLabel =
     labels.currentPage?.(pageCount === 0 ? 0 : safePage, pageCount) ??
-    (pageCount === 0 ? "Page 0 of 0" : `Page ${safePage} of ${pageCount}`);
+    `${labels.page(pageCount === 0 ? 0 : safePage)} / ${pageCount}`;
   const pageSizeOptionsForSelect: readonly SelectOption<string>[] =
     pageSizeOptions.map((size) => ({
       label: String(size),
@@ -260,176 +262,177 @@ export function Pagination({
       aria-label={labels.navigation}
       className={resolvedClassName}
       data-layout={layout}
+      data-narrow={isNarrow || undefined}
       ref={rootRef}
     >
-      <span className={styles["range"] ?? ""}>{labels.range(range)}</span>
-      <div className={styles["controls"] ?? ""}>
-        {pageSizeOptions.length > 1 && (
-          <Select
-            className={styles["pageSize"] ?? ""}
-            label={labels.pageSize}
-            onValueChange={(value) => {
-              const selectedSize = pageSizeOptions.find(
-                (size) => String(size) === value,
-              );
+      <span aria-live="polite" className={styles["range"] ?? ""}>
+        {labels.range(range)}
+      </span>
+      {pageSizeOptions.length > 1 && (
+        <Select
+          className={styles["pageSize"] ?? ""}
+          label={labels.pageSize}
+          onValueChange={(value) => {
+            const selectedSize = pageSizeOptions.find(
+              (size) => String(size) === value,
+            );
 
-              if (selectedSize !== undefined) {
-                onPageSizeChange(selectedSize);
-              }
-            }}
-            options={pageSizeOptionsForSelect}
-            value={String(pageSize)}
-          />
+            if (selectedSize !== undefined) {
+              onPageSizeChange(selectedSize);
+            }
+          }}
+          options={pageSizeOptionsForSelect}
+          value={String(pageSize)}
+        />
+      )}
+      <div className={styles["pages"] ?? ""}>
+        {layout === "desktop" && (
+          <div className={styles["desktopPages"] ?? ""} data-layout="desktop">
+            <IconButton
+              disabled={safePage <= 1 || pageCount === 0}
+              icon="chevrons-left"
+              label={labels.firstPage}
+              onClick={() => {
+                onPageChange(1);
+              }}
+              size="sm"
+            />
+            <IconButton
+              disabled={safePage <= 1 || pageCount === 0}
+              icon="chevron-left"
+              label={labels.previousPage}
+              onClick={() => {
+                onPageChange(safePage - 1);
+              }}
+              size="sm"
+            />
+            {pageTokens.map((token, index) =>
+              token === "ellipsis" ? (
+                <span
+                  aria-hidden="true"
+                  className={styles["ellipsis"] ?? ""}
+                  key={`ellipsis-${index}`}
+                >
+                  …
+                </span>
+              ) : (
+                <Button
+                  aria-current={token === safePage ? "page" : undefined}
+                  aria-label={labels.page(token)}
+                  className={
+                    token === safePage ? (styles["currentPage"] ?? "") : ""
+                  }
+                  key={token}
+                  onClick={() => {
+                    onPageChange(token);
+                  }}
+                  size="sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  {token}
+                </Button>
+              ),
+            )}
+            <IconButton
+              disabled={safePage >= pageCount || pageCount === 0}
+              icon="chevron-right"
+              label={labels.nextPage}
+              onClick={() => {
+                onPageChange(safePage + 1);
+              }}
+              size="sm"
+            />
+            <IconButton
+              disabled={safePage >= pageCount || pageCount === 0}
+              icon="chevrons-right"
+              label={labels.lastPage}
+              onClick={() => {
+                onPageChange(pageCount);
+              }}
+              size="sm"
+            />
+          </div>
         )}
-        <div className={styles["pages"] ?? ""}>
-          {layout === "desktop" && (
-            <div className={styles["desktopPages"] ?? ""} data-layout="desktop">
-              <IconButton
-                disabled={safePage <= 1 || pageCount === 0}
-                icon="chevrons-left"
-                label={labels.firstPage}
-                onClick={() => {
-                  onPageChange(1);
-                }}
-                size="sm"
-              />
-              <IconButton
-                disabled={safePage <= 1 || pageCount === 0}
-                icon="chevron-left"
-                label={labels.previousPage}
-                onClick={() => {
-                  onPageChange(safePage - 1);
-                }}
-                size="sm"
-              />
-              {pageTokens.map((token, index) =>
-                token === "ellipsis" ? (
-                  <span
-                    aria-hidden="true"
-                    className={styles["ellipsis"] ?? ""}
-                    key={`ellipsis-${index}`}
-                  >
-                    …
-                  </span>
-                ) : (
-                  <Button
-                    aria-current={token === safePage ? "page" : undefined}
-                    aria-label={labels.page(token)}
-                    className={
-                      token === safePage ? (styles["currentPage"] ?? "") : ""
-                    }
-                    key={token}
-                    onClick={() => {
-                      onPageChange(token);
-                    }}
-                    size="sm"
-                    type="button"
-                    variant="ghost"
-                  >
-                    {token}
-                  </Button>
-                ),
-              )}
-              <IconButton
-                disabled={safePage >= pageCount || pageCount === 0}
-                icon="chevron-right"
-                label={labels.nextPage}
-                onClick={() => {
-                  onPageChange(safePage + 1);
-                }}
-                size="sm"
-              />
-              <IconButton
-                disabled={safePage >= pageCount || pageCount === 0}
-                icon="chevrons-right"
-                label={labels.lastPage}
-                onClick={() => {
-                  onPageChange(pageCount);
-                }}
-                size="sm"
-              />
-            </div>
-          )}
-          {layout === "tablet" && (
-            <div className={styles["tabletPages"] ?? ""} data-layout="tablet">
-              <IconButton
-                disabled={safePage <= 1 || pageCount === 0}
-                icon="chevron-left"
-                label={labels.previousPage}
-                onClick={() => {
-                  onPageChange(safePage - 1);
-                }}
-                size="sm"
-              />
-              {tabletPageTokens.map((token, index) =>
-                token === "ellipsis" ? (
-                  <span
-                    aria-hidden="true"
-                    className={styles["ellipsis"] ?? ""}
-                    key={`ellipsis-${index}`}
-                  >
-                    …
-                  </span>
-                ) : (
-                  <Button
-                    aria-current={token === safePage ? "page" : undefined}
-                    aria-label={labels.page(token)}
-                    className={
-                      token === safePage ? (styles["currentPage"] ?? "") : ""
-                    }
-                    key={token}
-                    onClick={() => {
-                      onPageChange(token);
-                    }}
-                    size="sm"
-                    type="button"
-                    variant="ghost"
-                  >
-                    {token}
-                  </Button>
-                ),
-              )}
-              <IconButton
-                disabled={safePage >= pageCount || pageCount === 0}
-                icon="chevron-right"
-                label={labels.nextPage}
-                onClick={() => {
-                  onPageChange(safePage + 1);
-                }}
-                size="sm"
-              />
-            </div>
-          )}
-          {layout === "mobile" && (
-            <div className={styles["mobilePages"] ?? ""} data-layout="mobile">
-              <IconButton
-                disabled={safePage <= 1 || pageCount === 0}
-                icon="chevron-left"
-                label={labels.previousPage}
-                onClick={() => {
-                  onPageChange(safePage - 1);
-                }}
-                size="sm"
-              />
-              <span
-                aria-label={mobilePageLabel}
-                className={styles["mobileIndicator"] ?? ""}
-                role="status"
-              >
-                {mobilePageLabel}
-              </span>
-              <IconButton
-                disabled={safePage >= pageCount || pageCount === 0}
-                icon="chevron-right"
-                label={labels.nextPage}
-                onClick={() => {
-                  onPageChange(safePage + 1);
-                }}
-                size="sm"
-              />
-            </div>
-          )}
-        </div>
+        {layout === "tablet" && (
+          <div className={styles["tabletPages"] ?? ""} data-layout="tablet">
+            <IconButton
+              disabled={safePage <= 1 || pageCount === 0}
+              icon="chevron-left"
+              label={labels.previousPage}
+              onClick={() => {
+                onPageChange(safePage - 1);
+              }}
+              size="sm"
+            />
+            {tabletPageTokens.map((token, index) =>
+              token === "ellipsis" ? (
+                <span
+                  aria-hidden="true"
+                  className={styles["ellipsis"] ?? ""}
+                  key={`ellipsis-${index}`}
+                >
+                  …
+                </span>
+              ) : (
+                <Button
+                  aria-current={token === safePage ? "page" : undefined}
+                  aria-label={labels.page(token)}
+                  className={
+                    token === safePage ? (styles["currentPage"] ?? "") : ""
+                  }
+                  key={token}
+                  onClick={() => {
+                    onPageChange(token);
+                  }}
+                  size="sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  {token}
+                </Button>
+              ),
+            )}
+            <IconButton
+              disabled={safePage >= pageCount || pageCount === 0}
+              icon="chevron-right"
+              label={labels.nextPage}
+              onClick={() => {
+                onPageChange(safePage + 1);
+              }}
+              size="sm"
+            />
+          </div>
+        )}
+        {layout === "mobile" && (
+          <div className={styles["mobilePages"] ?? ""} data-layout="mobile">
+            <IconButton
+              disabled={safePage <= 1 || pageCount === 0}
+              icon="chevron-left"
+              label={labels.previousPage}
+              onClick={() => {
+                onPageChange(safePage - 1);
+              }}
+              size="sm"
+            />
+            <span
+              aria-label={mobilePageLabel}
+              className={styles["mobileIndicator"] ?? ""}
+              role="status"
+            >
+              {mobilePageLabel}
+            </span>
+            <IconButton
+              disabled={safePage >= pageCount || pageCount === 0}
+              icon="chevron-right"
+              label={labels.nextPage}
+              onClick={() => {
+                onPageChange(safePage + 1);
+              }}
+              size="sm"
+            />
+          </div>
+        )}
       </div>
     </nav>
   );

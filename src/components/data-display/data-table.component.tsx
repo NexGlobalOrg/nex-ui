@@ -3,6 +3,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/actions/button.component.js";
 import { Icon } from "@/components/actions/icon.js";
 import type { IconName } from "@/adapters/icon-adapter.js";
+import {
+  dataTableColumnMinWidths,
+  type DataTableAlignment,
+} from "@/components/data-display/data-table-layout.js";
 import { SkeletonTableBody } from "@/components/feedback/skeleton-composition.component.js";
 import type { SkeletonTableColumn } from "@/components/feedback/skeleton-composition.component.js";
 import styles from "@/components/data-display/data-table.module.css";
@@ -65,6 +69,10 @@ export interface DataTableColumn<Row> {
   readonly width?: CSSProperties["width"];
   /** Optional minimum column width retained inside the scrollable region. */
   readonly minWidth?: CSSProperties["minWidth"];
+  /** Maximum column width when content can wrap within the supplied limit. */
+  readonly maxWidth?: CSSProperties["maxWidth"];
+  /** Single horizontal alignment shared by the heading, values, sortable control, and placeholders. */
+  readonly alignment?: DataTableAlignment;
 }
 
 /**
@@ -197,13 +205,22 @@ export function DataTable<Row>({
                   : undefined;
                 const sortIndicator = getSortIndicator(activeDirection);
                 const ariaSort = getAriaSort(activeDirection);
+                const alignment = column.alignment ?? "left";
 
                 return (
                   <th
                     aria-sort={ariaSort}
+                    className={isSortable ? (styles["sortableCell"] ?? "") : ""}
+                    data-alignment={alignment}
                     key={column.id}
                     scope="col"
-                    style={{ minWidth: column.minWidth, width: column.width }}
+                    style={{
+                      maxWidth: column.maxWidth,
+                      minWidth:
+                        column.minWidth ?? dataTableColumnMinWidths.default,
+                      textAlign: alignment,
+                      width: column.width,
+                    }}
                   >
                     {isSortable ? (
                       <Button
@@ -224,6 +241,7 @@ export function DataTable<Row>({
                         <Icon
                           aria-hidden="true"
                           className={styles["sortIndicator"] ?? ""}
+                          data-alignment={alignment}
                           name={sortIndicator}
                         />
                       </Button>
@@ -237,7 +255,13 @@ export function DataTable<Row>({
           </thead>
           {isLoading ? (
             <SkeletonTableBody
-              columns={loading.columns}
+              columns={columns.map((column) => ({
+                ...(loading.columns.find((item) => item.id === column.id) ?? {
+                  id: column.id,
+                  label: "",
+                }),
+                alignment: column.alignment ?? "left",
+              }))}
               rows={loading.rows ?? 4}
             />
           ) : (
@@ -247,9 +271,23 @@ export function DataTable<Row>({
             >
               {rows.map((row) => (
                 <tr key={getRowId(row)}>
-                  {columns.map((column) => (
-                    <td key={column.id}>{column.renderCell(row)}</td>
-                  ))}
+                  {columns.map((column) => {
+                    const alignment = column.alignment ?? "left";
+                    return (
+                      <td
+                        data-alignment={alignment}
+                        key={column.id}
+                        style={{ textAlign: alignment }}
+                      >
+                        <div
+                          className={styles["cellContent"] ?? ""}
+                          data-alignment={alignment}
+                        >
+                          {column.renderCell(row)}
+                        </div>
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>

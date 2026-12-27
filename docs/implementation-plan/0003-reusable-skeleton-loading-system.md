@@ -274,3 +274,12 @@ The accessible skeleton composition API is available in Nex UI `0.4.0` and
 consumed by NexSignVault's search, dashboard, select, and envelope table
 loading states. Unit, coverage, lint, type, architecture, build, package, and
 consumer gates passed. No automated browser validation or commits were added.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

@@ -12,18 +12,20 @@ custom validators, scripts, hooks, CI, or coverage.
 
 ## Implementation
 
-1. Read `AGENTS.md`, the exact failing command output, the corresponding
-   config, custom rule, test, and `docs/engineering/QUALITY_GATES.md`.
+1. Read `AGENTS.md`, the
+   [mandatory implementation workflow](../../../docs/engineering/IMPLEMENTATION_WORKFLOW.md),
+   the exact failing command output, the corresponding config, custom rule,
+   test, and `docs/engineering/QUALITY_GATES.md`.
 2. Reproduce the smallest failure. Trace it to a source, configuration, tool
    compatibility, or test-contract cause.
 3. Fix the underlying cause while preserving every existing gate. Add a
    focused regression test for behavior or custom validation.
    Never use `.gitignore` to hide source, tests, or quality-gate artifacts.
 4. Preserve `noInlineConfig`, unused inline-config errors, `--max-warnings=0`,
-   strict TypeScript, coverage thresholds, architecture boundaries, and source
-   comment checking.
-5. Run focused unit-only checks and related static gates, followed by
-   `pnpm quality`. That canonical pipeline runs unit tests and enforces
+   strict TypeScript, coverage thresholds, architecture boundaries, source
+   comment checking, design governance, and component documentation coverage.
+5. Run focused unit-only checks and related static gates, then record actual
+   outcomes and run `pnpm quality`. That canonical pipeline runs unit tests and enforces
    coverage; browser suites are not a prerequisite.
 6. For custom ESLint policies, evaluate maintained rules first. Implement
    project-specific rules only in `packages/eslint-plugin-nex-ui`; register,

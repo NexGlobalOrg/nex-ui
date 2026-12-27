@@ -34,15 +34,9 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
+      "@showcase/*": ["showcase/src/*"],
       "@scripts/*": ["scripts/*"]
     }
   },
-  "include": [
-    "src",
-    "tests",
-    "storybook",
-    "vite.config.ts",
-    "vite.storybook.config.ts",
-    "vitest.config.ts"
-  ]
+  "include": ["src", "tests", "showcase", "vite.config.ts", "vitest.config.ts"]
 }

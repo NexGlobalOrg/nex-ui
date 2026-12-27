@@ -185,3 +185,12 @@ Existing Popover, Motion and accessibility infrastructure.
 Nex UI now exposes generic Dialog, AlertDialog and Toast components. The
 implementation preserves controlled and uncontrolled visibility, focus,
 dismissal, theme scope, MotionPresence lifecycle and reduced-motion behavior.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

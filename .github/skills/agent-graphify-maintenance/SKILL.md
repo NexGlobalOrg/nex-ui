@@ -31,10 +31,12 @@ relationships change.
    never exclude the whole output directory without tracking evidence.
 5. Keep canonical docs as the source for lengthy policies; agent and skill
    files should link to them rather than duplicate mutable inventories.
+   README, maintained Markdown, and screenshots follow
+   [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md).
 
 ## Validation
 
-Run `pnpm docs:check`, format validation, and affected architecture checks.
+Run `pnpm test:docs`, `pnpm docs:check`, format validation, and affected architecture checks.
 When Graphify is configured, verify graph freshness and inspect the changed
 artifacts.
 

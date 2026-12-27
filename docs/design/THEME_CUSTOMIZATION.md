@@ -8,6 +8,13 @@ roles. `themeColorTokens` exposes the same allowlist at runtime for tooling.
 Overrides merge with complete built-in defaults; omitted properties remain
 unchanged.
 
+Spacing overrides map to the defined `--nex-spacing-compact` and
+`--nex-spacing-comfortable` tokens. Density `compact` resolves through
+`--nex-density-scale-compact`; elevation presets emit
+`var(--nex-elevation-sm)` / `var(--nex-elevation-md)` or `none`. All override
+names emitted by `themeConfigurationToVariables` are defined in the primitive
+token layer and validated by the token/theme checks.
+
 Color values accept constrained color literals only. Font strings reject
 structural CSS characters. Length values require a supported CSS unit.
 Elevation accepts named presets rather than arbitrary shadow strings. Unknown

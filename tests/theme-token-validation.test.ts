@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { inspectThemeTokens } from "@scripts/check-theme-tokens.mjs";
@@ -105,6 +107,42 @@ describe("theme token validation", () => {
 
     expect(inspectThemeTokens(completeTheme, circularPrimitives)).toContain(
       "Theme tokens contain a circular reference through --nex-space-1.",
+    );
+  });
+});
+
+describe("token architecture contract", () => {
+  it("defines density, elevation, dimension, typography, and motion tokens used by components and theme configuration", () => {
+    const primitives = readFileSync("src/tokens/primitives.css", "utf8");
+    const requiredTokens = [
+      "--nex-density-scale-comfortable",
+      "--nex-density-scale-compact",
+      "--nex-spacing-compact",
+      "--nex-spacing-comfortable",
+      "--nex-spacing-icon-text",
+      "--nex-elevation-sm",
+      "--nex-elevation-md",
+      "--nex-shadow-sm",
+      "--nex-shadow-md",
+      "--nex-dialog-width-md",
+      "--nex-popover-max-height",
+      "--nex-control-indicator-size",
+      "--nex-switch-track-width",
+      "--nex-letter-spacing-wide",
+      "--nex-line-height-none",
+      "--nex-z-local",
+      "--nex-motion-instant",
+    ];
+    for (const token of requiredTokens) {
+      expect(primitives).toContain(`${token}:`);
+    }
+    expect(primitives).toContain("--nex-shadow-sm: var(--nex-elevation-sm);");
+    expect(primitives).toContain("--nex-shadow-md: var(--nex-elevation-md);");
+    expect(primitives).toContain(
+      "--nex-motion-enter-duration: var(--nex-motion-normal);",
+    );
+    expect(primitives).toContain(
+      "--nex-motion-delay-short: var(--nex-motion-stagger);",
     );
   });
 });

@@ -117,6 +117,26 @@ function hasCanonicalOwnership(filename, elementName, functionName, node) {
   }
 
   if (
+    elementName === "textarea" &&
+    normalizedFilename.endsWith(
+      "/src/components/inputs/text-area.component.tsx",
+    ) &&
+    functionName === "renderTextArea"
+  ) {
+    return true;
+  }
+
+  if (
+    elementName === "button" &&
+    normalizedFilename.endsWith(
+      "/src/components/overlays/dropdown-menu.component.tsx",
+    ) &&
+    functionName === "DropdownMenuContent"
+  ) {
+    return true;
+  }
+
+  if (
     elementName === "input" &&
     normalizedFilename.endsWith(
       "/src/components/inputs/file-input.component.tsx",
@@ -168,6 +188,17 @@ function hasCanonicalOwnership(filename, elementName, functionName, node) {
     ) &&
     functionName === "RadioGroup" &&
     getJSXAttributeValue(node.openingElement, "type") === "radio"
+  ) {
+    return true;
+  }
+
+  if (
+    elementName === "input" &&
+    normalizedFilename.endsWith(
+      "/src/components/inputs/async-select.component.tsx",
+    ) &&
+    functionName === "AsyncSelect" &&
+    getJSXAttributeValue(node.openingElement, "type") === "hidden"
   ) {
     return true;
   }

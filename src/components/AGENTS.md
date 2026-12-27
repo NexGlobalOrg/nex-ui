@@ -9,6 +9,18 @@
   loading, invalid, and selected states.
 - Follow [responsive component policy](../../docs/design/RESPONSIVE_COMPONENTS.md)
   for spacing, narrow containers, overflow and manual visual verification.
+- Table columns require effective minimum widths and one authoritative column
+  alignment (`left`, `center`, or `right`) shared by the header, body cells,
+  sortable control, composite cell group, and loading skeleton. Use the shared
+  `dataTableColumnAlignments` semantic defaults; never configure header and body
+  alignment independently or compensate with page CSS, extra padding, or
+  width-stretching wrappers. Keep scrolling inside the table region and
+  pagination outside it; never truncate pagination labels or hide columns for
+  mobile. Localize controls and verify narrow containers in both themes. The shared
+  Pagination footer owns balanced token-based padding, group/control gaps,
+  minimum height, and consistent navigation targets; pages must not add local
+  padding or margins to separate it from a table. Keep loading placeholders on
+  the same footer padding and height tokens.
 - Reserve action space across state changes and keep single-line content
   shrinkable. Selection triggers retain a trailing chevron and use the shared
   anchor-width overlay behavior; avoid product-specific sizing overrides.
@@ -32,6 +44,9 @@
   when pending content has a predictable shape. Use `SkeletonRegion` for
   consumer-composed layouts, keep labels consumer-localized, and never expose
   placeholder rows as options, buttons, or links.
+- Use `SplashScreen` only for blocking startup, contextual skeletons for
+  structured content, and action-level loading for individual operations.
+  Never invent progress or delays; use shared motion and theme tokens.
 - Overlays retain theme scope and require accessible names, Escape/outside
   dismissal, focus entry/restoration, and modal-appropriate Tab behavior.
   Keep positioning, collision handling and portal behavior in the shared

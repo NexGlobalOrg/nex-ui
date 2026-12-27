@@ -27,6 +27,16 @@ describe("no-unauthorized-native-controls", () => {
               "/workspace/src/components/inputs/text-input.component.tsx",
           },
           {
+            code: "function renderTextArea() { return <textarea />; }",
+            filename:
+              "/workspace/src/components/inputs/text-area.component.tsx",
+          },
+          {
+            code: 'function DropdownMenuContent() { return <button role="menuitem" />; }',
+            filename:
+              "/workspace/src/components/overlays/dropdown-menu.component.tsx",
+          },
+          {
             code: 'function renderFileInput() { return <input type="file" />; }',
             filename:
               "/workspace/src/components/inputs/file-input.component.tsx",
@@ -54,6 +64,11 @@ describe("no-unauthorized-native-controls", () => {
               "/workspace/src/components/inputs/radio-group.component.tsx",
           },
           {
+            code: 'function AsyncSelect() { return <input type="hidden" />; }',
+            filename:
+              "/workspace/src/components/inputs/async-select.component.tsx",
+          },
+          {
             code: 'function Select() { return <input type="hidden" />; }',
             filename: "/workspace/src/components/inputs/select.component.tsx",
           },
@@ -76,6 +91,23 @@ describe("no-unauthorized-native-controls", () => {
             errors: [{ messageId: "unauthorized" }],
           },
           {
+            code: "function Page() { return <textarea />; }",
+            filename: "/workspace/src/pages/page.tsx",
+            errors: [{ messageId: "unauthorized" }],
+          },
+          {
+            code: "function Other() { return <textarea />; }",
+            filename:
+              "/workspace/src/components/inputs/text-area.component.tsx",
+            errors: [{ messageId: "unauthorized" }],
+          },
+          {
+            code: 'function Other() { return <button role="menuitem" />; }',
+            filename:
+              "/workspace/src/components/overlays/dropdown-menu.component.tsx",
+            errors: [{ messageId: "unauthorized" }],
+          },
+          {
             code: "const NativeButton = 'button'; function Page() { return <NativeButton />; }",
             filename: "/workspace/src/pages/page.tsx",
             errors: [{ messageId: "unauthorized" }],
@@ -88,6 +120,12 @@ describe("no-unauthorized-native-controls", () => {
           {
             code: 'import React from "react"; React.createElement("textarea");',
             filename: "/workspace/src/pages/page.tsx",
+            errors: [{ messageId: "unauthorized" }],
+          },
+          {
+            code: 'function AsyncSelect() { return <input type="text" />; }',
+            filename:
+              "/workspace/src/components/inputs/async-select.component.tsx",
             errors: [{ messageId: "unauthorized" }],
           },
           {

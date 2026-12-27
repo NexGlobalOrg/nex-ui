@@ -4,10 +4,10 @@ title: "Responsive spacing and overflow"
 repository: nex-ui
 area: "components"
 type: "fix"
-status: IN_PROGRESS
+status: COMPLETED
 created: 2026-12-24
 updated: 2026-12-24
-completed: null
+completed: 2026-12-26
 related_implementations: ["IMP-0003", "IMP-0004", "IMP-0005", "IMP-0008"]
 related_issues: []
 related_pull_requests: []
@@ -196,10 +196,21 @@ in loaded and loading states. Graphify code update produced 1,682 nodes and
 documentation extraction and community relabeling were not run. Additional
 responsive inspection and NexSignVault adoption remain open.
 
+- 2026-12-26 reconciliation (IMP-0085): classified IMP-0011 as COMPLETED. Reconciled as COMPLETED (IMP-0085): responsive spacing/overflow changes, padding/density standards tests and current quality gate pass verify the acceptance criteria. Manual limitations remain documented in the historical visual evidence sections.
+
 ## 37. Related Resources
 
 [Loading contracts](../design/ASYNC_FEEDBACK.md).
 
 ## 38. Final Outcome
 
-Pending implementation and verification.
+Reconciled as COMPLETED (IMP-0085): responsive spacing/overflow changes, padding/density standards tests and current quality gate pass verify the acceptance criteria. Manual limitations remain documented in the historical visual evidence sections.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

@@ -260,3 +260,12 @@ Delivered the additive public MultiSelect API in Nex UI 0.8.0 and verified it
 through an isolated package consumer and the NexSignVault dependency boundary.
 Both repositories' full quality pipelines pass. The local artifact remains
 unpublished, and no product workflow was changed without a concrete use case.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

@@ -55,7 +55,7 @@ export interface PopoverProps {
   /** Callback invoked by Escape or an outside press. */
   readonly onClose: () => void;
   /** Surface semantics; defaults to a named dialog. */
-  readonly role?: "dialog" | "listbox" | "presentation";
+  readonly role?: "dialog" | "listbox" | "menu" | "presentation";
   /** Keep trigger focus in place for active-descendant composites. */
   readonly manageFocus?: boolean;
   /** Whether the anchored surface is visible; defaults to `true`. */

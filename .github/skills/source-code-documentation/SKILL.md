@@ -29,6 +29,10 @@ source-comment violation.
 5. Inspect actual parser-reported comments. ESLint owns JavaScript and
    TypeScript; the scanner owns CSS, HTML and shell. Keep documentation
    examples outside source comment nodes.
+6. Repository README, maintained Markdown, and screenshots follow
+   [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md);
+   update them with affected behavior, commands, architecture, or visual
+   examples and keep local references/screenshots valid.
 
 ## Validation
 

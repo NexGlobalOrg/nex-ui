@@ -3,10 +3,11 @@
   z-index: var(--nex-z-popover);
   box-sizing: border-box;
   max-width: 100%;
-  max-height: min(90dvh, 60rem);
+  max-height: var(--nex-popover-max-height);
   overflow: auto;
+  overscroll-behavior: contain;
   border: var(--nex-border-width) solid var(--nex-color-border);
-  border-radius: var(--nex-radius-lg);
+  border-radius: var(--nex-radius-md);
   color: var(--nex-color-text-primary);
   background-color: var(--nex-color-surface-overlay);
   box-shadow: var(--nex-shadow-md);

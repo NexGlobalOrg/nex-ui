@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798128384.0670593,
-    "seen": 1798129401.312038,
-    "ast_hash": "706116a2c7eb7199ad8b278580d7ac7f",
+    "mtime": 1798226176.7345748,
+    "seen": 1798226329.179295,
+    "ast_hash": "17d7a03c3b0891c58ee0ae7583912a3b",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -270,15 +270,15 @@
     "semantic_hash": ""
   },
   "src/components/overlays/popover.component.tsx": {
-    "mtime": 1798087390.1259558,
-    "seen": 1798089298.278551,
-    "ast_hash": "646112f309c4855c7112d28e8015965d",
+    "mtime": 1798140443.1145415,
+    "seen": 1798225059.490206,
+    "ast_hash": "6b432fe5094c898c96d10d9de142e103",
     "semantic_hash": ""
   },
   "src/components/overlays/popover.module.css": {
-    "mtime": 1798072756.841502,
-    "seen": 1798073189.086355,
-    "ast_hash": "428ca6575d8c4941825a836b2e0c99e7",
+    "mtime": 1798140443.1200025,
+    "seen": 1798225059.490208,
+    "ast_hash": "c77f2eaec535eb7439d698075d7316ea",
     "semantic_hash": ""
   },
   "src/components/overlays/popover.module.d.css.ts": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "src/components/overlays/popover.test.tsx": {
-    "mtime": 1798099348.0138223,
-    "seen": 1798099397.6934268,
-    "ast_hash": "15dcd0b350e8610a9cf793666b8466f6",
+    "mtime": 1798140443.123519,
+    "seen": 1798225059.490211,
+    "ast_hash": "9e7801dbe5cdabb01f0601b14ed29651",
     "semantic_hash": ""
   },
   "src/components/theme/theme-switcher.component.tsx": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/index.ts": {
-    "mtime": 1798127550.7026978,
-    "seen": 1798129401.312287,
-    "ast_hash": "758c35f1e3c8f9039bb7046b1aef1c93",
+    "mtime": 1798225419.21892,
+    "seen": 1798226329.1795478,
+    "ast_hash": "10d4247e5a19c8c49ce5df9c87e7b5f2",
     "semantic_hash": ""
   },
   "src/providers/theme-provider.tsx": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/showcase/stories.tsx": {
-    "mtime": 1798127637.397781,
-    "seen": 1798129401.312304,
-    "ast_hash": "6642b149211f956b0325ea61f622296e",
+    "mtime": 1798225432.883805,
+    "seen": 1798226329.179563,
+    "ast_hash": "edfe7c9f619b7d813c883d88d2f7c8bf",
     "semantic_hash": ""
   },
   "src/styles.css": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "src/tokens/primitives.css": {
-    "mtime": 1798089828.0642445,
-    "seen": 1798090896.4914382,
-    "ast_hash": "278196628971c3644d17fa04ad464ff3",
+    "mtime": 1798140443.125863,
+    "seen": 1798225059.490248,
+    "ast_hash": "d9f646d7314db02cc0ef0e17b55b540d",
     "semantic_hash": ""
   },
   "src/tokens/semantic.css": {
@@ -456,15 +456,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798123521.4282937,
-    "seen": 1798123685.916481,
-    "ast_hash": "e4be28b9dbd1ca78fcedbad2224a29ca",
+    "mtime": 1798221931.9807813,
+    "seen": 1798225059.490331,
+    "ast_hash": "b444dd96c779297dc540cc28d6ab0348",
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1798128405.4121811,
-    "seen": 1798129401.312442,
-    "ast_hash": "a969b34e77a8ba6cad9d3fd34a19aae9",
+    "mtime": 1798225366.4195218,
+    "seen": 1798226329.179662,
+    "ast_hash": "c9be395bd20c51d1fabfdbe462d459e1",
     "semantic_hash": ""
   },
   "README.md": {
@@ -504,15 +504,15 @@
     "semantic_hash": ""
   },
   "docs/design/COMPONENT_INVENTORY.md": {
-    "mtime": 1798127637.5458918,
-    "seen": 1798129401.3124638,
-    "ast_hash": "6fccbf24f4eeecad82c4011e965a1f8c",
+    "mtime": 1798226148.0226238,
+    "seen": 1798226329.179682,
+    "ast_hash": "4ec7333467e51ee4d9d40ed69ec3f114",
     "semantic_hash": ""
   },
   "docs/design/DESIGN_TOKENS.md": {
-    "mtime": 1798099531.1680405,
-    "seen": 1798099827.4051971,
-    "ast_hash": "2413e9377fce4765ef2ff0283fb5df71",
+    "mtime": 1798140443.1287806,
+    "seen": 1798225059.490355,
+    "ast_hash": "9c9291655fd3860bcd9a5c07d0941d03",
     "semantic_hash": ""
   },
   "docs/design/THEME_ARCHITECTURE.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "src/components/AGENTS.md": {
-    "mtime": 1798123521.4297602,
-    "seen": 1798123685.916538,
-    "ast_hash": "280c9fced36ac68b634228bece762672",
+    "mtime": 1798225447.5039632,
+    "seen": 1798226329.179753,
+    "ast_hash": "00d7d222541a9372370a19a02dc356b4",
     "semantic_hash": ""
   },
   "storybook/index.html": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "docs/design/ASYNC_FEEDBACK.md": {
-    "mtime": 1798123526.9704492,
-    "seen": 1798123685.916493,
-    "ast_hash": "4183cb9b542b4086ee84a8fe130b5aee",
+    "mtime": 1798225447.5030093,
+    "seen": 1798226329.179678,
+    "ast_hash": "512baf2289aba8863ae7041a2c39d6b0",
     "semantic_hash": ""
   },
   "docs/audits/2026-12-23-consolidation-readiness/COMPONENT_INVENTORY.md": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "src/adapters/floating-ui-adapter.tsx": {
-    "mtime": 1798087390.1248422,
-    "seen": 1798089298.278471,
-    "ast_hash": "1fa06b6aecf065a374466171920c244f",
+    "mtime": 1798140443.1110418,
+    "seen": 1798225059.4900281,
+    "ast_hash": "6731063f27e4172eaaf6d26114733e78",
     "semantic_hash": ""
   },
   "src/themes/theme-tokens.ts": {
@@ -1188,9 +1188,9 @@
     "semantic_hash": ""
   },
   ".github/skills/accessibility-visual-quality/SKILL.md": {
-    "mtime": 1798123521.432479,
-    "seen": 1798123685.916466,
-    "ast_hash": "28a8d086124ba8b27bf40bc61033aefb",
+    "mtime": 1798221931.9871087,
+    "seen": 1798225059.49031,
+    "ast_hash": "84f91a9f6d94e081dcdbb3c0d9750d5e",
     "semantic_hash": ""
   },
   ".github/skills/agent-graphify-maintenance/SKILL.md": {
@@ -1200,15 +1200,15 @@
     "semantic_hash": ""
   },
   ".github/skills/component-development/SKILL.md": {
-    "mtime": 1798123521.4312294,
-    "seen": 1798123685.916468,
-    "ast_hash": "473efc9e1740e955675092050d102b80",
+    "mtime": 1798225877.6727245,
+    "seen": 1798226329.1796422,
+    "ast_hash": "10ed1c78ea8f2ef0aa674c529b2ce1da",
     "semantic_hash": ""
   },
   ".github/skills/component-testing/SKILL.md": {
-    "mtime": 1798098647.5510154,
-    "seen": 1798098808.1272671,
-    "ast_hash": "99504b133397485dd4e23e72ed6bc62a",
+    "mtime": 1798221931.988978,
+    "seen": 1798225059.490315,
+    "ast_hash": "028e02ba75d25f8793eed35504f2ab91",
     "semantic_hash": ""
   },
   ".github/skills/design-system/SKILL.md": {
@@ -1326,9 +1326,9 @@
     "semantic_hash": ""
   },
   "src/showcase/showcase.test.tsx": {
-    "mtime": 1798128052.2413793,
-    "seen": 1798129401.3123,
-    "ast_hash": "cc99b8c5b6ee850396f1f08b4f57cd7e",
+    "mtime": 1798225485.2239656,
+    "seen": 1798226329.17956,
+    "ast_hash": "a0db0f3e7c4e3eba26686211dd035f5a",
     "semantic_hash": ""
   },
   "docs/implementation-plan/0002-unit-only-testing-governance.md": {
@@ -1338,15 +1338,15 @@
     "semantic_hash": ""
   },
   "src/components/feedback/skeleton-composition.component.tsx": {
-    "mtime": 1798123534.4179943,
-    "seen": 1798123685.916341,
-    "ast_hash": "0488348f5a1e3bba62477a75c1448e84",
+    "mtime": 1798224587.612688,
+    "seen": 1798225059.490104,
+    "ast_hash": "dcf734328df73a17a41e1f83ec9f1b47",
     "semantic_hash": ""
   },
   "src/components/feedback/skeleton-composition.module.css": {
-    "mtime": 1798123372.1641192,
-    "seen": 1798123685.916342,
-    "ast_hash": "399d04a99b26b992bcb7238a5503f4af",
+    "mtime": 1798224560.0072405,
+    "seen": 1798225059.4901052,
+    "ast_hash": "2fe06250087bdaadb085bdff81d071a3",
     "semantic_hash": ""
   },
   "docs/implementation-plan/0003-reusable-skeleton-loading-system.md": {
@@ -1386,21 +1386,21 @@
     "semantic_hash": ""
   },
   "src/components/data-display/data-table.component.tsx": {
-    "mtime": 1798123372.168859,
-    "seen": 1798123685.9163132,
-    "ast_hash": "37718f34677207ff93cc2d7e997b3e5b",
+    "mtime": 1798225088.1807034,
+    "seen": 1798226329.1793861,
+    "ast_hash": "593a0512c3cc09bbac78cc2ad7939c46",
     "semantic_hash": ""
   },
   "src/components/data-display/data-table.module.css": {
-    "mtime": 1798123372.1713307,
-    "seen": 1798123685.9163148,
-    "ast_hash": "32ab5c16323fc69036fc81e2a10d5bc8",
+    "mtime": 1798225088.1824234,
+    "seen": 1798226329.1793878,
+    "ast_hash": "8f35d43df214ef72df52eb8b61a0d51f",
     "semantic_hash": ""
   },
   "src/components/data-display/data-table.test.tsx": {
-    "mtime": 1798123507.5268764,
-    "seen": 1798123685.9163158,
-    "ast_hash": "e19b87c6e029f2b5cf34d69205a4ce39",
+    "mtime": 1798225088.1838183,
+    "seen": 1798226329.179389,
+    "ast_hash": "3b8bbe1541978ffc517cb0e46f77a5a1",
     "semantic_hash": ""
   },
   "src/components/data-display/filter-chip.component.tsx": {
@@ -1422,21 +1422,21 @@
     "semantic_hash": ""
   },
   "src/components/data-display/pagination.component.tsx": {
-    "mtime": 1798124795.2869918,
-    "seen": 1798125036.298095,
-    "ast_hash": "56da331819294f28f09ef7c0dddacbe1",
+    "mtime": 1798224623.10898,
+    "seen": 1798225059.4900749,
+    "ast_hash": "646ea4eb944e8b109c96c7cd3f427ba3",
     "semantic_hash": ""
   },
   "src/components/data-display/pagination.module.css": {
-    "mtime": 1798124966.4299848,
-    "seen": 1798125036.2980962,
-    "ast_hash": "bed879bcef4aeda359ed986fee3ecd3a",
+    "mtime": 1798224615.8683217,
+    "seen": 1798225059.4900758,
+    "ast_hash": "e1601b60ae0abab3be2d3616591affb1",
     "semantic_hash": ""
   },
   "src/components/data-display/pagination.test.tsx": {
-    "mtime": 1798128012.6353397,
-    "seen": 1798129401.312145,
-    "ast_hash": "af6b602609e5e7b661270b0818b1fac7",
+    "mtime": 1798224643.183075,
+    "seen": 1798225059.490078,
+    "ast_hash": "2ca3ac03552f01dfafcf4d2deee2f38f",
     "semantic_hash": ""
   },
   "src/components/inputs/search-input.component.tsx": {
@@ -1476,8 +1476,8 @@
     "semantic_hash": ""
   },
   "docs/implementation-plan/0005-controlled-data-table-and-filter-primitives.md": {
-    "mtime": 1798095803.9917347,
-    "seen": 1798096579.930899,
+    "mtime": 1798224699.3454313,
+    "seen": 1798225059.490391,
     "ast_hash": "18b7b026d0143f43f4bea1ca1cbaf1e0",
     "semantic_hash": ""
   },
@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "docs/implementation-plan/0008-visual-consistency-and-dimension-stability.md": {
-    "mtime": 1798113634.8430586,
-    "seen": 1798113672.680436,
-    "ast_hash": "cd712598f1d727d25804e3baff9177f1",
+    "mtime": 1798221931.9914591,
+    "seen": 1798225059.490397,
+    "ast_hash": "13fd32634f3beb7cf6af46790b128c3a",
     "semantic_hash": ""
   },
   "scripts/release-workflow.test.mjs": {
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "docs/design/RESPONSIVE_COMPONENTS.md": {
-    "mtime": 1798123521.4265857,
-    "seen": 1798123685.916501,
-    "ast_hash": "cf4be64dbef4a33a10b38dbc43b2115d",
+    "mtime": 1798224653.13243,
+    "seen": 1798225059.49036,
+    "ast_hash": "e0db33d44ebd93e6817ee6d3ba0700d7",
     "semantic_hash": ""
   },
   "docs/implementation-plan/0011-responsive-spacing-and-overflow.md": {
@@ -1608,9 +1608,9 @@
     "semantic_hash": ""
   },
   "docs/implementation-plan/0013-responsive-pagination.md": {
-    "mtime": 1798125040.7035148,
-    "seen": 1798125375.094354,
-    "ast_hash": "85a67d63b7398070e0dd7bab138c90a6",
+    "mtime": 1798225042.8816,
+    "seen": 1798225059.4904058,
+    "ast_hash": "e38951dcac98b3e8ab7852bdecac4f0c",
     "semantic_hash": ""
   },
   "src/components/feedback/toast.component.tsx": {
@@ -1698,15 +1698,51 @@
     "semantic_hash": ""
   },
   "docs/implementation-plan/0014-complete-design-system-experience.md": {
-    "mtime": 1798127752.7616222,
-    "seen": 1798129401.3125231,
-    "ast_hash": "f4ae0cbb5b70330aeddee5fb04a94c36",
+    "mtime": 1798129426.9200795,
+    "seen": 1798225059.490407,
+    "ast_hash": "fa76ee991195374a072551de781d75b1",
     "semantic_hash": ""
   },
   "docs/implementation-plan/0015-public-file-dropzone-and-upload.md": {
     "mtime": 1798127637.4757538,
     "seen": 1798129401.312525,
     "ast_hash": "a5543f8b42cb722406f1664fa922a318",
+    "semantic_hash": ""
+  },
+  "src/components/data-display/data-table-layout.ts": {
+    "mtime": 1798224587.6077285,
+    "seen": 1798225059.49006,
+    "ast_hash": "4c462b26e03d3999e1d1055d6155868a",
+    "semantic_hash": ""
+  },
+  "docs/implementation-plan/0016-modal-anchored-popover-layering.md": {
+    "mtime": 1798141513.1732626,
+    "seen": 1798225059.490411,
+    "ast_hash": "050d4fcfd91092464f3d67e943cba994",
+    "semantic_hash": ""
+  },
+  "src/components/feedback/splash-screen.component.tsx": {
+    "mtime": 1798225409.1751025,
+    "seen": 1798226329.17944,
+    "ast_hash": "656ac0d34667dbbaac64e3a33ecb5a5b",
+    "semantic_hash": ""
+  },
+  "src/components/feedback/splash-screen.module.css": {
+    "mtime": 1798226167.4501693,
+    "seen": 1798226329.179443,
+    "ast_hash": "d6532788b408c1c3309f9594243d0795",
+    "semantic_hash": ""
+  },
+  "src/components/feedback/splash-screen.test.tsx": {
+    "mtime": 1798225409.1860433,
+    "seen": 1798226329.179444,
+    "ast_hash": "15c562da7a874a9fc911db2f0018a45e",
+    "semantic_hash": ""
+  },
+  "docs/implementation-plan/0017-application-splash-screen.md": {
+    "mtime": 1798226142.0429857,
+    "seen": 1798226329.179741,
+    "ast_hash": "1f02c46edcac65c7cd474c1d17d6cc99",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

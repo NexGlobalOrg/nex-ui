@@ -104,6 +104,12 @@ export default tseslint.config(
     },
     rules: {
       ...jsdocRules,
+      "jsdoc/informative-docs": "error",
+      "jsdoc/require-description-complete-sentence": "error",
+      "jsdoc/require-throws": "error",
+      "jsdoc/require-throws-description": "error",
+      "jsdoc/require-template": "error",
+      "jsdoc/require-template-description": "error",
       "jsdoc/check-tag-names": [
         "error",
         {
@@ -175,7 +181,11 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+    files: [
+      "src/**/*.{ts,tsx}",
+      "tests/**/*.{ts,tsx}",
+      "showcase/**/*.{ts,tsx}",
+    ],
     rules: {
       "nex-ui/require-export-documentation": "error",
       "no-restricted-syntax": ["error", ...relativeImportSyntaxRestrictions],
@@ -201,6 +211,7 @@ export default tseslint.config(
   {
     files: [
       "src/**/*.{test,spec}.{cjs,js,jsx,mjs,mts,ts,tsx}",
+      "showcase/**/*.{test,spec}.{cjs,js,jsx,mjs,mts,ts,tsx}",
       "tests/**/*.{cjs,js,jsx,mjs,mts,ts,tsx}",
     ],
     rules: {
@@ -231,6 +242,42 @@ export default tseslint.config(
             {
               group: ["@nexsignvault/*"],
               message: "Nex UI must not depend on NexSignVault packages.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["showcase/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            relativeImportRestriction,
+            {
+              group: [
+                "@/components/**",
+                "@/adapters/**",
+                "@/accessibility/**",
+                "@/motion/**",
+                "@/providers/**",
+                "@/themes/**",
+                "@/tokens/**",
+                "@/showcase/**",
+              ],
+              message:
+                "Showcase code must consume Nex UI only through public package entry points.",
+            },
+            {
+              group: ["@nexsignvault/*"],
+              message: "Nex UI must not depend on NexSignVault packages.",
+            },
+            {
+              group: ["lucide-react"],
+              message:
+                "Use the Nex UI Icon interface; only the icon adapter imports Lucide.",
             },
           ],
         },

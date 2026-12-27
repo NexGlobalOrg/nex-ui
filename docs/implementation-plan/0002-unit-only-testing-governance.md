@@ -183,3 +183,12 @@ The CHANGELOG Unreleased entry links this record and no external implementation 
 The unit-only policy is enforced by lint and CI; all quality gates pass without
 browser automation, while the component gallery remains available for manual
 review.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

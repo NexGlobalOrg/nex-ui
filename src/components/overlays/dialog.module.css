@@ -11,9 +11,11 @@
 }
 
 .surface {
-  width: min(32rem, 100%);
+  display: flex;
+  min-width: 0;
   max-height: calc(100dvh - (var(--nex-space-4) * 2));
-  overflow: auto;
+  flex-direction: column;
+  overflow: hidden;
   border: var(--nex-border-width) solid var(--nex-color-border);
   border-radius: var(--nex-radius-lg);
   color: var(--nex-color-text-primary);
@@ -21,32 +23,93 @@
   box-shadow: var(--nex-shadow-md);
 }
 
+.sm {
+  width: min(var(--nex-dialog-width-sm), 100%);
+}
+
+.md {
+  width: min(var(--nex-dialog-width-md), 100%);
+}
+
+.lg {
+  width: min(var(--nex-dialog-width-lg), 100%);
+}
+
 .surface:focus {
   outline: none;
 }
 
-.content {
-  display: grid;
-  gap: var(--nex-space-4);
-  padding: var(--nex-space-6);
+.header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nex-space-3);
+  padding: var(--nex-space-5) var(--nex-space-5) var(--nex-space-3);
 }
 
-.header {
+.headerText {
   display: grid;
-  gap: var(--nex-space-2);
+  min-width: 0;
+  gap: var(--nex-space-1);
+}
+
+.close {
+  flex: 0 0 auto;
 }
 
 .title,
 .description {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .title {
+  color: var(--nex-color-text-primary);
   font-size: var(--nex-font-size-xl);
+  font-weight: var(--nex-font-weight-semibold);
   line-height: var(--nex-line-height-tight);
+  letter-spacing: var(--nex-letter-spacing-tight);
+  text-wrap: balance;
 }
 
 .description {
   color: var(--nex-color-text-secondary);
-  line-height: var(--nex-line-height-normal);
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-relaxed);
+}
+
+.body {
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 0 var(--nex-space-5) var(--nex-space-5);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.body:first-child {
+  padding-top: var(--nex-space-5);
+}
+
+.footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nex-space-3);
+  padding: var(--nex-space-4) var(--nex-space-5);
+  border-top: var(--nex-border-width) solid var(--nex-color-border-subtle);
+}
+
+@media (width <= 30rem) {
+  .header,
+  .footer {
+    padding-inline: var(--nex-space-4);
+  }
+
+  .body {
+    padding-inline: var(--nex-space-4);
+  }
 }

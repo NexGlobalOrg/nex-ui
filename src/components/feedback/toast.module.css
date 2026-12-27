@@ -29,7 +29,7 @@
   min-width: 0;
   padding: var(--nex-space-4);
   border: var(--nex-border-width) solid var(--nex-color-border);
-  border-radius: var(--nex-radius-lg);
+  border-radius: var(--nex-radius-md);
   color: var(--nex-color-text-primary);
   background: var(--nex-color-surface-overlay);
   box-shadow: var(--nex-shadow-md);

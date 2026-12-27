@@ -33,19 +33,30 @@ const requiredDocumentation = [
   "docs/architecture/PUBLIC_API.md",
   "docs/design/COMPONENT_INVENTORY.md",
   "docs/design/DESIGN_TOKENS.md",
+  "docs/design/DOCUMENTATION_DESIGN.md",
   "docs/design/THEME_ARCHITECTURE.md",
   "docs/design/THEME_CUSTOMIZATION.md",
   "docs/engineering/CODE_QUALITY_POLICY.md",
   "docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md",
   "docs/engineering/DEPENDENCY_REGISTRY.md",
   "docs/engineering/QUALITY_GATES.md",
+  "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
+  "docs/engineering/REPOSITORY_HYGIENE.md",
   "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
   "docs/distribution/PACKAGE_BUILD.md",
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
+  "docs/distribution/SHOWCASE_DEPLOYMENT.md",
   ".github/skills/README.md",
   ".github/skills/SKILL_ACTIVATION.md",
   "docs/engineering/AGENT_ECOSYSTEM.md",
+  "docs/implementation-plan/TEMPLATE.md",
+];
+const requiredWorkflowTemplateMarkers = [
+  "## 39. Validation Plan",
+  "## 40. Mandatory Implementation Workflow",
+  "1. Read applicable AGENTS.md files and skills.",
+  "12. Create atomic Conventional Commits.",
 ];
 const requiredSkillSections = [
   "## Activation",
@@ -54,10 +65,296 @@ const requiredSkillSections = [
   "## Remediation",
   "## Definition of done",
 ];
-const packageName = "@gabrielalmeidaflores/nex-ui";
-const packageRepository = "https://github.com/GabrielAlmeidaFlores/nex-ui.git";
+const packageName = "@nexglobalorg/nex-ui";
+const packageRepository = "https://github.com/NexGlobalOrg/nex-ui.git";
+const packageHomepage = "https://nexglobalorg.github.io/nex-ui/";
+const packageBugsUrl = "https://github.com/NexGlobalOrg/nex-ui/issues";
+const packageAuthorName = "NexGlobal";
+const packageAuthorUrl = "https://github.com/NexGlobalOrg";
+const packageLicense = "UNLICENSED";
 const packageRegistry = "https://npm.pkg.github.com";
+const restrictiveRegistry = "npmjs.org";
 const skillMetadataPattern = /^---\s*\n([\s\S]*?)\n---/;
+const credentialTextExtensions = new Set([
+  ".cjs",
+  ".cts",
+  ".html",
+  ".js",
+  ".json",
+  ".jsx",
+  ".md",
+  ".mjs",
+  ".mts",
+  ".sh",
+  ".ts",
+  ".tsx",
+  ".txt",
+  ".yaml",
+  ".yml",
+]);
+const credentialContentPatterns = [
+  {
+    category: "GitHub token",
+    pattern:
+      /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/u,
+  },
+  {
+    category: "private key",
+    pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----/u,
+  },
+  {
+    category: "literal npm auth token",
+    pattern: /(?:^|\/\/[^\s]*):_authToken\s*=\s*(?!\$\{)[^\s"'#]+/u,
+  },
+  {
+    category: "literal NODE_AUTH_TOKEN",
+    pattern: /\bNODE_AUTH_TOKEN\s*[:=]\s*(?!\$\{|\$\{\{)[A-Za-z0-9_-]{12,}/u,
+  },
+];
+
+const requiredIgnorePatterns = [
+  "node_modules/",
+  "/dist/",
+  "*.tsbuildinfo",
+  "/storybook-static/",
+  "/coverage/",
+  "/test-results/",
+  "/*.tgz",
+  "/*.log",
+  ".env",
+  ".env.*",
+  "*.key",
+  "*.pem",
+  ".DS_Store",
+  "/graphify-out/cache/",
+  "/graphify-out/.graphify_build_state.json",
+  "/graphify-out/.graphify_partition_cache.json",
+  "/graphify-out/.graphify_labels.pending.json",
+];
+const forbiddenIgnorePatterns = new Set([
+  "/graphify-out/",
+  "graphify-out/",
+  "docs/",
+  "src/",
+  "docs/screenshots/",
+]);
+
+/**
+ * Validates the root Git ignore policy for required hygiene and intentional assets.
+ *
+ * @remarks
+ * Required patterns protect dependencies, build outputs, caches, temporary
+ * files, and credentials from version control. Broad exclusions that would
+ * hide source, documentation, or intentional generated assets are rejected.
+ *
+ * @param source - Root `.gitignore` contents.
+ * @returns Actionable ignore-policy findings.
+ */
+export function validateIgnorePolicy(source) {
+  const entries = new Set(
+    source
+      .split(/\r?\n/u)
+      .map((line) => line.trim())
+      .filter((line) => line !== "" && !line.startsWith("#")),
+  );
+  if (entries.size === 0) {
+    return ["Root .gitignore must declare repository hygiene patterns."];
+  }
+  const findings = [];
+  for (const pattern of requiredIgnorePatterns) {
+    if (!entries.has(pattern)) {
+      findings.push(
+        `Root .gitignore must retain required hygiene pattern: ${pattern}`,
+      );
+    }
+  }
+  for (const pattern of entries) {
+    if (forbiddenIgnorePatterns.has(pattern)) {
+      findings.push(
+        `Root .gitignore must not apply broad exclusion that hides intentional assets: ${pattern}`,
+      );
+    }
+  }
+  return findings;
+}
+
+/**
+ * Validates the package identity, GitHub Packages policy, and publication metadata.
+ *
+ * @remarks
+ * Checks only package-manifest publishing configuration, deliberately allowing
+ * documentation and audit commands to mention other registries.
+ *
+ * @param packageJson - Parsed package manifest.
+ * @returns Actionable metadata and registry findings.
+ */
+function validatePackageManifest(packageJson) {
+  const findings = [];
+  if (packageJson.name !== packageName) {
+    findings.push("Package name must use the verified GitHub owner scope.");
+  }
+  if (packageJson.private === true) {
+    findings.push(
+      "The package must be publishable from the verified GitHub repository.",
+    );
+  }
+  if (
+    typeof packageJson.description !== "string" ||
+    packageJson.description.trim() === ""
+  ) {
+    findings.push("Package description must be a non-empty string.");
+  }
+  const hasKeywords =
+    Array.isArray(packageJson.keywords) &&
+    packageJson.keywords.length > 0 &&
+    packageJson.keywords.every(
+      (keyword) => typeof keyword === "string" && keyword.trim() !== "",
+    );
+  if (!hasKeywords) {
+    findings.push("Package keywords must be a non-empty list of strings.");
+  }
+  if (packageJson.homepage !== packageHomepage) {
+    findings.push(
+      "Package homepage must link to the verified Nex UI documentation site.",
+    );
+  }
+  if (
+    packageJson.repository?.type !== "git" ||
+    packageJson.repository?.url !== packageRepository
+  ) {
+    findings.push(
+      "Package repository must link to the verified Nex UI repository.",
+    );
+  }
+  if (packageJson.bugs?.url !== packageBugsUrl) {
+    findings.push("Package bugs URL must link to the verified Nex UI issues.");
+  }
+  if (
+    packageJson.author?.name !== packageAuthorName ||
+    packageJson.author?.url !== packageAuthorUrl
+  ) {
+    findings.push("Package author must identify the verified Nex UI owner.");
+  }
+  if (packageJson.license !== packageLicense) {
+    findings.push(
+      "Package license must remain UNLICENSED until the owner chooses one.",
+    );
+  }
+  if (packageJson.publishConfig?.registry !== packageRegistry) {
+    findings.push("Package registry must be GitHub Packages.");
+  }
+  if (packageJson.publishConfig?.access !== "public") {
+    findings.push("Package publishConfig must declare public access.");
+  }
+  if (
+    typeof packageJson.publishConfig === "object" &&
+    packageJson.publishConfig !== null &&
+    JSON.stringify(packageJson.publishConfig).includes(restrictiveRegistry)
+  ) {
+    findings.push(
+      "Conflicting npmjs.com publishing configuration is not allowed.",
+    );
+  }
+  return findings;
+}
+
+/**
+ * Reads documented direct-dependency rows from the dependency registry.
+ *
+ * @remarks
+ * Only four-column rows with backticked package and version cells are treated
+ * as registry entries; prose and header rows are ignored.
+ *
+ * @param source - Complete dependency registry Markdown source.
+ *
+ * @returns A map from package name to its documented version and boundary data.
+ */
+function readDependencyRegistryEntries(source) {
+  const entries = new Map();
+  const rowPattern =
+    /^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/u;
+  for (const line of source.split(/\r?\n/u)) {
+    const match = line.match(rowPattern);
+    if (match === null) continue;
+    const [, name, version, responsibility, boundary] = match;
+    entries.set(name, {
+      version: version.trim(),
+      responsibility: responsibility.trim(),
+      boundary: boundary.trim(),
+    });
+  }
+  return entries;
+}
+
+/**
+ * Validates that every direct package dependency is documented accurately.
+ *
+ * @remarks
+ * The registry is the architectural record of third-party responsibility,
+ * license, and import isolation; missing, stale, or mismatched rows hide
+ * dependency ownership from review.
+ *
+ * @param packageJson - Parsed package manifest.
+ *
+ * @param registrySource - Complete dependency registry Markdown source.
+ *
+ * @returns Human-readable findings for registry omissions or stale entries.
+ */
+export function validateDependencyRegistry(packageJson, registrySource) {
+  const findings = [];
+  const entries = readDependencyRegistryEntries(registrySource);
+  const declaredDependencies = new Map();
+  for (const section of [
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+    "optionalDependencies",
+  ]) {
+    const dependencies = packageJson[section];
+    if (dependencies === undefined || dependencies === null) continue;
+    if (typeof dependencies !== "object" || Array.isArray(dependencies)) {
+      continue;
+    }
+    for (const [name, version] of Object.entries(dependencies)) {
+      if (typeof version !== "string") continue;
+      const versions = declaredDependencies.get(name) ?? new Set();
+      versions.add(version);
+      declaredDependencies.set(name, versions);
+    }
+  }
+  for (const [name, versions] of declaredDependencies) {
+    const entry = entries.get(name);
+    if (entry === undefined) {
+      findings.push(
+        `Dependency ${name} must be documented in docs/engineering/DEPENDENCY_REGISTRY.md.`,
+      );
+      continue;
+    }
+    const documentedVersion = entry.version;
+    const matchesVersion = [...versions].some((version) => {
+      const normalized = version.replace(/^[~^]/u, "");
+      return documentedVersion === version || documentedVersion === normalized;
+    });
+    if (!matchesVersion) {
+      findings.push(
+        `Dependency registry version for ${name} must match package.json (${[...versions].join(", ")}).`,
+      );
+    }
+    if (entry.responsibility.length === 0 || entry.boundary.length === 0) {
+      findings.push(
+        `Dependency registry entry for ${name} must document responsibility and license/import boundary.`,
+      );
+    }
+  }
+  for (const name of entries.keys()) {
+    if (!declaredDependencies.has(name)) {
+      findings.push(
+        `Dependency registry lists ${name}, which is not a direct package.json dependency.`,
+      );
+    }
+  }
+  return findings;
+}
 
 /**
  * Validates mandatory Nex UI governance docs, agent instructions, and skills.
@@ -180,6 +477,21 @@ export async function inspectGovernance(rootDirectory) {
   for (const requiredFile of requiredDocumentation) {
     if (!(await fileExists(join(rootDirectory, requiredFile)))) {
       findings.push(`Missing required documentation: ${requiredFile}.`);
+    }
+  }
+
+  const implementationTemplatePath = "docs/implementation-plan/TEMPLATE.md";
+  if (await fileExists(join(rootDirectory, implementationTemplatePath))) {
+    const implementationTemplate = await readFile(
+      join(rootDirectory, implementationTemplatePath),
+      "utf8",
+    );
+    for (const marker of requiredWorkflowTemplateMarkers) {
+      if (!implementationTemplate.includes(marker)) {
+        findings.push(
+          `${implementationTemplatePath} is missing required workflow marker: ${marker}.`,
+        );
+      }
     }
   }
 
@@ -351,22 +663,19 @@ export async function inspectGovernance(rootDirectory) {
   const packageJsonPath = join(rootDirectory, "package.json");
   const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8"));
 
-  if (packageJson.name !== packageName) {
-    findings.push("Package name must use the verified GitHub owner scope.");
-  }
-  if (packageJson.private === true) {
-    findings.push(
-      "The package must be publishable from the verified GitHub repository.",
-    );
-  }
-  if (packageJson.repository?.url !== packageRepository) {
-    findings.push(
-      "Package repository must link to the verified Nex UI repository.",
-    );
-  }
-  if (packageJson.publishConfig?.registry !== packageRegistry) {
-    findings.push("Package registry must be GitHub Packages.");
-  }
+  findings.push(...validatePackageManifest(packageJson));
+  const dependencyRegistry = await readFile(
+    join(rootDirectory, "docs/engineering/DEPENDENCY_REGISTRY.md"),
+    "utf8",
+  ).catch(() => "");
+  findings.push(...validateDependencyRegistry(packageJson, dependencyRegistry));
+  findings.push(...(await inspectCredentialHygiene(entries, rootDirectory)));
+
+  const rootIgnore = await readFile(
+    join(rootDirectory, ".gitignore"),
+    "utf8",
+  ).catch(() => "");
+  findings.push(...validateIgnorePolicy(rootIgnore));
 
   if (Object.hasOwn(packageJson.scripts ?? {}, "publish")) {
     findings.push("Automatic package publication is not authorized.");
@@ -846,6 +1155,83 @@ async function directoryExists(path) {
     if (error.code === "ENOENT" || error.code === "ENOTDIR") return false;
     throw error;
   }
+}
+
+/**
+ * Detects credential-shaped paths and committed secret content in project files.
+ *
+ * @remarks
+ * Generated directories and dependencies are excluded. Documented environment
+ * placeholders such as `${GH_PACKAGES_READ_TOKEN}` and GitHub Actions secret
+ * expressions are allowed; literal token assignments are rejected.
+ *
+ * @param entries - Project entries returned by the repository inventory.
+ * @param rootDirectory - Repository root used for relative findings.
+ * @returns Credential-hygiene findings with path and line context.
+ */
+export async function inspectCredentialHygiene(entries, rootDirectory) {
+  const findings = [];
+
+  for (const { path, generated } of entries) {
+    if (generated) continue;
+    const relativePath = relative(rootDirectory, path).split(sep).join("/");
+    const baseName = relativePath.split("/").at(-1) ?? "";
+    if (isCredentialFileName(baseName)) {
+      findings.push(
+        `${relativePath}: credential-bearing file is prohibited; keep secrets outside version control.`,
+      );
+    }
+    if (!isCredentialTextFile(relativePath, baseName)) continue;
+    let source;
+    try {
+      source = await readFile(path, "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT" || error.code === "EISDIR") continue;
+      throw error;
+    }
+    const lines = source.split(/\r?\n/u);
+    for (let index = 0; index < lines.length; index += 1) {
+      const line = lines[index] ?? "";
+      const match = credentialContentPatterns.find(({ pattern }) =>
+        pattern.test(line),
+      );
+      if (match !== undefined) {
+        findings.push(
+          `${relativePath}:${index + 1}: possible committed ${match.category}; use environment variables or secret placeholders.`,
+        );
+        break;
+      }
+    }
+  }
+
+  return findings;
+}
+
+/**
+ * Determines whether a filename is a prohibited credential-bearing file.
+ *
+ * @param baseName - File basename without directories.
+ * @returns Whether the file path itself must be rejected.
+ */
+function isCredentialFileName(baseName) {
+  if (baseName === ".env") return true;
+  if (/\.(?:pem|key|p12|pfx|p8|crt|cer)$/iu.test(baseName)) return true;
+  return /^id_(?:rsa|ed25519|ecdsa)$/iu.test(baseName);
+}
+
+/**
+ * Determines whether a file should be scanned for embedded credential strings.
+ *
+ * @param relativePath - Repository-relative path.
+ * @param baseName - File basename.
+ * @returns Whether the file is a credential-text candidate.
+ */
+function isCredentialTextFile(relativePath, baseName) {
+  if (baseName === ".npmrc") return true;
+  if (baseName === ".env" || baseName.startsWith(".env.")) return true;
+  return credentialTextExtensions.has(
+    relativePath.slice(relativePath.lastIndexOf(".")),
+  );
 }
 
 /**

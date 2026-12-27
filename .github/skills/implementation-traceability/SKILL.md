@@ -14,21 +14,29 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 ## Implementation
 
 1. Read
-   [the canonical policy](../../../docs/engineering/IMPLEMENTATION_TRACEABILITY.md),
+   the [mandatory implementation workflow](../../../docs/engineering/IMPLEMENTATION_WORKFLOW.md),
+   [the canonical traceability policy](../../../docs/engineering/IMPLEMENTATION_TRACEABILITY.md),
    the record index, template, and applicable `AGENTS.md` instructions.
 2. Allocate the next unused repository-local `IMP-####` identifier. Create or
-   update the record and one concise linked `CHANGELOG.md` `[Unreleased]`
+   update the record, including its concrete Validation Plan and mandatory
+   workflow checklist, and one concise linked `CHANGELOG.md` `[Unreleased]`
    entry before substantive work.
-3. Record only verified context, decisions, affected paths, tests, and
-   limitations. Keep status accurate; do not fabricate history or release
-   metadata.
-4. Use a scoped English Conventional Commit with a meaningful body and
-   `Implementation: IMP-####`. Keep each commit coherent and exclude unrelated
+3. Implement only the planned scope; add or update focused unit tests and
+   execute applicable skills, lint, affected tests, type checks, and
+   build/architecture checks.
+4. Correct every introduced or affected violation at its source. Record exact
+   commands and actual outcomes; never claim an unexecuted check passed.
+5. Record verified decisions, affected paths, tests, and limitations. Keep
+   status accurate; do not fabricate history or release metadata.
+6. Use a scoped English Conventional Commit with a meaningful body and
+   `Implementation: IMP-####`. Commit completed, coherent units atomically as
+   each feature, fix, or documentation change finishes; never batch unrelated
    work. Use qualified related-record trailers only for actual cross-repository
    changes.
-5. Mark work complete only after acceptance criteria and applicable checks
-   pass. Preserve package versions, published release behavior, and historical
-   commits.
+7. Follow the record's Validation Plan while implementing, record actual
+   results, and mark work complete only after acceptance criteria and
+   applicable checks pass. Preserve package versions, published release
+   behavior, and historical commits.
 
 ## Validation
 
@@ -37,8 +45,10 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 - The `commit-msg` hook runs Commitlint and verifies the staged record.
 - `pnpm lint:commits -- <base-sha> <head-sha>` checks a committed range;
   quality CI uses this check and fetches full history.
-- The release workflow validates implementation records before its existing
-  package quality and tag checks.
+- The release workflow validates the incoming commit range and runs the
+  complete package quality pipeline before version planning, publication, and
+  final tag/release creation. Automated Release Please release PR commits are
+  recognized only in the exact documented narrow shape.
 - Run the unit-only `pnpm quality` only after verifying that no transitive
   script invokes browser, E2E, integration, or visual automation.
 

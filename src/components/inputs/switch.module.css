@@ -8,8 +8,8 @@
 .control {
   position: relative;
   display: inline-flex;
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+  min-height: var(--nex-interactive-target-min-size);
+  min-width: var(--nex-interactive-target-min-size);
   align-items: center;
   gap: var(--nex-space-2);
   cursor: pointer;
@@ -17,9 +17,9 @@
 
 .input {
   position: absolute;
-  z-index: 1;
-  width: 2.75rem;
-  height: 2rem;
+  z-index: var(--nex-z-local);
+  width: var(--nex-interactive-target-min-size);
+  height: var(--nex-control-height-sm);
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -28,12 +28,12 @@
 .track {
   position: relative;
   display: inline-flex;
-  width: 2.5rem;
-  height: 1.375rem;
-  flex: 0 0 2.5rem;
+  width: var(--nex-switch-track-width);
+  height: var(--nex-switch-track-height);
+  flex: 0 0 var(--nex-switch-track-width);
   align-items: center;
   border: var(--nex-border-width) solid var(--nex-color-input-border);
-  border-radius: 999px;
+  border-radius: var(--nex-radius-full);
   background-color: var(--nex-color-input-background);
   transition:
     border-color var(--nex-motion-fast) var(--nex-motion-ease),
@@ -41,12 +41,11 @@
 }
 
 .thumb {
-  width: 0.875rem;
-  height: 0.875rem;
-  margin-inline-start: 0.125rem;
-  border-radius: 50%;
+  width: var(--nex-switch-thumb-size);
+  height: var(--nex-switch-thumb-size);
+  margin-inline-start: calc(var(--nex-space-1) / 2);
+  border-radius: var(--nex-radius-full);
   background-color: var(--nex-color-text-secondary);
-  box-shadow: var(--nex-shadow-sm);
   transition:
     background-color var(--nex-motion-fast) var(--nex-motion-ease),
     transform var(--nex-motion-fast) var(--nex-motion-ease);
@@ -68,7 +67,7 @@
 
 .root[data-checked] .thumb {
   background-color: var(--nex-color-accent-foreground);
-  transform: translateX(1.125rem);
+  transform: translateX(var(--nex-switch-thumb-travel));
 }
 
 .root[data-invalid] .track {
@@ -93,18 +92,18 @@
 
 .loadingIndicator {
   position: absolute;
-  inset-inline: 0.5rem auto;
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 0.12rem solid var(--nex-color-text-disabled);
+  inset-inline: var(--nex-space-2) auto;
+  width: var(--nex-font-size-xs);
+  height: var(--nex-font-size-xs);
+  border: var(--nex-control-stroke-width) solid var(--nex-color-text-disabled);
   border-top-color: var(--nex-color-accent);
-  border-radius: 50%;
+  border-radius: var(--nex-radius-full);
   animation: switch-spin var(--nex-motion-loading) var(--nex-motion-ease-linear)
     infinite;
 }
 
 .root[data-checked][data-loading] .loadingIndicator {
-  inset-inline: auto 0.5rem;
+  inset-inline: auto var(--nex-space-2);
 }
 
 .labelText {
@@ -116,7 +115,7 @@
 
 .description,
 .error {
-  padding-inline-start: calc(2.5rem + var(--nex-space-2));
+  padding-inline-start: calc(var(--nex-space-10) + var(--nex-space-2));
   font-size: var(--nex-font-size-xs);
 }
 
@@ -138,8 +137,8 @@
   .track,
   .thumb,
   .loadingIndicator {
-    animation-duration: 0ms;
-    transition-duration: 0ms;
+    animation-duration: var(--nex-motion-instant);
+    transition-duration: var(--nex-motion-instant);
   }
 }
 

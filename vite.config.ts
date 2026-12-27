@@ -35,7 +35,13 @@ export default defineConfig({
     cssCodeSplit: false,
     minify: "esbuild",
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime"],
+      external: [
+        "@floating-ui/react",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+      ],
     },
   },
 });

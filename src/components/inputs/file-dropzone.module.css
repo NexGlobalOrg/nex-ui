@@ -1,19 +1,26 @@
 .dropzone {
   display: flex;
-  min-height: 10rem;
+  min-height: 5.5rem;
   box-sizing: border-box;
   position: relative;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--nex-space-1);
-  padding: var(--nex-space-6);
+  padding: var(--nex-space-3);
   border: var(--nex-border-width) dashed var(--nex-color-border);
-  border-radius: var(--nex-radius-lg);
+  border-radius: var(--nex-radius-md);
   color: var(--nex-color-text-primary);
   background-color: var(--nex-color-surface);
   text-align: center;
   cursor: pointer;
+  transition:
+    border-color var(--nex-motion-fast) var(--nex-motion-ease),
+    background-color var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+.dropzone:not(.dragging):hover {
+  border-color: var(--nex-color-border-strong);
 }
 
 .dropzone.dragging {
@@ -22,11 +29,21 @@
 }
 
 .label {
-  min-height: var(--nex-interactive-target-min-size);
   display: inline-flex;
+  min-height: var(--nex-interactive-target-min-size);
   align-items: center;
   justify-content: center;
+  gap: var(--nex-space-2);
   font-weight: var(--nex-font-weight-medium);
+}
+
+.label > svg {
+  flex: 0 0 auto;
+  color: var(--nex-color-text-secondary);
+}
+
+.dragging .label > svg {
+  color: var(--nex-color-text-primary);
 }
 
 .description {
@@ -53,4 +70,10 @@
 .input:disabled ~ * {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone {
+    transition-duration: var(--nex-motion-instant);
+  }
 }

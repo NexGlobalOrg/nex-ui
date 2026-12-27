@@ -125,6 +125,7 @@ export interface CommandSearchProps<TValue> {
 /**
  * Renders grouped options with a caller-provided item value.
  *
+ * @typeParam TValue - Caller-owned value type carried by each command-search item.
  * @param props - Group heading, options, active index, and selection handlers.
  * @returns Listbox groups with non-tabbable, pointer-selectable options.
  */
@@ -211,6 +212,7 @@ function renderGroups<TValue>({
 /**
  * Renders a collision-aware search dialog with grouped, keyboard-navigable results.
  *
+ * @typeParam TValue - Caller-owned value type carried by each selectable item.
  * @param props - Accessible copy, controlled search state, groups, and actions.
  * @returns A caller-rendered trigger and an anchored command-search surface.
  */
@@ -364,6 +366,7 @@ export function CommandSearch<TValue>({
           anchorElement={anchorElement}
           className={styles.popover}
           collisionPadding={8}
+          fallbackSides={["top"]}
           id={id}
           labelledBy={dialogTitleId}
           onExitComplete={() => setIsPopoverMounted(false)}

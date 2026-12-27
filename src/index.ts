@@ -17,6 +17,8 @@ export type {
   TextInputProps,
   TextInputType,
 } from "@/components/inputs/text-input.component.js";
+export { TextArea } from "@/components/inputs/text-area.component.js";
+export type { TextAreaProps } from "@/components/inputs/text-area.component.js";
 export { FileInput } from "@/components/inputs/file-input.component.js";
 export type { FileInputProps } from "@/components/inputs/file-input.component.js";
 export { FileDropzone } from "@/components/inputs/file-dropzone.component.js";
@@ -31,6 +33,14 @@ export type {
 } from "@/components/inputs/file-upload.component.js";
 export { SearchInput } from "@/components/inputs/search-input.component.js";
 export type { SearchInputProps } from "@/components/inputs/search-input.component.js";
+export { AsyncSelect } from "@/components/inputs/async-select.component.js";
+export type {
+  AsyncSelectLoadRequest,
+  AsyncSelectOption,
+  AsyncSelectOptionRenderState,
+  AsyncSelectPage,
+  AsyncSelectProps,
+} from "@/components/inputs/async-select.component.js";
 export { Select } from "@/components/inputs/select.component.js";
 export type {
   SelectGroup,
@@ -66,6 +76,13 @@ export type {
   BadgeVariant,
 } from "@/components/data-display/badge.component.js";
 export { DataTable } from "@/components/data-display/data-table.component.js";
+export {
+  dataTableColumnAlignments,
+  dataTableColumnMinWidths,
+} from "@/components/data-display/data-table-layout.js";
+export type { DataTableAlignment } from "@/components/data-display/data-table-layout.js";
+export { SplashScreen } from "@/components/feedback/splash-screen.component.js";
+export type { SplashScreenProps } from "@/components/feedback/splash-screen.component.js";
 export type {
   DataTableColumn,
   DataTableLoading,
@@ -136,6 +153,11 @@ export type {
   PopoverProps,
   PopoverSide,
 } from "@/components/overlays/popover.component.js";
+export { DropdownMenu } from "@/components/overlays/dropdown-menu.component.js";
+export type {
+  DropdownMenuItem,
+  DropdownMenuProps,
+} from "@/components/overlays/dropdown-menu.component.js";
 export { Dialog } from "@/components/overlays/dialog.component.js";
 export type { DialogProps } from "@/components/overlays/dialog.component.js";
 export { AlertDialog } from "@/components/overlays/alert-dialog.component.js";

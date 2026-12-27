@@ -43,21 +43,28 @@
 }
 
 .listboxPopover {
+  display: flex;
   min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
   padding: var(--nex-space-1);
   outline: none;
 }
 
 .listbox {
   display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
   gap: var(--nex-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .loadingSkeletons {
   display: grid;
   min-height: var(--nex-control-height-md);
   align-content: center;
-  gap: var(--nex-space-3);
+  gap: var(--nex-spacing-comfortable);
   padding: var(--nex-space-2) var(--nex-space-3);
 }
 
@@ -70,7 +77,7 @@
   padding: var(--nex-space-2) var(--nex-space-3);
   color: var(--nex-color-text-muted);
   font-size: var(--nex-font-size-xs);
-  font-weight: var(--nex-font-weight-semibold);
+  font-weight: var(--nex-font-weight-medium);
 }
 
 .option {
@@ -86,6 +93,8 @@
   color: var(--nex-color-text-primary);
   background: transparent;
   font: inherit;
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-normal);
   text-align: start;
   cursor: pointer;
   transition:
@@ -100,7 +109,7 @@
 }
 
 .option[aria-selected="true"] {
-  font-weight: var(--nex-font-weight-semibold);
+  font-weight: var(--nex-font-weight-medium);
 }
 
 .option[aria-disabled="true"] {
@@ -111,6 +120,7 @@
 .optionCopy {
   display: grid;
   min-width: 0;
+  flex: 1 1 auto;
   gap: var(--nex-space-1);
 }
 
@@ -131,6 +141,7 @@
   color: var(--nex-color-text-secondary);
   font-size: var(--nex-font-size-xs);
   font-weight: var(--nex-font-weight-normal);
+  overflow-wrap: anywhere;
 }
 
 .status {
@@ -156,6 +167,6 @@
 @media (prefers-reduced-motion: reduce) {
   .option,
   .chevron {
-    transition-duration: 0ms;
+    transition-duration: var(--nex-motion-instant);
   }
 }

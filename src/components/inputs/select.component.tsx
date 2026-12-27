@@ -26,6 +26,8 @@ const loadingPlaceholderWidths = ["62%", "78%", "54%", "70%"] as const;
 
 /**
  * Flattened selection data used for active-descendant keyboard navigation.
+ *
+ * @typeParam Value - String value type reported when the entry is selected.
  */
 interface SelectEntry<Value extends string> {
   /** Value committed when the entry is selected. */
@@ -597,6 +599,8 @@ export function Select<Value extends string = string>({
         <Popover
           anchorElement={anchorElement}
           className={styles["listboxPopover"] ?? ""}
+          collisionPadding={8}
+          fallbackSides={["top"]}
           id={`${listboxId}-popover`}
           labelledBy={labelId}
           matchAnchorWidth

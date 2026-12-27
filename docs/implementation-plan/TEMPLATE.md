@@ -169,3 +169,30 @@ affected_versions: []
 ## 38. Final Outcome
 
 <Summarize verified delivery, compatibility, validation, and remaining work.>
+
+## 39. Validation Plan
+
+<Before implementation, follow the
+[mandatory implementation workflow](../engineering/IMPLEMENTATION_WORKFLOW.md)
+and define the concrete validation plan for this change: focused unit tests,
+manual or visual checks, exact quality-gate commands, acceptance-criteria
+evidence, and how each check proves the result. Follow this plan during
+implementation, record actual outcomes in sections 29 and 30, and confirm the
+acceptance criteria in section 8 before marking the record COMPLETED.>
+
+## 40. Mandatory Implementation Workflow
+
+<Record completion of every applicable step for this change type:>
+
+- [ ] 1. Read applicable AGENTS.md files and skills.
+- [ ] 2. Create and validate this numbered plan and its CHANGELOG entry before edits.
+- [ ] 3. Implement the changes.
+- [ ] 4. Add or update relevant unit tests.
+- [ ] 5. Execute applicable skills.
+- [ ] 6. Execute relevant standard and custom lint validations.
+- [ ] 7. Execute affected unit tests.
+- [ ] 8. Execute applicable type checking.
+- [ ] 9. Execute applicable build and architecture validations.
+- [ ] 10. Correct all introduced or affected violations.
+- [ ] 11. Record actual validation results.
+- [ ] 12. Create atomic Conventional Commits.

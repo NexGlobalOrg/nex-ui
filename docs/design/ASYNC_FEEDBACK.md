@@ -7,7 +7,10 @@ localized operation copy.
 ## Skeleton loading first
 
 Every new asynchronous content component requires a contextual skeleton
-unless the operation explicitly justifies another representation. Consumers
+unless the operation explicitly justifies another representation. Skeletons
+must preserve [skeleton-to-content structural parity](./COMPOSITION_PATTERNS.md#skeleton-to-content-structural-parity):
+the same row or card count, padding, column sizing, and header structure as the
+loaded content. Consumers
 define initial loading, background refresh, success, empty and error states
 for every new page. An unfinished loading experience prevents feature
 completion. Use action-level feedback for submissions and measured progress for
@@ -19,6 +22,10 @@ placeholder faithfully matches its rendered content.
 
 ## Component contracts
 
+- Use `SplashScreen` only while essential application initialization prevents
+  the shell from rendering. Supply branding and localized copy from the
+  application; dismiss it without delaying readiness. Ordinary requests use
+  contextual skeletons or action-level feedback instead.
 - Use `Button.loading` and `IconButton.loading` for an action that is currently
   pending. The native control stays disabled and busy; `loadingLabel` gives the
   pending operation a localized status without replacing its accessible name.
@@ -60,14 +67,21 @@ placeholder faithfully matches its rendered content.
   options so keyboard navigation cannot mistake placeholders for results.
 - Use `ProgressBar` without a value for indeterminate work. Use determinate
   progress components only when a measured value exists; do not fabricate
-  percentages or imply completion.
+  percentages or imply completion. `SplashScreen` accepts optional `progress`
+  and `progressMax` values for real measured startup stages and remains
+  indeterminate when no reliable measurement exists.
 - Use `Spinner` for a compact inline indicator. An unlabeled spinner is
   decorative; a labelled one exposes a status.
 
 Loading animation uses the shared motion token and respects
 `prefers-reduced-motion`. Component colors use semantic theme tokens in both
-light and dark modes. Nex UI does not start requests, retry, debounce, or own
-product translations.
+light and dark modes. Nex UI does not start HTTP requests or own product
+translations. `AsyncSelect` coordinates consumer-supplied load callbacks: it
+owns configurable search debounce, pagination resets on search changes,
+near-bottom page loading, request abort/generation guards, and initial or
+pagination retry triggers, while the callback owns transport, caching, and API
+mapping. Its loading rows are non-interactive skeletons and never become
+options.
 
 ## Verification
 

@@ -8,3 +8,4 @@
   `docs/engineering/REPOSITORY_HYGIENE.md`.
 - Include implementation, validation, and remediation workflows and link
   canonical references.
+- Skills and instructions implement the [mandatory implementation workflow](../docs/engineering/IMPLEMENTATION_WORKFLOW.md); keep the catalog, activation matrix, and skill workflows aligned when the policy changes.

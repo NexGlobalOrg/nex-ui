@@ -44,6 +44,13 @@ const requiredSections = Array.from(
   { length: 38 },
   (_, index) => `## ${index + 1}. `,
 );
+const validationPlanPattern = /^## \d+\. Validation Plan\s*$/m;
+const automatedReleaseSubjectPattern =
+  /^chore\(release\): release (\d+\.\d+\.\d+)(?: \(#\d+\))?$/;
+const automatedReleaseFiles = new Set([
+  "package.json",
+  ".release-please-manifest.json",
+]);
 
 /**
  * Validates implementation records and their Unreleased changelog references.
@@ -238,6 +245,11 @@ function parseImplementationRecord(filePath, contents, findings) {
         `${filePath}: missing required section beginning "${section}".`,
       );
   }
+  if (!validationPlanPattern.test(body)) {
+    findings.push(
+      `${filePath}: missing required Validation Plan section (for example "## 39. Validation Plan").`,
+    );
+  }
   if (
     metadata.status === "COMPLETED" &&
     /<[^>]+>|\b(?:TODO|TBD)\b/i.test(body)
@@ -390,6 +402,67 @@ function validateChangelog(changelog, records, files, findings) {
         `CHANGELOG.md: ${id} appears more than once in Unreleased.`,
       );
   }
+}
+
+/**
+ * Reads the release version encoded in an automated Release Please subject.
+ *
+ * @param message - Full commit message text.
+ * @returns The semantic version, or null for non-release commits.
+ */
+export function getAutomatedReleaseVersion(message) {
+  const subject = message.trimEnd().split(/\r?\n/u)[0] ?? "";
+  const match = subject.match(automatedReleaseSubjectPattern);
+  return match?.[1] ?? null;
+}
+
+/**
+ * Validates a narrowly defined automated Release Please commit.
+ *
+ * @remarks
+ * Release Please writes a single title-only commit to its release PR. This
+ * policy accepts only the exact release subject, exact release-manifest files,
+ * and matching package/manifest versions; all other commits retain the ordinary
+ * commitlint and implementation-record rules.
+ *
+ * @param options - Commit message, changed files, and release version values.
+ * @param options.message - Full release commit message.
+ * @param options.changedPaths - Repository-relative changed file paths.
+ * @param options.packageVersion - Version parsed from commit package.json.
+ * @param options.manifestVersion - Version parsed from release manifest.
+ * @returns Actionable release-commit findings.
+ */
+export function validateAutomatedReleaseCommit({
+  message,
+  changedPaths,
+  packageVersion,
+  manifestVersion,
+}) {
+  const version = getAutomatedReleaseVersion(message);
+  if (version === null) return [];
+  const findings = [];
+  if (packageVersion !== version) {
+    findings.push(
+      `Automated release commit requires package.json version ${version}.`,
+    );
+  }
+  if (manifestVersion !== version) {
+    findings.push(
+      `Automated release commit requires .release-please-manifest.json version ${version}.`,
+    );
+  }
+  const changed = new Set(changedPaths);
+  for (const requiredPath of automatedReleaseFiles) {
+    if (!changed.has(requiredPath)) {
+      findings.push(`Automated release commit must update ${requiredPath}.`);
+    }
+  }
+  for (const changedPath of changed) {
+    if (!automatedReleaseFiles.has(changedPath)) {
+      findings.push(`Automated release commit cannot change ${changedPath}.`);
+    }
+  }
+  return findings;
 }
 
 /**
@@ -630,6 +703,25 @@ function parseGitTrailers(message) {
 }
 
 /**
+ * Reads and parses one JSON file from a committed Git tree.
+ *
+ * @param commit - Commit whose tree contains the file.
+ * @param filePath - Repository-relative file path.
+ * @returns Parsed JSON object, or undefined when the file is absent/invalid.
+ */
+function readCommitJson(commit, filePath) {
+  try {
+    const content = execFileSync("git", ["show", `${commit}:${filePath}`], {
+      cwd: rootDirectory,
+      encoding: "utf8",
+    });
+    return JSON.parse(content);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Validates every commit in a supplied base-to-head range against the head tree.
  *
  * @param base - Base commit SHA, or an all-zero SHA for an initial history.
@@ -653,6 +745,31 @@ export async function validateCommitRange(base, head) {
       cwd: rootDirectory,
       encoding: "utf8",
     });
+    const changed = execFileSync(
+      "git",
+      ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", commit],
+      { cwd: rootDirectory, encoding: "utf8" },
+    );
+    const changedPaths = changed.split(/\r?\n/u).filter(Boolean);
+    if (getAutomatedReleaseVersion(message) !== null) {
+      const packageJson = readCommitJson(commit, "package.json");
+      const releaseManifest = readCommitJson(
+        commit,
+        ".release-please-manifest.json",
+      );
+      const releaseFindings = validateAutomatedReleaseCommit({
+        changedPaths,
+        manifestVersion: releaseManifest?.["."],
+        message,
+        packageVersion: packageJson?.["version"],
+      });
+      findings.push(
+        ...releaseFindings.map(
+          (finding) => `${commit.slice(0, 12)}: ${finding}`,
+        ),
+      );
+      continue;
+    }
     execFileSync("pnpm", ["exec", "commitlint"], {
       cwd: rootDirectory,
       input: message,
@@ -660,15 +777,10 @@ export async function validateCommitRange(base, head) {
       stdio: ["pipe", "pipe", "pipe"],
     });
     const trailers = parseGitTrailers(message);
-    const changed = execFileSync(
-      "git",
-      ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", commit],
-      { cwd: rootDirectory, encoding: "utf8" },
-    );
     const result = validateCommitTraceability({
       message,
       trailers,
-      stagedPaths: new Set(changed.split(/\r?\n/).filter(Boolean)),
+      stagedPaths: new Set(changedPaths),
       records,
     });
     findings.push(
@@ -893,6 +1005,9 @@ async function createRecord(options) {
  * @param changelog - Existing changelog content.
  * @param category - Standard Keep a Changelog category.
  * @param entry - Record-linked planning entry.
+ *
+ * @throws {Error} When the changelog lacks a top-level Unreleased section.
+ *
  * @returns Updated changelog content.
  */
 function insertChangelogEntry(changelog, category, entry) {
@@ -990,6 +1105,9 @@ async function main() {
  * Parses named `--key value` options without evaluating shell expressions.
  *
  * @param arguments_ - Raw command-line arguments after the subcommand.
+ *
+ * @throws {Error} When an option flag is not followed by a value.
+ *
  * @returns Option values keyed by their lowercase flag names.
  */
 function parseOptions(arguments_) {

@@ -66,7 +66,7 @@ export interface FloatingLayerProps {
   /** Whether the anchor belongs to a modal surface that owns this layer. */
   readonly isAnchoredInModal: boolean;
   /** Accessible role assigned to the floating surface. */
-  readonly role: "dialog" | "listbox" | "presentation";
+  readonly role: "dialog" | "listbox" | "menu" | "presentation";
   /** Whether opening the surface moves focus into it. */
   readonly manageFocus: boolean;
   /** Distance from the anchor in CSS pixels. */
@@ -119,7 +119,8 @@ export function FloatingLayer({
   sideOffset,
 }: FloatingLayerProps) {
   const placement = toPlacement(side, align);
-  const collisionMiddleware: Middleware[] = [];
+  const placementMiddleware: Middleware[] = [];
+  const shiftMiddleware: Middleware[] = [];
 
   if (avoidCollisions) {
     if (placementStrategy === "auto") {
@@ -128,7 +129,7 @@ export function FloatingLayer({
           ? undefined
           : [...new Set([side, ...fallbackSides])];
 
-      collisionMiddleware.push(
+      placementMiddleware.push(
         autoPlacement({
           ...(align === "center" ? {} : { alignment: align }),
           padding: collisionPadding,
@@ -146,7 +147,7 @@ export function FloatingLayer({
         ?.filter((fallbackSide) => fallbackSide !== side)
         .map((fallbackSide) => toPlacement(fallbackSide, align));
 
-      collisionMiddleware.push(
+      placementMiddleware.push(
         flip({
           padding: collisionPadding,
           ...(fallbackPlacements === undefined ? {} : { fallbackPlacements }),
@@ -154,7 +155,7 @@ export function FloatingLayer({
       );
     }
 
-    collisionMiddleware.push(shift({ padding: collisionPadding }));
+    shiftMiddleware.push(shift({ padding: collisionPadding, crossAxis: true }));
   }
   const {
     context,
@@ -166,7 +167,7 @@ export function FloatingLayer({
     elements: { reference: anchorElement },
     middleware: [
       offset({ mainAxis: sideOffset, crossAxis: alignOffset }),
-      ...collisionMiddleware,
+      ...placementMiddleware,
       size({
         padding: collisionPadding,
         apply({ availableHeight, availableWidth, elements, rects }) {
@@ -174,11 +175,20 @@ export function FloatingLayer({
           const safeAvailableWidth = Math.max(0, availableWidth);
           elements.floating.style.maxHeight = `min(${safeAvailableHeight}px, 90dvh, 60rem)`;
           elements.floating.style.maxWidth = `min(${safeAvailableWidth}px, 100vw)`;
+          elements.floating.style.setProperty(
+            "--nex-floating-available-height",
+            `${safeAvailableHeight}px`,
+          );
+          elements.floating.style.setProperty(
+            "--nex-floating-available-width",
+            `${safeAvailableWidth}px`,
+          );
           elements.floating.style.width = matchAnchorWidth
             ? `${Math.min(rects.reference.width, safeAvailableWidth)}px`
             : "";
         },
       }),
+      ...shiftMiddleware,
     ],
     onOpenChange(open) {
       if (!open) {
@@ -189,7 +199,37 @@ export function FloatingLayer({
     placement,
     strategy: "fixed",
     whileElementsMounted(reference, floating, update) {
-      return autoUpdate(reference, floating, update, { animationFrame: true });
+      const visualViewport =
+        floating.ownerDocument.defaultView?.visualViewport ?? null;
+      const cleanupAutoUpdate = autoUpdate(reference, floating, update, {
+        animationFrame: true,
+      });
+      /**
+       * Recalculates placement when the visual viewport changes.
+       *
+       * @remarks
+       * Mobile virtual keyboards and browser chrome resize the visual viewport
+       * without always firing a window resize event.
+       *
+       * @returns No value; schedules a Floating UI position update.
+       */
+      const handleVisualViewportChange = (): void => {
+        update();
+      };
+      visualViewport?.addEventListener("resize", handleVisualViewportChange);
+      visualViewport?.addEventListener("scroll", handleVisualViewportChange);
+
+      return () => {
+        cleanupAutoUpdate();
+        visualViewport?.removeEventListener(
+          "resize",
+          handleVisualViewportChange,
+        );
+        visualViewport?.removeEventListener(
+          "scroll",
+          handleVisualViewportChange,
+        );
+      };
     },
   });
   useEffect(() => {

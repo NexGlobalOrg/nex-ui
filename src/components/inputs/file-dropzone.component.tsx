@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { Icon } from "@/components/actions/icon.js";
 import styles from "@/components/inputs/file-dropzone.module.css";
 
 /**
@@ -205,6 +206,7 @@ function renderFileDropzone(
         type="file"
       />
       <span aria-hidden="true" className={styles["label"]}>
+        <Icon name="arrow-up" size={18} />
         {isDragging && draggingLabel ? draggingLabel : label}
       </span>
       {description && (

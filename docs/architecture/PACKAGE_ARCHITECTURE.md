@@ -6,7 +6,7 @@ the source does not import NexSignVault or its private workspace packages.
 
 The dependency direction is:
 
-`consuming application -> @gabrielalmeidaflores/nex-ui public exports -> Nex UI internals -> approved adapters`
+`consuming application -> @nexglobalorg/nex-ui public exports -> Nex UI internals -> approved adapters`
 
 `src/index.ts` is the package API. `dist/` contains ESM, declarations, and
 compiled CSS; declarations use package-relative paths, and package exports

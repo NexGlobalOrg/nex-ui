@@ -74,6 +74,13 @@ describe("FileDropzone", () => {
     expect(onRejected).toHaveBeenCalledWith([file]);
   });
 
+  it("renders a decorative upload affordance icon inside the compact label", () => {
+    const { container } = render(<FileDropzone label="Drop files" />);
+    const label = container.querySelector("label");
+    expect(label).not.toBeNull();
+    expect(label?.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
   it("does not report selections while disabled", async () => {
     const user = userEvent.setup();
     const onAccepted = vi.fn();

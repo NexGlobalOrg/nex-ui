@@ -1,6 +1,8 @@
 import {
   Activity,
   AlertCircle,
+  Archive,
+  ArchiveRestore,
   ArrowDownToLine,
   ArrowDown,
   ArrowLeft,
@@ -11,6 +13,7 @@ import {
   Check,
   CheckCheck,
   ChevronDown,
+  Copy,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -33,12 +36,14 @@ import {
   Moon,
   Monitor,
   MoreHorizontal,
+  Pencil,
   Plus,
   Search,
   Settings2,
   ShieldCheck,
   Sparkles,
   Sun,
+  Trash2,
   Users,
   Workflow,
   X,
@@ -51,6 +56,8 @@ import { createElement, type ReactElement, type SVGProps } from "react";
 export type IconName =
   | "activity"
   | "alert-circle"
+  | "archive"
+  | "archive-restore"
   | "arrow-down-to-line"
   | "arrow-down"
   | "arrow-left"
@@ -69,6 +76,7 @@ export type IconName =
   | "clock-3"
   | "circle-help"
   | "command"
+  | "copy"
   | "file-check"
   | "file-plus"
   | "file-signature"
@@ -83,12 +91,14 @@ export type IconName =
   | "moon"
   | "monitor"
   | "more-horizontal"
+  | "pencil"
   | "plus"
   | "search"
   | "settings"
   | "shield-check"
   | "sparkles"
   | "sun"
+  | "trash"
   | "users"
   | "workflow"
   | "x";
@@ -109,6 +119,8 @@ export type IconRenderAttributes = Omit<
 const iconComponents = {
   activity: Activity,
   "alert-circle": AlertCircle,
+  archive: Archive,
+  "archive-restore": ArchiveRestore,
   "arrow-down-to-line": ArrowDownToLine,
   "arrow-down": ArrowDown,
   "arrow-left": ArrowLeft,
@@ -127,6 +139,7 @@ const iconComponents = {
   "clock-3": Clock3,
   "circle-help": CircleHelp,
   command: Command,
+  copy: Copy,
   "file-check": FileCheck2,
   "file-plus": FilePlus2,
   "file-signature": FileSignature,
@@ -141,12 +154,14 @@ const iconComponents = {
   moon: Moon,
   monitor: Monitor,
   "more-horizontal": MoreHorizontal,
+  pencil: Pencil,
   plus: Plus,
   search: Search,
   settings: Settings2,
   "shield-check": ShieldCheck,
   sparkles: Sparkles,
   sun: Sun,
+  trash: Trash2,
   users: Users,
   workflow: Workflow,
   x: X,

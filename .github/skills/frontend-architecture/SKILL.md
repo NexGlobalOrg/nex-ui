@@ -21,6 +21,8 @@ consumer/application boundary questions.
    translations, persistence, and workflows in the consuming application.
    Asynchronous state follows the
    [loading feedback contract](../../../docs/design/ASYNC_FEEDBACK.md).
+   Showcase documentation stays route-based with per-component pages and one
+   shared template per the [documentation design standards](../../../docs/design/DOCUMENTATION_DESIGN.md).
 4. Route consumers through public package exports. Use `@/` for source imports.
    Preserve one-way dependencies and isolate vendor imports in an approved
    adapter.
@@ -29,9 +31,9 @@ consumer/application boundary questions.
 
 ## Validation
 
-Run `pnpm lint:architecture`, `pnpm lint`, `pnpm typecheck`, relevant unit
-tests, and `pnpm build`. Verify the packed consumer for public export changes;
-do not invoke browser/E2E suites.
+Run `pnpm lint:architecture`, `pnpm lint`, `pnpm typecheck`, `pnpm design:check`,
+`pnpm docs:check`, relevant unit tests, and `pnpm build`. Verify the packed
+consumer for public export changes; do not invoke browser/E2E suites.
 
 ## Remediation
 

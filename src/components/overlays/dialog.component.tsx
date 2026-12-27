@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { useDialogFocus } from "@/accessibility/use-dialog-focus.js";
+import { IconButton } from "@/components/actions/icon-button.component.js";
 import { MotionPresence } from "@/components/feedback/motion-presence.component.js";
 import styles from "@/components/overlays/dialog.module.css";
 
@@ -20,8 +21,16 @@ export interface DialogProps {
   readonly descriptionId?: string;
   /** Additional class name appended to the dialog surface. */
   readonly className?: string;
-  /** Caller-owned dialog content. */
+  /** Caller-owned dialog body content. */
   readonly children: ReactNode;
+  /** Optional footer content, typically the dialog's action controls. */
+  readonly footer?: ReactNode;
+  /** Width variant for the dialog surface; defaults to `md`. */
+  readonly size?: "sm" | "md" | "lg";
+  /** Localized accessible label for the header close action; renders the action when supplied. */
+  readonly closeLabel?: string;
+  /** Disables the header close action while a blocking operation is pending. */
+  readonly closeDisabled?: boolean;
   /** Whether the dialog surface is visible. */
   readonly open?: boolean;
   /** Requests Escape or backdrop dismissal. */
@@ -61,6 +70,10 @@ export function Dialog({
   descriptionId,
   className = "",
   children,
+  footer,
+  size = "md",
+  closeLabel,
+  closeDisabled = false,
   open,
   onOpenChange,
   onClose,
@@ -199,9 +212,16 @@ export function Dialog({
   }
 
   const host = portalRoot ?? document.body;
-  const surfaceClassName = [styles["surface"], className]
+  const surfaceClassName = [styles["surface"], styles[size], className]
     .filter(Boolean)
     .join(" ");
+  const hasHeader =
+    title !== undefined ||
+    description !== undefined ||
+    closeLabel !== undefined;
+  const hasBody =
+    children !== undefined && children !== null && children !== false;
+  const hasFooter = footer !== undefined && footer !== null;
 
   return createPortal(
     <MotionPresence
@@ -244,23 +264,38 @@ export function Dialog({
         role={role}
         tabIndex={-1}
       >
-        <div className={styles["content"]}>
-          {(title !== undefined || resolvedTitleId !== undefined) && (
-            <div className={styles["header"]}>
-              {title !== undefined ? (
-                <h2 className={styles["title"]} id={resolvedTitleId}>
-                  {title}
-                </h2>
-              ) : null}
-              {description !== undefined ? (
-                <p className={styles["description"]} id={resolvedDescriptionId}>
-                  {description}
-                </p>
-              ) : null}
-            </div>
-          )}
-          {children}
-        </div>
+        {hasHeader && (
+          <header className={styles["header"]}>
+            {(title !== undefined || description !== undefined) && (
+              <div className={styles["headerText"]}>
+                {title !== undefined ? (
+                  <h2 className={styles["title"]} id={resolvedTitleId}>
+                    {title}
+                  </h2>
+                ) : null}
+                {description !== undefined ? (
+                  <p
+                    className={styles["description"]}
+                    id={resolvedDescriptionId}
+                  >
+                    {description}
+                  </p>
+                ) : null}
+              </div>
+            )}
+            {closeLabel !== undefined && (
+              <IconButton
+                className={styles["close"]}
+                disabled={closeDisabled}
+                icon="x"
+                label={closeLabel}
+                onClick={requestClose}
+              />
+            )}
+          </header>
+        )}
+        {hasBody && <div className={styles["body"]}>{children}</div>}
+        {hasFooter && <footer className={styles["footer"]}>{footer}</footer>}
       </div>
     </MotionPresence>,
     host,

@@ -100,7 +100,12 @@ describe("generic data and feedback components", () => {
             shape: "avatar-text",
             width: "40%",
           },
-          { id: "status", label: "Status", shape: "badge" },
+          {
+            alignment: "center",
+            id: "status",
+            label: "Status",
+            shape: "badge",
+          },
         ]}
         label="Loading documents"
         rows={2}
@@ -114,6 +119,10 @@ describe("generic data and feedback components", () => {
     const heading = screen.getByRole("columnheader", { name: "Document" });
     expect(heading.style.minWidth).toBe("12rem");
     expect(heading.style.width).toBe("40%");
+    expect(heading).toHaveAttribute("data-alignment", "left");
+    expect(
+      screen.getByRole("columnheader", { name: "Status" }),
+    ).toHaveAttribute("data-alignment", "center");
     const tableRegion = screen.getByRole("region", {
       name: "Loading documents",
     });
@@ -124,6 +133,18 @@ describe("generic data and feedback components", () => {
     expect(document.querySelector("tbody")).toHaveAttribute(
       "aria-hidden",
       "true",
+    );
+    expect(document.querySelectorAll("tbody td")[0]).toHaveAttribute(
+      "data-alignment",
+      "left",
+    );
+    expect(document.querySelectorAll("tbody td")[1]).toHaveAttribute(
+      "data-alignment",
+      "center",
+    );
+    expect(document.querySelector("tbody td > span")).toHaveAttribute(
+      "data-alignment",
+      "left",
     );
 
     rerender(
@@ -160,9 +181,18 @@ describe("generic data and feedback components", () => {
   });
 
   it("exposes determinate and indeterminate progress semantics", () => {
-    const { rerender } = render(
-      <ProgressBar label="Uploading file" max={200} value={80} />,
+    const { container, rerender } = render(
+      <ProgressBar label="Uploading file" max={200} value={0} />,
     );
+
+    expect(
+      screen.getByRole("progressbar", { name: "Uploading file" }),
+    ).toHaveAttribute("value", "0");
+    expect(
+      container.querySelector("[data-nex-motion-indeterminate]"),
+    ).toBeNull();
+
+    rerender(<ProgressBar label="Uploading file" max={200} value={80} />);
 
     expect(
       screen.getByRole("progressbar", { name: "Uploading file" }),
@@ -170,9 +200,13 @@ describe("generic data and feedback components", () => {
 
     rerender(<ProgressBar label="Preparing file" />);
 
+    const indeterminate = screen.getByRole("progressbar", {
+      name: "Preparing file",
+    });
+    expect(indeterminate).not.toHaveAttribute("value");
     expect(
-      screen.getByRole("progressbar", { name: "Preparing file" }),
-    ).not.toHaveAttribute("value");
+      container.querySelector('span[data-nex-motion-indeterminate="true"]'),
+    ).toContainElement(indeterminate);
   });
 
   it("exposes circular progress as a labelled progressbar", () => {

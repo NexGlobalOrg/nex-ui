@@ -74,9 +74,9 @@
 }
 
 [data-nex-motion-provider][data-nex-motion-preference="reduced"]
-  [data-nex-motion-indeterminate="true"]::-webkit-progress-value,
+  [data-nex-motion-indeterminate="true"]::before,
 [data-nex-motion-provider][data-nex-motion-preference="none"]
-  [data-nex-motion-indeterminate="true"]::-webkit-progress-value {
+  [data-nex-motion-indeterminate="true"]::before {
   animation: none;
 }
 
@@ -166,7 +166,7 @@
     transition-duration: 0ms;
   }
 
-  [data-nex-motion-indeterminate="true"]::-webkit-progress-value {
+  [data-nex-motion-indeterminate="true"]::before {
     animation: none;
   }
 

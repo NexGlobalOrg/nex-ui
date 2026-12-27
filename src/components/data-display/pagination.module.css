@@ -1,25 +1,20 @@
 .root {
-  display: flex;
+  display: grid;
+  min-height: calc(
+    var(--nex-interactive-target-min-size) + (var(--nex-space-4) * 2)
+  );
   min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--nex-space-3);
-  container: pagination / inline-size;
+  gap: var(--nex-space-4);
+  padding: var(--nex-space-4) var(--nex-space-3);
 }
 
 .range {
+  min-width: 0;
   color: var(--nex-color-text-muted);
   font-size: var(--nex-font-size-xs);
-}
-
-.controls {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  align-items: center;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
-  gap: var(--nex-space-3);
+  overflow-wrap: anywhere;
 }
 
 .pages {
@@ -27,7 +22,7 @@
   min-width: 0;
   align-items: center;
   flex-wrap: nowrap;
-  gap: var(--nex-space-1);
+  gap: var(--nex-space-2);
 }
 
 .desktopPages,
@@ -37,25 +32,31 @@
   min-width: 0;
   align-items: center;
   flex-wrap: nowrap;
-  gap: var(--nex-space-1);
+  gap: var(--nex-space-2);
 }
 
 .mobileIndicator {
-  flex: 0 1 auto;
+  min-width: 0;
   color: var(--nex-color-text-secondary);
   font-size: var(--nex-font-size-xs);
-  font-weight: var(--nex-font-weight-semibold);
-  white-space: nowrap;
+  font-weight: var(--nex-font-weight-medium);
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .pages :where(button) {
-  min-width: var(--nex-control-height-sm);
+  min-width: var(--nex-interactive-target-min-size);
+  min-height: var(--nex-interactive-target-min-size);
+}
+
+.root :where(button):active:not(:disabled) {
+  transform: none;
 }
 
 .currentPage {
   border: var(--nex-border-width) solid var(--nex-color-border);
   color: var(--nex-color-primary);
-  font-weight: var(--nex-font-weight-semibold);
+  font-weight: var(--nex-font-weight-medium);
 }
 
 .ellipsis {
@@ -64,56 +65,32 @@
 }
 
 .pageSize {
-  width: 7rem;
-  min-width: 7rem;
+  width: var(--nex-pagination-page-size-width);
+  min-width: var(--nex-pagination-page-size-width);
 }
 
-@container pagination (max-width: 40rem) {
-  .root {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .controls {
-    width: 100%;
-    justify-content: space-between;
-  }
+.root[data-layout="tablet"],
+.root[data-layout="mobile"] {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
-@container pagination (max-width: 28rem) {
-  .pages {
-    flex: 1 1 auto;
-    justify-content: flex-end;
-  }
-
-  .pageSize {
-    width: 5.75rem;
-    min-width: 5.75rem;
-  }
-
-  .mobileIndicator {
-    min-width: 0;
-    overflow: hidden;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.root[data-layout="tablet"] .pages,
+.root[data-layout="mobile"] .pages {
+  width: 100%;
+  grid-column: 1 / -1;
+  justify-content: center;
 }
 
-@container pagination (max-width: 18rem) {
-  .controls {
-    display: grid;
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-  }
+.root[data-layout="mobile"] .mobilePages {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
 
-  .pages,
-  .mobilePages {
-    width: 100%;
-  }
+.root[data-narrow="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
 
-  .mobilePages {
-    justify-content: space-between;
-  }
+.root[data-narrow="true"] .pages {
+  grid-column: auto;
 }

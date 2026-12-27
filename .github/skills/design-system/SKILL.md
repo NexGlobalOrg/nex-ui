@@ -12,9 +12,13 @@ initial rendering, or nested theme scopes.
 
 ## Implementation
 
-1. Read `docs/design/DESIGN_TOKENS.md`, `THEME_ARCHITECTURE.md`,
-   `THEME_CUSTOMIZATION.md`, and the `src/tokens/` and `src/themes/` ownership
-   instructions.
+1. Read `docs/design/VISUAL_IDENTITY.md`, `docs/design/DESIGN_TOKENS.md`
+   including its measurable visual standards table, `THEME_ARCHITECTURE.md`,
+   `THEME_CUSTOMIZATION.md`, `DOCUMENTATION_DESIGN.md`, and the
+   `src/tokens/` and `src/themes/` ownership instructions. Use the existing
+   spacing/radius/surface/elevation/typography/motion tokens; do not add raw
+   spacing or radius values, decorative card shadows, or new tokens without
+   evaluating the existing architecture.
 2. Keep primitive values separate from semantic colors. Add or rename a
    semantic token in both light and dark themes and consume it in component
    CSS; do not hardcode a component color.
@@ -30,13 +34,15 @@ initial rendering, or nested theme scopes.
    isolation.
 6. Preserve visual focus, contrast, semantic states, reduced motion, and
    existing component behavior. Demonstrate system mode and custom branding in
-   the gallery; update docs and tests.
+   the gallery; update docs and tests. Documentation must follow the shared
+   typography/spacing tokens and accessible light and dark themes with generated
+   token validation.
 
 ## Validation
 
-Run `pnpm check:theme`, focused theme unit tests, `pnpm lint:styles`, and
-applicable type checks across light, dark, system, and custom-brand themes.
-Do not invoke browser/E2E test suites.
+Run `pnpm check:theme`, `pnpm design:check`, `pnpm docs:check`, focused theme
+unit tests, `pnpm lint:styles`, and applicable type checks across light, dark,
+system, and custom-brand themes. Do not invoke browser/E2E test suites.
 
 ## Remediation
 

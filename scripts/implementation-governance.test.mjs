@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   createImplementationDraft,
+  getAutomatedReleaseVersion,
   parseIndexEntries,
+  validateAutomatedReleaseCommit,
   validateCommitTraceability,
   validateImplementationDocuments,
 } from "./implementation-governance.mjs";
@@ -19,10 +21,11 @@ const recordTitle = "Traceability governance";
  * @param options.sections - Number of numbered sections to generate.
  * @returns Markdown content with a valid YAML frontmatter block.
  */
-function recordContent({ status = "IN_PROGRESS", sections = 38 } = {}) {
-  const headings = Array.from(
-    { length: sections },
-    (_, index) => `## ${index + 1}. Section ${index + 1}`,
+function recordContent({ status = "IN_PROGRESS", sections = 39 } = {}) {
+  const headings = Array.from({ length: sections }, (_, index) =>
+    index === 38
+      ? "## 39. Validation Plan"
+      : `## ${index + 1}. Section ${index + 1}`,
   );
   return [
     "---",
@@ -75,13 +78,21 @@ function validSnapshot(options = {}) {
   ].join("\n");
   return new Map([
     ["CHANGELOG.md", changelog],
-    [recordPath, recordContent({ status, sections: options.sections ?? 38 })],
+    [recordPath, recordContent({ status, sections: options.sections ?? 39 })],
   ]);
 }
 
 describe("implementation document validation", () => {
   it("accepts a complete record linked from the Unreleased changelog", () => {
     expect(validateImplementationDocuments(validSnapshot())).toEqual([]);
+  });
+
+  it("requires a Validation Plan section in every record", () => {
+    const snapshot = validSnapshot({ sections: 38 });
+
+    expect(validateImplementationDocuments(snapshot).join("\n")).toContain(
+      "missing required Validation Plan section",
+    );
   });
 
   it("reports missing sections and a mismatched record link", () => {
@@ -178,6 +189,52 @@ describe("commit traceability", () => {
     });
 
     expect(findings.join("\n")).toContain("Invalid Related-Implementation");
+  });
+});
+
+describe("automated release commit policy", () => {
+  it("accepts the narrow Release Please release commit shape", () => {
+    const message = "chore(release): release 0.2.0";
+    const changedPaths = ["package.json", ".release-please-manifest.json"];
+    expect(getAutomatedReleaseVersion(message)).toBe("0.2.0");
+    expect(
+      validateAutomatedReleaseCommit({
+        message,
+        changedPaths,
+        packageVersion: "0.2.0",
+        manifestVersion: "0.2.0",
+      }),
+    ).toEqual([]);
+    expect(
+      validateAutomatedReleaseCommit({
+        message: "chore(release): release 0.2.0 (#12)",
+        changedPaths,
+        packageVersion: "0.2.0",
+        manifestVersion: "0.2.0",
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects malformed release commits, mismatched versions, and extra files", () => {
+    expect(
+      getAutomatedReleaseVersion("chore(release): release latest"),
+    ).toBeNull();
+    expect(
+      validateAutomatedReleaseCommit({
+        message: "chore(release): release 0.2.0",
+        changedPaths: ["package.json", "docs/other.md"],
+        packageVersion: "0.2.1",
+        manifestVersion: "0.1.0",
+      }).join("\n"),
+    ).toContain("package.json version 0.2.0");
+    expect(
+      validateAutomatedReleaseCommit({
+        message: "chore(release): release 0.2.0",
+        changedPaths: ["package.json", "docs/other.md"],
+        packageVersion: "0.2.0",
+        manifestVersion: "0.2.0",
+      }).join("\n"),
+    ).toContain("cannot change docs/other.md");
   });
 });
 

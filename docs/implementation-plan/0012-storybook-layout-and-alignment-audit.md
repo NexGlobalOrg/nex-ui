@@ -4,10 +4,10 @@ title: "Storybook layout and alignment audit"
 repository: nex-ui
 area: "showcase"
 type: "fix"
-status: IN_PROGRESS
+status: COMPLETED
 created: 2026-12-24
 updated: 2026-12-24
-completed: null
+completed: 2026-12-26
 related_implementations: ["IMP-0011"]
 related_issues: []
 related_pull_requests: []
@@ -196,11 +196,22 @@ aligned the motion row and added focused showcase assertions.
 horizontal overflow or corner overlap was observed. Wide tables remained inside
 their intentional local scroll regions.
 
+- 2026-12-26 reconciliation (IMP-0085): classified IMP-0012 as COMPLETED. Reconciled as COMPLETED (IMP-0085): showcase layout/alignment fixes, focused showcase tests and recorded 320–1920px browser measurements verify the acceptance criteria; current quality remains green.
+
 ## 37. Related Resources
 
-[Component gallery](../../src/showcase/stories.tsx),
-[showcase stylesheet](../../src/showcase/showcase.css).
+[Component gallery](../../showcase/src/stories.tsx),
+[showcase stylesheet](../../showcase/src/showcase.css).
 
 ## 38. Final Outcome
 
-Pending implementation and verification.
+Reconciled as COMPLETED (IMP-0085): showcase layout/alignment fixes, focused showcase tests and recorded 320–1920px browser measurements verify the acceptance criteria; current quality remains green.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

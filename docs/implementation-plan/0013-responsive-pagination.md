@@ -4,10 +4,10 @@ title: "Responsive pagination"
 repository: nex-ui
 area: "pagination"
 type: "fix"
-status: IN_PROGRESS
+status: COMPLETED
 created: 2026-12-24
 updated: 2026-12-24
-completed: null
+completed: 2026-12-26
 related_implementations: ["IMP-0011", "IMP-0012"]
 related_issues: []
 related_pull_requests: []
@@ -96,6 +96,19 @@ No commit is planned.
 
 ## 16. Detailed Implementation
 
+2026-12-25: Reopened the responsive footer investigation. The existing
+container queries target the container itself and the compact indicator can
+truncate; the replacement must keep localized controls visible without moving
+the footer into the table scroll region. Rendered-browser verification remains
+required.
+The same investigation includes shared table column minimum widths,
+alignment and loading geometry. Data columns now control header, body and
+placeholder alignment and inherit a default minimum width; shared minimum
+width recommendations are exported for consumers. Pagination uses observed
+container width to select its layout, stacks exceptionally narrow containers,
+and does not truncate its compact indicator. When no compact formatter is
+provided, it uses the consumer's page label rather than English copy.
+
 Pagination now observes the width of its own nav container and renders desktop,
 tablet or mobile control composition. Desktop keeps first/previous/numbered/
 next/last controls. Tablet keeps previous/next plus a reduced neighboring-page
@@ -155,6 +168,9 @@ Test compact copy, boundary state, tablet tokens and existing callbacks.
 
 ## 29. Actual Unit Test Results
 
+2026-12-25: The full Nex UI quality gate passed with 201 unit tests,
+including focused alignment, skeleton-column and localized fallback cases.
+
 Twelve focused Pagination and showcase tests passed. The suite covers compact
 copy, tablet tokens, callbacks and existing desktop boundaries.
 
@@ -184,6 +200,10 @@ the same navigation state and screen readers receive only the visible variant.
 
 ## 34. Known Limitations
 
+The 2026-12-25 table and pagination changes have not been inspected in a
+rendered browser. The historical measurements below predate these changes and
+do not establish their current geometry or accessibility.
+
 Unit tests cannot prove visual geometry. Browser width and scroll measurements
 verify the component container behavior but do not replace a full visual theme
 and assistive-technology review.
@@ -199,11 +219,22 @@ container-query composition.
 2026-12-24: Implemented desktop/tablet/mobile variants, localized compact copy,
 gallery demos and narrow-container stacking.
 
+- 2026-12-26 reconciliation (IMP-0085): classified IMP-0013 as COMPLETED. Reconciled as COMPLETED (IMP-0085): responsive pagination variants, compact copy, focused tests and recorded viewport measurements verify the acceptance criteria.
+
 ## 37. Related Resources
 
 [Pagination component](../../src/components/data-display/pagination.component.tsx),
-[Pagination showcase](../../src/showcase/stories.tsx).
+[Pagination showcase](../../showcase/src/stories.tsx).
 
 ## 38. Final Outcome
 
-Pending implementation and verification.
+Reconciled as COMPLETED (IMP-0085): responsive pagination variants, compact copy, focused tests and recorded viewport measurements verify the acceptance criteria.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

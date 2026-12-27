@@ -1,43 +1,83 @@
 ---
 name: package-release-validation
-description: Build, inspect, pack, and verify Nex UI through an independent consumer without publishing.
+description: Govern immutable Nex UI GitHub Packages releases, secure registry authentication, package verification, and NexSignVault consumption.
 ---
 
-# Package release validation
+# Package release governance
 
 ## Activation
 
-Use for build configuration, declaration output, package exports, tarball
-contents, consumer installation, or release readiness.
+Use for package metadata, exports, build or tarball changes, release
+configuration or workflow changes, GitHub Packages authentication, release
+readiness, or NexSignVault dependency/vendor decisions.
 
 ## Implementation
 
-1. Read package build and release docs plus `package.json`, TypeScript build
-   config, Vite config, and verification scripts.
-2. Build cleanly from source. Inspect ESM, declarations, CSS, export map,
-   external peer dependencies, runtime imports, and package file allowlist.
-3. Pack the actual output and inspect the resulting file list. Do not rely on
-   source aliases, workspace links, or sibling paths in a consumer.
-4. Install the artifact in a temporary standalone React consumer and compile,
-   render, and load `@gabrielalmeidaflores/nex-ui/styles.css`. Verify theme
-   resolution and component behavior through the installed package.
-5. Keep publication separate. Before any future release, resolve scope
-   ownership and licensing and obtain explicit authorization.
+1. Read the canonical contracts before changing release behavior:
+   [release process](../../../docs/distribution/RELEASE_PROCESS.md),
+   [package build](../../../docs/distribution/PACKAGE_BUILD.md),
+   [local development](../../../docs/distribution/LOCAL_DEVELOPMENT.md),
+   [implementation traceability](../../../docs/engineering/IMPLEMENTATION_TRACEABILITY.md),
+   and `.github/skills/implementation-traceability/SKILL.md`.
+2. Treat GitHub Packages (`https://npm.pkg.github.com`) as the only official
+   registry. Keep `publishConfig.registry`, public access, scoped resolution, and
+   repository metadata accurate; do not add npmjs or competing registry
+   configuration.
+3. Treat published versions as immutable. Never overwrite, rebuild, delete, or
+   republish an existing package version, Git tag, or GitHub Release. Retries
+   must detect an existing version and only complete missing release state.
+4. Derive releases from Semantic Versioning and Conventional Commits through
+   Release Please using the committed manifest/config and protected-main release
+   pull-request flow. Keep GitHub Release notes separate from the
+   implementation-governed `CHANGELOG.md`.
+5. Require all quality gates before any publication mutation: pinned setup,
+   frozen install, commit-range and implementation governance, complete
+   `pnpm quality`, build, strict `pnpm package:verify`, and
+   `pnpm verify:consumer`. A failed gate stops publication; do not use manual
+   publishing to bypass the pipeline.
+6. Verify the packed artifact contains only compiled ESM, declarations, public
+   CSS, theme-token files, `package.json`, `README.md`, and `LICENSE`, with
+   accurate exports, metadata, documentation, and no tests, source maps,
+   credentials, implementation plans, or development configuration.
+7. Keep authentication least-privilege and credential-free in the repository:
+   local installs use user-level `read:packages` credentials; CI uses
+   `GITHUB_TOKEN` (`contents: read`, publish `packages: write`) or the documented
+   optional release-PR token. Never commit tokens, literal `.npmrc` auth values,
+   private keys, or environment secrets; placeholders such as
+   `${GH_PACKAGES_READ_TOKEN}` and `${{ secrets.* }}` are allowed.
+8. Enforce the NexSignVault consumer contract: consume only the canonical
+   `@nexglobalorg/nex-ui` package from GitHub Packages at an explicitly
+   pinned published version (no sibling source, deep imports, ranges, `latest`,
+   `file:`, or `link:` dependencies). Vendored tarballs must not be reintroduced;
+   any legacy transitional artifacts must be documented as migration-blocked
+   and frozen until removed.
+9. Keep release automation subject to protected-branch rules and required
+   checks: no direct pushes to protected `main`, force-pushes, bypass actors, or
+   weakened checks. Release and automated commits must satisfy the narrow
+   documented implementation-governance policies and remain reviewable.
 
 ## Validation
 
-Run `pnpm build`, `pnpm package:verify`, and `pnpm verify:consumer`. These
-checks validate the packed artifact but never publish it; do not invoke the
-unit-only `pnpm quality` with browser automation or any E2E script.
+Run `pnpm implementation:validate`, `pnpm quality`, `pnpm build`,
+`pnpm package:verify`, and `pnpm verify:consumer`; use the focused
+release/governance tests (`pnpm exec vitest run
+scripts/release-workflow.test.mjs scripts/check-governance.test.mjs`) when
+changing release policy or validators. Verify `pnpm release:dry-run` performs no
+PR, tag, release, or publish mutation when an authorized read-only token and
+clean context are available. Do not claim publication or consumer validation
+without actual evidence.
 
 ## Remediation
 
-Fix missing exports, declarations, styles, dependencies, or tree-shaking at
-the source/build boundary. Never ship a success-shaped fallback, add an
-untracked consumer-only dependency, publish to test installation, or silence
-package validation.
+Fix registry, metadata, export, artifact, authentication, workflow, or
+governance defects at their source. Never manually overwrite a version, delete a
+release, bypass required checks, commit credentials, reintroduce vendored
+tarballs, or silence package/release validation.
 
 ## Definition of done
 
-The built tarball alone installs and type-checks in a clean consumer, contains
-only intended artifacts, and applicable unit-only gates pass.
+The release contract is immutable and reproducible through GitHub Packages and
+protected-main automation; package metadata, documentation, and artifacts match
+the verified packed result; authentication is credential-free; NexSignVault
+consumes an explicitly pinned published version; and applicable unit-only and
+implementation-governance gates pass.

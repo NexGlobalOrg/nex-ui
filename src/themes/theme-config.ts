@@ -176,18 +176,18 @@ export function themeConfigurationToVariables(
     variables["--nex-shadow-sm"] =
       configuration.elevation.sm === "none"
         ? "none"
-        : "0 1px 2px var(--nex-color-shadow)";
+        : "var(--nex-elevation-sm)";
   }
 
   if (configuration.elevation?.md !== undefined) {
     variables["--nex-shadow-md"] =
       configuration.elevation.md === "none"
         ? "none"
-        : "0 8px 24px var(--nex-color-shadow)";
+        : "var(--nex-elevation-md)";
   }
 
   if (configuration.density === "compact") {
-    variables["--nex-density-scale"] = "0.875";
+    variables["--nex-density-scale"] = "var(--nex-density-scale-compact)";
   }
 
   return variables;
@@ -365,6 +365,9 @@ export function parseThemeConfiguration(value: unknown): ThemeConfiguration {
  * Validates color keys and values against the supported semantic palette.
  *
  * @param value - Untrusted color override object.
+ *
+ * @throws {TypeError} When a color key is unsupported or its value is invalid.
+ *
  * @returns Validated semantic color overrides.
  */
 function parseColorOverrides(
@@ -392,6 +395,9 @@ function parseColorOverrides(
  * Validates application-provided sans-serif and monospaced font stacks.
  *
  * @param value - Untrusted typography override object.
+ *
+ * @throws {TypeError} When a typography key is unsupported or its value is invalid.
+ *
  * @returns Validated font stack overrides.
  */
 function parseTypography(value: unknown): {
@@ -430,6 +436,9 @@ function parseTypography(value: unknown): {
  * @param value - Untrusted length map.
  * @param supportedKeys - Keys accepted in this map.
  * @param propertyName - Configuration section used in validation errors.
+ *
+ * @throws {TypeError} When a length key is unsupported or its value is invalid.
+ *
  * @returns Validated named lengths.
  */
 function parseLengthMap<K extends string>(
@@ -459,6 +468,9 @@ function parseLengthMap<K extends string>(
  * Validates the focus ring color and width overrides.
  *
  * @param value - Untrusted focus configuration.
+ *
+ * @throws {TypeError} When the focus section contains an unsupported key or invalid value.
+ *
  * @returns Validated focus ring overrides.
  */
 function parseFocus(value: unknown): {
@@ -505,6 +517,9 @@ function parseFocus(value: unknown): {
  * Validates the supported small and medium elevation presets.
  *
  * @param value - Untrusted elevation configuration.
+ *
+ * @throws {TypeError} When the elevation section contains an unsupported key or preset.
+ *
  * @returns Validated named elevation presets.
  */
 function parseElevation(value: unknown): {
@@ -548,6 +563,9 @@ function parseElevation(value: unknown): {
  *
  * @param value - Untrusted section value.
  * @param propertyName - Section name used in the validation error.
+ *
+ * @throws {TypeError} When the section value is not a plain object.
+ *
  * @returns String keys paired with their untrusted values.
  */
 function requireObjectEntries(

@@ -266,3 +266,12 @@ Complete. The public API, consumer artifact, unit-only quality gates, package
 verification, and manual responsive/theme/overlay review meet the acceptance
 criteria. CSS geometry remains manually reviewed rather than asserted through
 jsdom.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

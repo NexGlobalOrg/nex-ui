@@ -1,12 +1,16 @@
 .surface {
-  width: min(28rem, calc(100vw - 1rem));
-  max-height: min(84dvh, 42rem);
+  display: flex;
+  width: var(--nex-filter-popover-width);
+  max-height: var(--nex-filter-popover-max-height);
+  flex-direction: column;
   overflow: hidden;
 }
 
 .panel {
   display: flex;
-  max-height: min(84dvh, 42rem);
+  max-height: var(--nex-filter-popover-max-height);
+  min-height: 0;
+  flex: 0 1 auto;
   flex-direction: column;
 }
 
@@ -36,7 +40,9 @@
 
 .content {
   min-height: 0;
+  flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--nex-space-4);
 }
 

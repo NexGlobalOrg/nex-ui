@@ -202,4 +202,62 @@ describe("Nex UI plugin integrity", () => {
       ).toBe(false);
     }
   });
+  it("enforces standard documentation completeness and informative-summary rules", async () => {
+    const eslint = new ESLint();
+    const configuration = await eslint.calculateConfigForFile("src/example.ts");
+    for (const ruleId of [
+      "jsdoc/informative-docs",
+      "jsdoc/require-throws",
+      "jsdoc/require-throws-description",
+      "jsdoc/require-template",
+      "jsdoc/require-template-description",
+    ]) {
+      const configuredRule = configuration?.rules[ruleId];
+      const severity = Array.isArray(configuredRule)
+        ? configuredRule[0]
+        : configuredRule;
+      expect(severity).toBe(2);
+    }
+
+    const [invalid] = await eslint.lintText(
+      [
+        "/**",
+        " * Validates a supplied input.",
+        " *",
+        " * @param name - Attribute name.",
+        " * @returns Nothing; validation completes without a value.",
+        " */",
+        "function formatSnippetAttribute<T>(name: T): void {",
+        '  throw new Error("invalid");',
+        "}",
+      ].join("\n"),
+      { filePath: "src/example.ts" },
+    );
+    const invalidRuleIds = invalid.messages.map((message) => message.ruleId);
+    expect(invalidRuleIds).toContain("jsdoc/informative-docs");
+    expect(invalidRuleIds).toContain("jsdoc/require-throws");
+    expect(invalidRuleIds).toContain("jsdoc/require-template");
+
+    const [valid] = await eslint.lintText(
+      [
+        "/**",
+        " * Returns a supplied label after checking that it is nonempty.",
+        " *",
+        " * @typeParam T - Caller-supplied label type.",
+        " * @param value - Label preserved in the returned result.",
+        " * @throws {Error} When the supplied label is empty.",
+        " * @returns The supplied label unchanged.",
+        " */",
+        "function retainLabel<T extends string>(value: T): T {",
+        '  if (value.length === 0) throw new Error("empty label");',
+        "  return value;",
+        "}",
+      ].join("\n"),
+      { filePath: "src/example.ts" },
+    );
+    const validRuleIds = valid.messages.map((message) => message.ruleId);
+    expect(validRuleIds).not.toContain("jsdoc/informative-docs");
+    expect(validRuleIds).not.toContain("jsdoc/require-throws");
+    expect(validRuleIds).not.toContain("jsdoc/require-template");
+  });
 });

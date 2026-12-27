@@ -2,6 +2,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 /**
  * One selectable value and the text or description shown in the options list.
+ *
+ * @typeParam Value - String value type reported to consumers and form submission.
  */
 export interface SelectOption<Value extends string = string> {
   /** Stable value reported to the consumer and form submission. */
@@ -16,6 +18,8 @@ export interface SelectOption<Value extends string = string> {
 
 /**
  * A labelled collection of related selectable values.
+ *
+ * @typeParam Value - String value type shared by the grouped options.
  */
 export interface SelectGroup<Value extends string = string> {
   /** Localized heading that explains the shared meaning of this group. */
@@ -26,6 +30,8 @@ export interface SelectGroup<Value extends string = string> {
 
 /**
  * An individual option or a labelled group in the Select menu.
+ *
+ * @typeParam Value - String value type shared by the option or group.
  */
 export type SelectItem<Value extends string = string> =
   SelectOption<Value> | SelectGroup<Value>;
@@ -42,6 +48,8 @@ export interface SelectOptionRenderState {
 
 /**
  * Controlled or uncontrolled select-only combobox and its accessible states.
+ *
+ * @typeParam Value - String value type shared by controlled and option values.
  */
 export interface SelectProps<Value extends string = string> extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,

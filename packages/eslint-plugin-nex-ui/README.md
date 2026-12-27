@@ -27,7 +27,9 @@ recognized Vitest globals and literal member names. Dynamic property names
 and renamed test imports are not resolved by these selectors.
 
 The native-control ownership model authorizes semantic `button` markup only in
-`Button`, text inputs only in `TextInput`, file inputs only in `FileInput` and
+`Button` and `DropdownMenu` menu items, text inputs only in `TextInput`,
+textarea markup only in `TextArea`,
+file inputs only in `FileInput` and
 `FileDropzone`, checkbox semantics only in
 `Checkbox`, `Switch`, and `RadioGroup`, hidden form serialization only in
 `Select` and `MultiSelect`, and native progress semantics only in `ProgressBar`.

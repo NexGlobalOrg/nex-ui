@@ -332,6 +332,8 @@ Visual measurements and the full catalog audit remain pending.
   observed a running 180ms table reveal in normal motion and no reveal under
   emulated reduced motion or a simulated disabled-motion scope.
 
+- 2026-12-26 reconciliation (IMP-0085): classified IMP-0008 as IN_PROGRESS. Reconciled as IN_PROGRESS (IMP-0085): shared dimension/search/popover fixes and unit tests exist and current Nex UI quality passes; outstanding work is the product-wide manual visual verification across themes, motion and viewport states required by the original acceptance criteria.
+
 ## 37. Related Resources
 
 - `docs/architecture/COMPONENT_ARCHITECTURE.md`
@@ -339,5 +341,13 @@ Visual measurements and the full catalog audit remain pending.
 
 ## 38. Final Outcome
 
-The initial fixes pass package and consumer quality gates. The implementation
-remains in progress until the outstanding visual audit is completed.
+Reconciled as IN_PROGRESS (IMP-0085): shared dimension/search/popover fixes and unit tests exist and current Nex UI quality passes; outstanding work is the product-wide manual visual verification across themes, motion and viewport states required by the original acceptance criteria.
+
+## 39. Validation Plan
+
+Validate this change by running the focused tests described in section 28,
+recording their observed results in section 29, and then running `pnpm
+quality` and recording applicable gate outcomes in section 30. Confirm each
+acceptance criterion in section 8 with observed evidence, repeat any manual
+visual or behavioral checks named in this record, and follow this plan during
+implementation before marking the record complete.

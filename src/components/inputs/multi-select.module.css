@@ -43,19 +43,25 @@
 }
 
 .popover {
+  display: flex;
   min-width: 0;
-  padding: var(--nex-space-1);
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .chevron {
-    transition-duration: 0ms;
+    transition-duration: var(--nex-motion-instant);
   }
 }
 
 .dialogContent {
-  max-height: min(24rem, calc(100dvh - 2rem));
+  min-height: 0;
+  flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--nex-space-3);
 }
 
 .description,
@@ -66,7 +72,7 @@
 
 .status {
   display: block;
-  padding: var(--nex-space-3);
+  padding: var(--nex-space-2) 0;
 }
 
 .error {
