@@ -548,6 +548,57 @@ describe("GitHub squash merge traceability", () => {
     );
   });
 
+  it("ignores a generated co-author paragraph after the trailer block", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const message = [
+      "feat(governance): land the squash policy",
+      "",
+      "Describe the policy change and why it applies to every merge method.",
+      "",
+      "Implementation: IMP-0001",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    expect(stripGeneratedFooter(message)).toBe(
+      [
+        "feat(governance): land the squash policy",
+        "",
+        "Describe the policy change and why it applies to every merge method.",
+        "",
+        "Implementation: IMP-0001",
+      ].join("\n"),
+    );
+    expect(
+      validateCommitTraceability({
+        message,
+        trailers: ["Implementation: IMP-0001"],
+        stagedPaths: new Set([recordPath]),
+        records,
+        changelogIds,
+      }),
+    ).toEqual([]);
+    const withoutImplementation = [
+      "feat(governance): land the squash policy",
+      "",
+      "Describe the policy change and why it applies to every merge method.",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    expect(
+      validateCommitTraceability({
+        message: withoutImplementation,
+        trailers: [],
+        stagedPaths: new Set([recordPath]),
+        records,
+        changelogIds,
+      }).join("\n"),
+    ).toContain(
+      "Commit message requires at least one Implementation: IMP-#### trailer.",
+    );
+    const plainMessage = "feat(governance): keep the body";
+    expect(stripGeneratedFooter(plainMessage)).toBe(plainMessage);
+  });
+
   it("collects only Unreleased changelog identifiers", () => {
     const ids = changelogEntryIds(
       [

@@ -190,7 +190,7 @@ path, changelog collection, and ordinary-commit behaviour.
 ## 29. Actual Unit Test Results
 
 `pnpm exec vitest run scripts/implementation-governance.test.mjs` → 1 file,
-19 tests passed.
+20 tests passed.
 
 ## 30. Quality Gate Results
 
@@ -233,10 +233,11 @@ pipeline executed.
 2026-12-27: the first merged squash commit showed GitHub appending its
 generated `---------` separator and `Co-authored-by` trailer after the pull
 request body, so Git's trailer parser saw only the footer and the
-implementation references disappeared. `stripGeneratedFooter` now removes a
-separator followed exclusively by trailer lines before trailer parsing, and
-positive and negative tests cover the layout; the governance suite passes with
-19 tests.
+implementation references disappeared. `stripGeneratedFooter` now removes the generated footer before trailer
+parsing: either the `---------` separator followed exclusively by trailer
+lines, or a trailing `Co-authored-by` paragraph GitHub appends without a
+separator. Positive and negative tests cover both layouts; the governance
+suite passes with 20 tests.
 
 ## 37. Related Resources
 
