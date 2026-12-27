@@ -63,6 +63,7 @@
     "lucide-react": "0.468.0"
   },
   "devDependencies": {
+    "@alvarolorentedev/opencode-flowgraph": "2.0.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "9.39.5",
@@ -103,7 +104,7 @@
     "storybook": "vite --config showcase/vite.config.ts --host 127.0.0.1",
     "check:release": "node scripts/release/validate-release-metadata.mjs",
     "check:workflows": "node scripts/governance/validate-workflow-policy.mjs",
-    "lint": "pnpm lint:governance && pnpm check:release && pnpm check:workflows && node scripts/governance/validate-script-organization.mjs && pnpm check:source-comments && pnpm lint:styles && pnpm check:theme && pnpm lint:architecture && pnpm lint:docs && eslint . --max-warnings=0",
+    "lint": "pnpm lint:governance && pnpm check:release && pnpm check:workflows && node scripts/governance/validate-script-organization.mjs && node scripts/governance/validate-workflow-definitions.mjs && pnpm check:source-comments && pnpm lint:styles && pnpm check:theme && pnpm lint:architecture && pnpm lint:docs && eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.tmp/typecheck.tsbuildinfo",
     "test": "vitest run --fsModuleCachePath \"$(node scripts/shared/validation-cache.mjs vitest)\"",
     "test:coverage": "vitest run --coverage --fsModuleCachePath \"$(node scripts/shared/validation-cache.mjs vitest)\"",
@@ -143,7 +144,7 @@
     "showcase:build": "pnpm build:showcase",
     "lint:eslint:incremental": "eslint . --max-warnings=0 --cache --cache-strategy content --cache-location \"$(node scripts/shared/validation-cache.mjs eslint)\"",
     "lint:styles:incremental": "stylelint \"src/**/*.css\" --cache --cache-strategy content --cache-location \"$(node scripts/shared/validation-cache.mjs stylelint)\"",
-    "lint:incremental": "pnpm lint:governance && pnpm check:release && pnpm check:workflows && node scripts/governance/validate-script-organization.mjs && pnpm check:source-comments && pnpm lint:eslint:incremental && pnpm lint:styles:incremental",
+    "lint:incremental": "pnpm lint:governance && pnpm check:release && pnpm check:workflows && node scripts/governance/validate-script-organization.mjs && node scripts/governance/validate-workflow-definitions.mjs && pnpm check:source-comments && pnpm lint:eslint:incremental && pnpm lint:styles:incremental",
     "format:check:incremental": "prettier --check . --cache --cache-strategy content --cache-location \"$(node scripts/shared/validation-cache.mjs prettier)\"",
     "test:incremental": "vitest run --changed --passWithNoTests --fsModuleCachePath \"$(node scripts/shared/validation-cache.mjs vitest)\"",
     "validate:incremental": "pnpm lint:incremental && pnpm typecheck && pnpm format:check:incremental && pnpm test:incremental",

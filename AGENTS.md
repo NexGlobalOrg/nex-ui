@@ -179,3 +179,15 @@
   warnings, and unused inline configuration errors.
 - Fix the underlying cause while preserving behavior. Report a genuine blocker
   instead of weakening a gate. Local instructions must never weaken this policy.
+
+### FlowGraph workflows
+
+- Delivery workflows live in `.flowgraph/` and are started with
+  `/flowgraph run <workflow> "<short objective>"`; see
+  [workflow automation](./docs/engineering/WORKFLOW_AUTOMATION.md).
+- Workflows orchestrate the canonical commands above; never add workflow-only
+  quality logic or weaken a gate to satisfy a node.
+- Keep FlowGraph runtime state under the ignored `.flowgraph/state/`.
+- Change workflow definitions with the same record, changelog, and validation
+  discipline as any other governance change; `pnpm lint` validates them through
+  the official standalone FlowGraph CLI from the pinned development dependency.

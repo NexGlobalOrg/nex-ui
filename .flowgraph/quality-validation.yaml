@@ -1,0 +1,22 @@
+version: 1
+name: quality-validation
+description: "Run the repository canonical quality gates on the current change and report exact corrective feedback."
+
+entry: quality
+
+limits:
+  max_steps: 4
+  timeout_seconds: 3600
+  node_timeout_seconds: 2400
+  max_result_retries: 2
+  max_recovery_attempts: 2
+  max_repeat_transitions: 2
+
+nodes:
+  quality:
+    agent: nex-quality-reviewer
+    label: Run canonical quality gates on the actual change
+    routes:
+      approved: complete
+      changes_requested: fail
+      blocked: fail

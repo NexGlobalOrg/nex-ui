@@ -91,7 +91,8 @@ Limitations: static dependency graphs cannot see runtime dynamic imports, reflec
 ## Canonical lint responsibilities
 
 `pnpm lint` is the single static entry point: implementation governance,
-workflow configuration policy, source-comment policy, Stylelint, theme tokens,
+workflow configuration policy, script organization, FlowGraph workflow
+definition validation, source-comment policy, Stylelint, theme tokens,
 dependency-cruiser architecture, `lint:docs` (repository governance, design
 governance, component documentation coverage), and ESLint with zero
 warnings. `docs:check` adds the documentation test suite on top of
@@ -104,3 +105,16 @@ Governance validators resolve nested `pnpm` script references, so delegating
 mandatory gates through `lint` keeps the gate contract enforced. Use
 `pnpm lint:affected` and `pnpm test:affected` while developing and complete
 `pnpm quality` before final closure.
+
+## FlowGraph workflow validation
+
+`pnpm lint` runs `node scripts/governance/validate-workflow-definitions.mjs`,
+which invokes the official standalone FlowGraph CLI from the pinned
+`@alvarolorentedev/opencode-flowgraph` development dependency and fails on any
+workflow the validator marks invalid (YAML syntax, schema keys, unresolved
+route targets, missing or recursive workflow references). It needs no OpenCode
+service, credentials, or global configuration, so local runs and CI match.
+
+The standalone validator checks structure only; agent compatibility requires
+the OpenCode adapter and is verified locally through FlowGraph's plugin
+validation. See [workflow automation](./WORKFLOW_AUTOMATION.md).

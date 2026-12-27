@@ -217,6 +217,9 @@ importers:
         specifier: 0.468.0
         version: 0.468.0(react@18.3.1)
     devDependencies:
+      "@alvarolorentedev/opencode-flowgraph":
+        specifier: 2.0.1
+        version: 2.0.1
       "@commitlint/cli":
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.6)(typescript@5.9.3)
@@ -323,6 +326,28 @@ packages:
       {
         integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==,
       }
+
+  "@alvarolorentedev/opencode-flowgraph@2.0.1":
+    resolution:
+      {
+        integrity: sha512-VHqV248yw/tbgzs98XMBUm7MFWgsH34iraMeaY8b/qzH5GOZQ8fy5YOxlzdRG/1m+mRk+spCUMJpHJFDqjGo0g==,
+      }
+    engines: { node: ">=22.0.0" }
+    hasBin: true
+    peerDependencies:
+      "@opencode/plugin": ">=2.0.32 <3"
+      "@opentui/core": ">=0.5.17"
+      "@opentui/solid": ">=0.5.17"
+      solid-js: ">=1.9.0"
+    peerDependenciesMeta:
+      "@opencode/plugin":
+        optional: true
+      "@opentui/core":
+        optional: true
+      "@opentui/solid":
+        optional: true
+      solid-js:
+        optional: true
 
   "@babel/code-frame@7.29.20":
     resolution:
@@ -3595,6 +3620,12 @@ packages:
       }
     engines: { node: ">= 6" }
 
+  proper-lockfile@4.1.2:
+    resolution:
+      {
+        integrity: sha512-TjNPblN4BwAWMXU8s9AEz4JmQxnD1NNL7bNOY/AKUzyamc379FWASUhc/K1pL2noVb+XmZKLL68cjzLsiOAMaA==,
+      }
+
   punycode@2.3.1:
     resolution:
       {
@@ -3723,6 +3754,13 @@ packages:
     engines: { node: ">= 0.4" }
     hasBin: true
 
+  retry@0.12.0:
+    resolution:
+      {
+        integrity: sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==,
+      }
+    engines: { node: ">= 4" }
+
   retry@0.13.1:
     resolution:
       {
@@ -3793,6 +3831,12 @@ packages:
       }
     engines: { node: ">=8" }
 
+  signal-exit@3.0.7:
+    resolution:
+      {
+        integrity: sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==,
+      }
+
   signal-exit@4.1.0:
     resolution:
       {
@@ -3805,6 +3849,13 @@ packages:
       {
         integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==,
       }
+
+  smol-toml@1.9.1:
+    resolution:
+      {
+        integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==,
+      }
+    engines: { node: ">= 18" }
 
   source-map-js@1.3.0:
     resolution:
@@ -4490,8 +4541,21 @@ packages:
       }
     engines: { node: ">=10" }
 
+  zod@4.6.7:
+    resolution:
+      {
+        integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==,
+      }
+
 snapshots:
   "@adobe/css-tools@4.5.0": {}
+
+  "@alvarolorentedev/opencode-flowgraph@2.0.1":
+    dependencies:
+      proper-lockfile: 4.1.2
+      smol-toml: 1.9.1
+      yaml: 2.9.1
+      zod: 4.6.7
 
   "@babel/code-frame@7.29.20":
     dependencies:
@@ -6353,6 +6417,12 @@ snapshots:
       kleur: 3.0.3
       sisteransi: 1.0.5
 
+  proper-lockfile@4.1.2:
+    dependencies:
+      graceful-fs: 4.2.12
+      retry: 0.12.0
+      signal-exit: 3.0.7
+
   punycode@2.3.1: {}
 
   quick-lru@4.0.1: {}
@@ -6448,6 +6518,8 @@ snapshots:
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
 
+  retry@0.12.0: {}
+
   retry@0.13.1: {}
 
   rollup@4.59.0:
@@ -6505,9 +6577,13 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
+  signal-exit@3.0.7: {}
+
   signal-exit@4.1.0: {}
 
   sisteransi@1.0.5: {}
+
+  smol-toml@1.9.1: {}
 
   source-map-js@1.3.0: {}
 
@@ -6861,3 +6937,5 @@ snapshots:
       yargs-parser: 22.0.1
 
   yocto-queue@0.1.0: {}
+
+  zod@4.6.7: {}

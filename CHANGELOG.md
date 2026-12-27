@@ -4,6 +4,18 @@
 
 ### Changed
 
+- [IMP-0114 — FlowGraph development lifecycle certification](docs/implementation-plan/0114-flowgraph-lifecycle-certification.md): In progress: certify the complete FlowGraph delivery lifecycle in Nex UI by delivering the FlowGraph integration, validation gate, and certification record through the `feature-delivery` workflow.
+
+### Added
+
+- [IMP-0113 — FlowGraph workflow validation gate](docs/implementation-plan/0113-flowgraph-workflow-validation-gate.md): COMPLETED: validate `.flowgraph` definitions in `pnpm lint` through the official FlowGraph standalone CLI from the pinned `@alvarolorentedev/opencode-flowgraph@2.0.1` development dependency, with nine fixture tests; `pnpm quality` passes with 463 tests.
+
+### Added
+
+- [IMP-0112 — FlowGraph workflow automation](docs/implementation-plan/0112-flowgraph-workflow-automation.md): COMPLETED: add project-local FlowGraph workflows for feature delivery, bug fixes, refactoring, documentation, code review, repository audit, quality validation, dependency updates, and release validation, validated by FlowGraph native validation and `pnpm quality`.
+
+### Changed
+
 - [IMP-0111 — Scripts organization and naming](docs/implementation-plan/0111-scripts-organization-and-naming.md): COMPLETED: the flat `scripts/` directory now uses responsibility subdirectories with action-oriented kebab-case names, every reference is migrated, and a tested validator enforces the structure, naming, references, and orphaned scripts inside `pnpm lint`.
 
 ### Fixed

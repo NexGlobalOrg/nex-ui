@@ -1,0 +1,112 @@
+version: 1
+name: feature-delivery
+description: "Complete delivery lifecycle for Nex UI: preparation, Ralph-Coordinator implementation, canonical quality gates, parallel architecture and security review, Git delivery, independent pull request review, CI monitoring, human merge approval, squash merge, and post-merge validation."
+
+entry: preparation
+
+limits:
+  max_steps: 32
+  timeout_seconds: 21600
+  node_timeout_seconds: 2700
+  max_result_retries: 2
+  max_recovery_attempts: 3
+  max_repeat_transitions: 6
+
+nodes:
+  preparation:
+    agent: nex-preparation
+    label: Prepare implementation record, changelog entry, and feature branch
+    routes:
+      ready: implementation
+      clarification_required: fail
+      blocked: fail
+
+  implementation:
+    agent: ralph-coordinator
+    label: Implement the approved plan through Ralph Coordinator and its specialists
+    routes:
+      implemented: quality
+      blocked: fail
+
+  quality:
+    label: Run canonical quality gates through the reusable quality workflow
+    workflow: quality-validation
+    routes:
+      complete: specialist-dispatch
+      fail: implementation
+
+  specialist-dispatch:
+    label: Run architecture and security reviews in parallel
+    fork:
+      - architecture-review
+      - security-review
+    join: review-integration
+
+  architecture-review:
+    agent: nex-architecture-reviewer
+    label: Independent architecture review
+    routes:
+      approved: review-integration
+      changes_requested: review-integration
+      blocked: review-integration
+
+  security-review:
+    agent: nex-security-reviewer
+    label: Independent security review
+    routes:
+      approved: review-integration
+      changes_requested: review-integration
+      blocked: review-integration
+
+  review-integration:
+    agent: nex-review-integrator
+    label: Integrate parallel review findings and decide
+    routes:
+      approved: git-delivery
+      changes_requested: implementation
+      blocked: fail
+
+  git-delivery:
+    agent: nex-git-manager
+    label: Create validated commits, push the branch, and open or update the pull request
+    routes:
+      pull_request_ready: pr-review
+      changes_requested: implementation
+      blocked: fail
+
+  pr-review:
+    agent: nex-pull-request-reviewer
+    label: Independent review of the pull request diff and HEAD
+    routes:
+      approved: ci-monitor
+      changes_requested: implementation
+      blocked: fail
+
+  ci-monitor:
+    agent: nex-ci-monitor
+    label: Monitor required GitHub Actions checks for the reviewed HEAD
+    routes:
+      passed: merge-approval
+      changes_requested: implementation
+      blocked: fail
+
+  merge-approval:
+    human: true
+    label: Approve squash merge of the verified pull request
+    routes:
+      approved: merge
+      rejected: fail
+
+  merge:
+    agent: nex-git-manager
+    label: Squash merge the approved pull request
+    routes:
+      merged: post-merge
+      blocked: fail
+
+  post-merge:
+    agent: nex-post-merge-validator
+    label: Validate post-merge main, workflows, Showcase deployment, and package release
+    routes:
+      verified: complete
+      blocked: fail
