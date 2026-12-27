@@ -466,13 +466,21 @@ export function validateAutomatedReleaseCommit({
 }
 
 /**
- * Validates one commit's implementation trailer and staged record update.
+ * Validates one commit's implementation references and staged record updates.
+ *
+ * @remarks
+ * Regular commits and GitHub squash-merge commits share one contract: at least
+ * one `Implementation: IMP-####` reference, and every referenced record must
+ * exist in the validated snapshot, be changed in the same commit, and publish an
+ * Unreleased changelog entry. GitHub's multi-commit squash format is read
+ * section by section so each listed source commit keeps its own reference.
  *
  * @param options - Commit message, parsed Git trailers, staged paths, and records.
  * @param options.message - Full commit message including its subject and body.
  * @param options.trailers - Canonical trailer lines parsed by Git.
  * @param options.stagedPaths - Paths changed in the index for this commit.
  * @param options.records - Valid implementation records in the staged tree.
+ * @param options.changelogIds - Implementation identifiers with Unreleased changelog entries.
  * @returns Actionable commit-traceability findings.
  */
 export function validateCommitTraceability({
@@ -480,6 +488,7 @@ export function validateCommitTraceability({
   trailers,
   stagedPaths,
   records,
+  changelogIds,
 }) {
   const findings = [];
   const lines = message.trimEnd().split(/\r?\n/);
@@ -489,31 +498,36 @@ export function validateCommitTraceability({
   if (!body || /^(?:todo|tbd|describe the change)\.?$/i.test(body)) {
     findings.push("Commit message requires a meaningful body.");
   }
-  const implementationTrailers = trailers
-    .map((trailer) => trailer.match(/^Implementation:\s*(\S+)\s*$/))
-    .filter(Boolean);
-  if (implementationTrailers.length !== 1) {
-    findings.push(
-      "Commit message requires exactly one Implementation: IMP-#### trailer.",
-    );
+  const identifiers = [];
+  const squashSections = parseSquashCommitSections(message);
+  if (squashSections) {
+    for (const section of squashSections) {
+      const sectionReferences = implementationReferences(section.lines);
+      findings.push(...sectionReferences.findings);
+      if (sectionReferences.identifiers.length === 0) {
+        findings.push(
+          `Squash commit section "* ${section.subject}" requires an Implementation: IMP-#### trailer.`,
+        );
+      }
+      identifiers.push(...sectionReferences.identifiers);
+    }
+  } else {
+    const trailerReferences = implementationReferences(trailers);
+    findings.push(...trailerReferences.findings);
+    if (trailerReferences.identifiers.length === 0) {
+      findings.push(
+        "Commit message requires at least one Implementation: IMP-#### trailer.",
+      );
+    }
+    identifiers.push(...trailerReferences.identifiers);
   }
-  const identifier = implementationTrailers[0]?.[1];
-  if (!identifier || !implementationPattern.test(identifier)) {
-    findings.push("Implementation trailer must use the IMP-#### format.");
-    return findings;
-  }
-  const record = records.get(identifier);
-  if (!record) {
-    findings.push(
-      `Commit references ${identifier}, but that record is absent from the staged snapshot.`,
-    );
-    return findings;
-  }
-  const expectedPath = record.path;
-  if (!stagedPaths.has(expectedPath)) {
-    findings.push(
-      `${identifier}: its implementation record must be updated in this commit.`,
-    );
+  for (const identifier of validateImplementationReferences({
+    identifiers,
+    records,
+    stagedPaths,
+    changelogIds,
+  })) {
+    findings.push(identifier);
   }
   for (const trailer of trailers) {
     if (!trailer.startsWith("Related-Implementation:")) continue;
@@ -524,6 +538,135 @@ export function validateCommitTraceability({
   }
   if (!subject.trim()) findings.push("Commit subject cannot be empty.");
   return findings;
+}
+
+/**
+ * Splits a GitHub multi-commit squash message into its source commit sections.
+ *
+ * @remarks
+ * GitHub lists every source commit message as a `* subject` block inside the
+ * squash body and appends generated trailers after a `---------` separator.
+ * Messages that do not match that exact shape are treated as ordinary commits.
+ *
+ * @param message - Complete commit message text.
+ * @returns Parsed source commit sections, or null for an ordinary message.
+ */
+export function parseSquashCommitSections(message) {
+  const lines = message.replace(/\r\n/g, "\n").trimEnd().split("\n");
+  if (lines.length < 4 || lines[1].trim() !== "") return null;
+  const separatorIndex = lines.findIndex(
+    (line, index) => index > 1 && /^-{3,}$/.test(line.trim()),
+  );
+  if (separatorIndex < 0) return null;
+  const footerIsTrailers = lines
+    .slice(separatorIndex + 1)
+    .every(
+      (line) => line.trim() === "" || /^[A-Za-z][A-Za-z0-9-]*:\s+\S/.test(line),
+    );
+  if (!footerIsTrailers) return null;
+  const sections = [];
+  for (const line of lines.slice(2, separatorIndex)) {
+    if (/^\* \S/.test(line)) {
+      sections.push({ subject: line.slice(2).trim(), lines: [] });
+      continue;
+    }
+    if (sections.length === 0) {
+      if (line.trim() === "") continue;
+      return null;
+    }
+    sections[sections.length - 1].lines.push(line);
+  }
+  if (sections.length === 0) return null;
+  return sections;
+}
+
+/**
+ * Extracts implementation references from trailer or squash section lines.
+ *
+ * @param lines - Trailer lines or squash section lines to inspect.
+ * @returns Valid identifiers plus findings for malformed references.
+ */
+export function implementationReferences(lines) {
+  const identifiers = [];
+  const findings = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("Implementation:")) continue;
+    const value = trimmed.slice("Implementation:".length).trim();
+    if (!implementationPattern.test(value)) {
+      findings.push(`Invalid Implementation trailer: ${trimmed}`);
+      continue;
+    }
+    identifiers.push(value);
+  }
+  return { identifiers, findings };
+}
+
+/**
+ * Validates every referenced implementation identifier against the snapshot.
+ *
+ * @param options - References, validated records, changed paths, and changelog identifiers.
+ * @param options.identifiers - Implementation identifiers named by the commit.
+ * @param options.records - Valid implementation records in the validated snapshot.
+ * @param options.stagedPaths - Paths changed by the validated commit.
+ * @param options.changelogIds - Implementation identifiers with Unreleased changelog entries.
+ * @returns Actionable findings for missing, repeated, or unlinked references.
+ */
+export function validateImplementationReferences({
+  identifiers,
+  records,
+  stagedPaths,
+  changelogIds,
+}) {
+  const findings = [];
+  if (identifiers.length === 0) return findings;
+  const unique = [...new Set(identifiers)];
+  if (unique.length !== identifiers.length) {
+    findings.push(
+      "Commit message lists the same implementation record more than once.",
+    );
+  }
+  for (const identifier of unique) {
+    const record = records.get(identifier);
+    if (!record) {
+      findings.push(
+        `Commit references ${identifier}, but that record is absent from the staged snapshot.`,
+      );
+      continue;
+    }
+    if (!stagedPaths.has(record.path)) {
+      findings.push(
+        `${identifier}: its implementation record must be updated in this commit.`,
+      );
+    }
+    if (changelogIds && !changelogIds.has(identifier)) {
+      findings.push(
+        `${identifier}: no CHANGELOG.md Unreleased entry was found.`,
+      );
+    }
+  }
+  return findings;
+}
+
+/**
+ * Collects implementation identifiers with Unreleased changelog entries.
+ *
+ * @param changelog - Complete CHANGELOG.md contents.
+ * @returns Identifiers listed inside the Unreleased section.
+ */
+export function changelogEntryIds(changelog) {
+  const identifiers = new Set();
+  const lines = String(changelog ?? "").split(/\r?\n/);
+  const start = lines.findIndex((line) => /^## \[Unreleased\]\s*$/.test(line));
+  if (start < 0) return identifiers;
+  const end = lines.findIndex(
+    (line, index) => index > start && /^## /.test(line),
+  );
+  for (const line of lines.slice(start + 1, end < 0 ? lines.length : end)) {
+    const entry = line.match(/^- \[(IMP-\d{4}) — /);
+    if (entry) identifiers.add(entry[1]);
+  }
+  return identifiers;
 }
 
 /**
@@ -731,6 +874,7 @@ function readCommitJson(commit, filePath) {
 export async function validateCommitRange(base, head) {
   const headFiles = readTreeDocuments(head);
   const records = recordsFromDocuments(headFiles);
+  const changelogIds = changelogEntryIds(headFiles.get("CHANGELOG.md"));
   const findings = validateImplementationDocuments(headFiles);
   const range = /^0+$/.test(base) ? head : `${base}..${head}`;
   const commits = execFileSync("git", ["rev-list", "--reverse", range], {
@@ -776,17 +920,73 @@ export async function validateCommitRange(base, head) {
       encoding: "utf8",
       stdio: ["pipe", "pipe", "pipe"],
     });
+    for (const section of parseSquashCommitSections(message) ?? []) {
+      execFileSync("pnpm", ["exec", "commitlint"], {
+        cwd: rootDirectory,
+        input: [section.subject, "", ...section.lines].join("\n"),
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+    }
     const trailers = parseGitTrailers(message);
     const result = validateCommitTraceability({
       message,
       trailers,
       stagedPaths: new Set(changedPaths),
       records,
+      changelogIds,
     });
     findings.push(
       ...result.map((finding) => `${commit.slice(0, 12)}: ${finding}`),
     );
   }
+  return findings;
+}
+
+/**
+ * Validates a pull request title and body as its future squash commit message.
+ *
+ * @remarks
+ * Pull requests are merged with the PR title and body as the squash message, so
+ * the same Commitlint and implementation-traceability contract applies before
+ * the merge happens.
+ *
+ * @param options - Base and head revisions plus the message file path.
+ * @param options.base - Pull request base commit identifier.
+ * @param options.head - Pull request head commit identifier.
+ * @param options.messagePath - File containing the title and body message.
+ * @returns Actionable findings for the pull request message and its changes.
+ */
+export async function validatePullRequest({ base, head, messagePath }) {
+  const message = await readFile(resolve(process.cwd(), messagePath), "utf8");
+  const headFiles = readTreeDocuments(head);
+  const records = recordsFromDocuments(headFiles);
+  const changelogIds = changelogEntryIds(headFiles.get("CHANGELOG.md"));
+  const findings = validateImplementationDocuments(headFiles);
+  execFileSync("pnpm", ["exec", "commitlint"], {
+    cwd: rootDirectory,
+    input: message,
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+  const mergeBase = execFileSync("git", ["merge-base", base, head], {
+    cwd: rootDirectory,
+    encoding: "utf8",
+  }).trim();
+  const changed = execFileSync(
+    "git",
+    ["diff", "--name-only", mergeBase, head],
+    { cwd: rootDirectory, encoding: "utf8" },
+  );
+  findings.push(
+    ...validateCommitTraceability({
+      message,
+      trailers: parseGitTrailers(message),
+      stagedPaths: new Set(changed.split(/\r?\n/u).filter(Boolean)),
+      records,
+      changelogIds,
+    }),
+  );
   return findings;
 }
 
@@ -1081,6 +1281,14 @@ async function main() {
       );
     return report(await validateCommitRange(base, head));
   }
+  if (command === "pr") {
+    const [base, head, messagePath] = arguments_;
+    if (!base || !head || !messagePath)
+      throw new Error(
+        "Usage: implementation-governance.mjs pr <base-sha> <head-sha> <message-file>",
+      );
+    return report(await validatePullRequest({ base, head, messagePath }));
+  }
   if (command === "push-range") {
     const remoteName = arguments_[0];
     if (!remoteName)
@@ -1097,7 +1305,7 @@ async function main() {
     return;
   }
   throw new Error(
-    "Commands: validate [--staged], commit <message-file>, range <base> <head>, new --title ...",
+    "Commands: validate [--staged], commit <message-file>, range <base> <head>, pr <base> <head> <message-file>, new --title ...",
   );
 }
 

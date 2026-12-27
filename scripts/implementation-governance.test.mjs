@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  changelogEntryIds,
   createImplementationDraft,
   getAutomatedReleaseVersion,
+  implementationReferences,
   parseIndexEntries,
+  parseSquashCommitSections,
   validateAutomatedReleaseCommit,
   validateCommitTraceability,
   validateImplementationDocuments,
@@ -135,7 +138,7 @@ describe("implementation document validation", () => {
 });
 
 describe("commit traceability", () => {
-  it("requires a record update in the staged commit and exactly one trailer", () => {
+  it("requires a record update in the staged commit and an implementation trailer", () => {
     const documents = validSnapshot();
     const record = {
       path: recordPath,
@@ -170,7 +173,7 @@ describe("commit traceability", () => {
         stagedPaths: new Set([recordPath]),
         records,
       }).join("\n"),
-    ).toContain("exactly one Implementation");
+    ).toContain("at least one Implementation");
     expect(documents.has(recordPath)).toBe(true);
   });
 
@@ -271,5 +274,229 @@ describe("Git index and draft helpers", () => {
     expect(draft.changelogEntry).toContain(
       "(docs/implementation-plan/0001-typed-governance-rules.md)",
     );
+  });
+});
+
+describe("GitHub squash merge traceability", () => {
+  const secondRecordPath = "docs/implementation-plan/0002-second-record.md";
+  const secondRecordId = "IMP-0002";
+
+  /**
+   * Builds records and changelog identifiers for multi-reference cases.
+   *
+   * @returns Records map and changelog identifiers for two implementation records.
+   */
+  function twoRecordContext() {
+    const records = new Map([
+      [recordId, { path: recordPath, metadata: { id: recordId } }],
+      [
+        secondRecordId,
+        { path: secondRecordPath, metadata: { id: secondRecordId } },
+      ],
+    ]);
+    const changelogIds = changelogEntryIds(
+      [
+        "# Changelog",
+        "",
+        "## [Unreleased]",
+        "",
+        "### Changed",
+        "",
+        `- [${recordId} — ${recordTitle}](${recordPath}): Completed: validated.`,
+        `- [${secondRecordId} — Second record](${secondRecordPath}): Completed: validated.`,
+        "",
+        "## [1.0.0]",
+        "- [IMP-0003 — Old](docs/implementation-plan/0003-old.md): Released.",
+      ].join("\n"),
+    );
+    return { records, changelogIds };
+  }
+
+  it("accepts the PR title and body squash shape with multiple references", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const message = [
+      "feat(governance): land the squash policy",
+      "",
+      "Describe the policy change and why it applies to every merge method.",
+      "",
+      "Implementation: IMP-0001",
+      "Implementation: IMP-0002",
+    ].join("\n");
+    const findings = validateCommitTraceability({
+      message,
+      trailers: ["Implementation: IMP-0001", "Implementation: IMP-0002"],
+      stagedPaths: new Set([recordPath, secondRecordPath]),
+      records,
+      changelogIds,
+    });
+    expect(findings).toEqual([]);
+    expect(parseSquashCommitSections(message)).toBeNull();
+  });
+
+  it("accepts GitHub multi-commit squash sections with one reference each", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const message = [
+      "feat(governance): land the squash policy",
+      "",
+      "* feat(governance): land the squash policy",
+      "",
+      "Describe the first source commit and its validation evidence.",
+      "",
+      "Implementation: IMP-0001",
+      "",
+      "* fix(governance): correct the trailer parser",
+      "",
+      "Describe the second source commit and its validation evidence.",
+      "",
+      "Implementation: IMP-0002",
+      "",
+      "---------",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    const sections = parseSquashCommitSections(message);
+    expect(sections?.map((section) => section.subject)).toEqual([
+      "feat(governance): land the squash policy",
+      "fix(governance): correct the trailer parser",
+    ]);
+    expect(
+      validateCommitTraceability({
+        message,
+        trailers: [
+          "Co-authored-by: Example <example@users.noreply.github.com>",
+        ],
+        stagedPaths: new Set([recordPath, secondRecordPath]),
+        records,
+        changelogIds,
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects squash sections without references or with invalid ones", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const message = [
+      "feat(governance): land the squash policy",
+      "",
+      "* feat(governance): land the squash policy",
+      "",
+      "Describe the first source commit without any trailer.",
+      "",
+      "* fix(governance): correct the trailer parser",
+      "",
+      "Describe the malformed reference below.",
+      "",
+      "Implementation: IMP-12",
+      "",
+      "---------",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    const findings = validateCommitTraceability({
+      message,
+      trailers: [],
+      stagedPaths: new Set([recordPath, secondRecordPath]),
+      records,
+      changelogIds,
+    }).join("\n");
+    expect(findings).toContain(
+      'Squash commit section "* feat(governance): land the squash policy" requires an Implementation',
+    );
+    expect(findings).toContain(
+      "Invalid Implementation trailer: Implementation: IMP-12",
+    );
+  });
+
+  it("rejects unknown, unchanged and unreleased implementation references", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const message = [
+      "feat(governance): land the squash policy",
+      "",
+      "* feat(governance): land the squash policy",
+      "",
+      "Describe the source commit and its references.",
+      "",
+      "Implementation: IMP-0001",
+      "Implementation: IMP-0002",
+      "Implementation: IMP-0099",
+      "",
+      "---------",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    const unchanged = validateCommitTraceability({
+      message,
+      trailers: [],
+      stagedPaths: new Set([recordPath]),
+      records,
+      changelogIds,
+    }).join("\n");
+    expect(unchanged).toContain(
+      "IMP-0002: its implementation record must be updated in this commit.",
+    );
+    expect(unchanged).toContain(
+      "Commit references IMP-0099, but that record is absent from the staged snapshot.",
+    );
+    const missingChangelog = validateCommitTraceability({
+      message,
+      trailers: [],
+      stagedPaths: new Set([recordPath, secondRecordPath]),
+      records,
+      changelogIds: new Set(["IMP-0001"]),
+    }).join("\n");
+    expect(missingChangelog).toContain(
+      "IMP-0002: no CHANGELOG.md Unreleased entry was found.",
+    );
+  });
+
+  it("rejects repeated references and ordinary messages without trailers", () => {
+    const { records, changelogIds } = twoRecordContext();
+    const repeated = validateCommitTraceability({
+      message:
+        "feat(governance): land the squash policy\n\nDescribe the policy and its validation evidence.\n\nImplementation: IMP-0001\nImplementation: IMP-0001",
+      trailers: ["Implementation: IMP-0001", "Implementation: IMP-0001"],
+      stagedPaths: new Set([recordPath]),
+      records,
+      changelogIds,
+    }).join("\n");
+    expect(repeated).toContain(
+      "Commit message lists the same implementation record more than once.",
+    );
+    const missing = validateCommitTraceability({
+      message:
+        "feat(governance): land the squash policy\n\nDescribe the policy and its validation evidence.",
+      trailers: [],
+      stagedPaths: new Set([recordPath]),
+      records,
+      changelogIds,
+    }).join("\n");
+    expect(missing).toContain(
+      "Commit message requires at least one Implementation: IMP-#### trailer.",
+    );
+  });
+
+  it("ignores ordinary bodies that only look like a squash message", () => {
+    expect(
+      parseSquashCommitSections(
+        "feat(governance): describe a list\n\n* first item\n* second item\n\nImplementation: IMP-0001",
+      ),
+    ).toBeNull();
+    expect(
+      implementationReferences([
+        "Implementation: IMP-0001",
+        "Implementation: invalid",
+      ]).findings,
+    ).toEqual(["Invalid Implementation trailer: Implementation: invalid"]);
+  });
+
+  it("collects only Unreleased changelog identifiers", () => {
+    const ids = changelogEntryIds(
+      [
+        "## [Unreleased]",
+        "- [IMP-0001 — One](docs/o.md): Completed: one.",
+        "## [0.1.0]",
+        "- [IMP-0002 — Two](docs/t.md): Released: two.",
+      ].join("\n"),
+    );
+    expect([...ids]).toEqual(["IMP-0001"]);
   });
 });

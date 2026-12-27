@@ -33,7 +33,12 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
    each feature, fix, or documentation change finishes; never batch unrelated
    work. Use qualified related-record trailers only for actual cross-repository
    changes.
-7. Follow the record's Validation Plan while implementing, record actual
+7. Plan the squash message before opening a pull request: the pull request
+   title is the Conventional Commit header and its body becomes the squash
+   body, so it must end with one `Implementation: IMP-####` trailer per
+   changed record, follow the 100-character body limit, and never rely on
+   GitHub's own multi-commit bullets unless every section keeps its reference.
+8. Follow the record's Validation Plan while implementing, record actual
    results, and mark work complete only after acceptance criteria and
    applicable checks pass. Preserve package versions, published release
    behavior, and historical commits.
@@ -44,7 +49,13 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 - `pnpm implementation:validate -- --staged` checks the Git index snapshot.
 - The `commit-msg` hook runs Commitlint and verifies the staged record.
 - `pnpm lint:commits -- <base-sha> <head-sha>` checks a committed range;
-  quality CI uses this check and fetches full history.
+  quality CI uses this check and fetches full history. Regular commits and
+  GitHub squash messages (PR title and body, or the documented multi-commit
+  `* subject` section shape) share one rule set: at least one implementation
+  reference, and every reference must exist, be changed by that commit, and
+  carry an `[Unreleased]` changelog entry.
+- `pnpm implementation:pr -- <base-sha> <head-sha> <message-file>` applies the
+  same rules to a pull request title and body before the squash merge.
 - The release workflow validates the incoming commit range and runs the
   complete package quality pipeline before version planning, publication, and
   final tag/release creation. Automated Release Please release PR commits are

@@ -108,6 +108,13 @@
   and tied to their implementation record; do not batch unrelated work. If the
   runtime prohibits Git mutation, leave changes unstaged and report the atomic
   commit boundary for the user.
+- Pull requests land on `main` as squash commits whose subject and body are
+  the pull request title and body. Title the pull request with the
+  Conventional Commit header, end its body with one
+  `Implementation: IMP-####` trailer per changed record, and keep every body
+  line within 100 characters.
+  [Implementation traceability](./docs/engineering/IMPLEMENTATION_TRACEABILITY.md)
+  owns the squash-message rules; `pnpm implementation:pr` enforces them in CI.
 - Use `pnpm lint:affected`, `pnpm test:affected`, or `pnpm quality:affected` for graph-backed local affected validation (`pnpm validate:affected` remains a compatibility alias), then run comprehensive `pnpm quality` before final closure. Run the smallest relevant test during implementation.
 - Read this file and every `AGENTS.md` on the path from the repository root to
   the target; discovery differs, so do not assume automatic inheritance. Local
