@@ -190,7 +190,7 @@ path, changelog collection, and ordinary-commit behaviour.
 ## 29. Actual Unit Test Results
 
 `pnpm exec vitest run scripts/implementation-governance.test.mjs` → 1 file,
-20 tests passed.
+21 tests passed.
 
 ## 30. Quality Gate Results
 
@@ -238,6 +238,16 @@ parsing: either the `---------` separator followed exclusively by trailer
 lines, or a trailing `Co-authored-by` paragraph GitHub appends without a
 separator. Positive and negative tests cover both layouts; the governance
 suite passes with 20 tests.
+
+2026-12-27: the Release Please pull request failed "Validate pull request
+message" because automated release pull requests carry no implementation
+trailer. `validatePullRequest` now applies the same narrow automated release
+policy as commit ranges: a `chore(release): release X.Y.Z` message whose
+changed paths are exactly `package.json` and `.release-please-manifest.json`
+with matching versions skips the trailer requirement and is validated by
+`validateAutomatedReleaseCommit`. Other pull requests keep the ordinary
+trailer rules, and a focused test covers the release pull request path; the
+governance suite passes with 21 tests.
 
 ## 37. Related Resources
 

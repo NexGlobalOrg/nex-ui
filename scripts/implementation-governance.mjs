@@ -1071,11 +1071,26 @@ export async function validatePullRequest({ base, head, messagePath }) {
     ["diff", "--name-only", mergeBase, head],
     { cwd: rootDirectory, encoding: "utf8" },
   );
+  const changedPaths = changed.split(/\r?\n/u).filter(Boolean);
+  if (getAutomatedReleaseVersion(message) !== null) {
+    findings.push(
+      ...validateAutomatedReleaseCommit({
+        changedPaths,
+        manifestVersion: readCommitJson(
+          head,
+          ".release-please-manifest.json",
+        )?.["."],
+        message,
+        packageVersion: readCommitJson(head, "package.json")?.["version"],
+      }),
+    );
+    return findings;
+  }
   findings.push(
     ...validateCommitTraceability({
       message,
       trailers: parseGitTrailers(message),
-      stagedPaths: new Set(changed.split(/\r?\n/u).filter(Boolean)),
+      stagedPaths: new Set(changedPaths),
       records,
       changelogIds,
     }),
