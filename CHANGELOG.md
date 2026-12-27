@@ -4,7 +4,7 @@
 
 ### Changed
 
-- [IMP-0111 — Scripts organization and naming](docs/implementation-plan/0111-scripts-organization-and-naming.md): In progress: reorganize the flat `scripts/` directory into responsibility subdirectories with action-oriented kebab-case names and migrate every reference without changing behaviour.
+- [IMP-0111 — Scripts organization and naming](docs/implementation-plan/0111-scripts-organization-and-naming.md): COMPLETED: the flat `scripts/` directory now uses responsibility subdirectories with action-oriented kebab-case names, every reference is migrated, and a tested validator enforces the structure, naming, references, and orphaned scripts inside `pnpm lint`.
 
 ### Fixed
 

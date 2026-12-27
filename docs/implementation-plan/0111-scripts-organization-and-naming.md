@@ -4,10 +4,10 @@ title: "Scripts organization and naming"
 repository: nex-ui
 area: "quality-tooling"
 type: "tooling"
-status: IN_PROGRESS
+status: COMPLETED
 created: 2026-12-27
 updated: 2026-12-27
-completed: null
+completed: 2026-12-27
 related_implementations: ["IMP-0108"]
 related_issues: []
 related_pull_requests: []
@@ -196,16 +196,24 @@ Markdown link test.
 
 ## 34. Known Limitations
 
-The repository does not yet enforce directory and file naming automatically;
-the standard is documented in `scripts/AGENTS.md`.
+The validator enforces approved directories, kebab-case names, forbidden
+generic names, configuration references, and orphaned scripts; it does not
+enforce action prefixes because shared library modules legitimately keep noun
+names.
 
 ## 35. Implementation Deviations
 
-Enforcement validation was deferred to a follow-up record.
+Enforcement was added by the follow-up commit recorded in this record rather
+than a separate record.
 
 ## 36. Implementation Progress
 
 2026-12-27: Scripts moved and renamed, references migrated, validation run.
+
+2026-12-27: enforcement added as
+`scripts/governance/validate-script-organization.mjs` (path rules, configuration
+references, orphaned scripts) with six unit tests and wired into `pnpm lint`
+and `lint:incremental`.
 
 ## 37. Related Resources
 
