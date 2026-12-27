@@ -134,7 +134,10 @@
   deploy without authorization. For package artifacts, GitHub Packages,
   authentication, or consumer compatibility, follow
   [package release governance](./.github/skills/package-release-validation/SKILL.md)
-  and its canonical distribution contracts.
+  and its canonical distribution contracts. Publication is verified, never
+  assumed: the publish job installs the exact published version from GitHub
+  Packages in an isolated consumer, and a release is complete only when the
+  registry version, tag, and GitHub Release agree.
 - Custom rules belong only in `packages/eslint-plugin-nex-ui`; evaluate
   maintained rules first, register and enable each rule as an error, document
   and test it, and keep it directly loadable by editor ESLint. Do not create

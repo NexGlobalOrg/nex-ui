@@ -90,7 +90,11 @@ Each run follows this order:
    public root/theme-token imports, styles, themes, and TypeScript), checks
    GitHub Packages for the version, and publishes idempotently with
    `pnpm publish --no-git-checks --access public` using `NODE_AUTH_TOKEN` from
-   `GITHUB_TOKEN` and the scoped GitHub Packages registry.
+   `GITHUB_TOKEN` and the scoped GitHub Packages registry. After publishing it
+   runs `pnpm verify:consumer -- --registry <version>`, which installs the exact
+   published version from GitHub Packages in a fresh isolated consumer and
+   repeats the type check, Vite build, theme-token stylesheet check, and
+   runtime export assertions.
 4. The `finalize` job runs only after successful publication. Release Please
    creates the matching Git tag and GitHub Release with generated notes; it
    rejects candidates that do not match the planned version/tag.
@@ -100,6 +104,16 @@ release-PR branch, label, and pull-request writes; `publish` has
 `contents: read` and `packages: write`; `finalize` has `contents`, `issues`,
 and `pull-requests` write for the release and release-PR state. No token is
 committed to the repository.
+
+## Publication verification
+
+A successful `pnpm publish` exit code is not evidence of publication. The
+publish job verifies the registered version by installing
+`@nexglobalorg/nex-ui@<version>` from GitHub Packages in an isolated consumer;
+the release counts as complete only when the registry version, the `vX.Y.Z`
+tag, and the GitHub Release agree. Quality and release workflows run on
+`ubuntu-latest`: nothing in the pipeline is platform-specific, and hosted macOS
+runners stayed unavailable long enough to block pull requests and releases.
 
 ## Retries and duplicate protection
 
@@ -152,7 +166,8 @@ finalize jobs.
 2. Confirm quality, commit-range validation, audit, package verification, and
    consumer verification pass before publication.
 3. Confirm the published version and release tag both equal the planned
-   Semantic Version, and confirm package visibility in GitHub Packages. The
+   Semantic Version, confirm the post-publication registry consumer
+   verification passed, and confirm package visibility in GitHub Packages. The
    initial publication must be public as explicitly authorized; GitHub Packages
    requires authentication for npm installs even when a package is public.
 4. Keep the NexSignVault repository granted read access under the package's

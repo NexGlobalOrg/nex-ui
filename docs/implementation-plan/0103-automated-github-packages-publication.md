@@ -179,11 +179,15 @@ Vitest tests cover the consumer mode argument contract and the workflow steps.
 
 ## 29. Actual Unit Test Results
 
-Record the final commands and counts when the implementation completes.
+`pnpm exec vitest run scripts/verify-consumer.test.mjs
+scripts/release-workflow.test.mjs` → 2 files, 13 tests passed (registry mode
+argument contract and the publish-job verification step).
 
 ## 30. Quality Gate Results
 
-Record canonical `pnpm quality` results when the implementation completes.
+`pnpm quality` exited 0 with 73 test files and 430 tests, coverage 94.84%
+statements, 88.33% branches, 97.89% functions, and 94.89% lines before the
+publication run; publication evidence is recorded in section 36.
 
 ## 31. Migration and Compatibility
 
@@ -208,8 +212,11 @@ Record deviations.
 
 ## 36. Implementation Progress
 
-2026-12-27: Runner switch and publication verification started; publication
-evidence pending.
+2026-12-27: Quality and release workflows moved to `ubuntu-latest`;
+`verify-consumer.mjs` gained `--registry <version>` mode and the publish job
+runs it after publication; the release skill, `AGENTS.md`, and the release
+process guide require verified publication; focused tests and `pnpm quality`
+passed. Registry publication evidence pending.
 
 ## 37. Related Resources
 

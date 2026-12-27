@@ -7,13 +7,55 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const packageRoot = fileURLToPath(new URL("../", import.meta.url));
+/**
+ * Resolves the package root for the running CLI script.
+ *
+ * @returns Absolute path of the repository root directory.
+ */
+function getPackageRoot() {
+  return fileURLToPath(new URL("../", import.meta.url));
+}
 const packageManager = "pnpm";
+const registryUrl = "https://npm.pkg.github.com";
+const registryScope = "@nexglobalorg";
+
+/**
+ * Reads the requested published version from the command line.
+ *
+ * @param args - Command-line arguments without the node executable and script.
+ * @returns Published version to verify, or undefined for packed verification.
+ * @throws {Error} When --registry is present without a version value.
+ */
+export function readRegistryVersion(args) {
+  const flagIndex = args.indexOf("--registry");
+  if (flagIndex < 0) return undefined;
+  const version = args[flagIndex + 1];
+  if (version === undefined || version.startsWith("--")) {
+    throw new Error("--registry requires a published package version.");
+  }
+  return version;
+}
+
+/**
+ * Reads the token required to install from GitHub Packages.
+ *
+ * @returns Non-empty GitHub token.
+ * @throws {Error} When no registry token is available.
+ */
+function readRegistryToken() {
+  const token = process.env.NODE_AUTH_TOKEN ?? process.env.GITHUB_TOKEN;
+  if (token === undefined || token.trim().length === 0) {
+    throw new Error(
+      "Registry verification requires NODE_AUTH_TOKEN or GITHUB_TOKEN.",
+    );
+  }
+  return token;
+}
 
 /**
  * Builds and renders the packed Nex UI artifact in an isolated Vite consumer.
@@ -21,37 +63,49 @@ const packageManager = "pnpm";
  * @returns Nonzero when installation, type checking, or bundling fails.
  */
 async function verifyConsumer() {
+  const registryVersion = readRegistryVersion(process.argv.slice(2));
   const temporaryDirectory = await mkdtemp(join(tmpdir(), "nex-ui-consumer-"));
   const consumerDirectory = join(temporaryDirectory, "consumer");
 
   try {
-    const archivePath = await createPackageArchive(temporaryDirectory);
+    const archivePath =
+      registryVersion === undefined
+        ? await createPackageArchive(temporaryDirectory)
+        : undefined;
 
-    await writeConsumerFiles(consumerDirectory, archivePath);
+    await writeConsumerFiles(consumerDirectory, archivePath ?? registryVersion);
+    if (registryVersion !== undefined) {
+      await writeRegistryConfiguration(consumerDirectory);
+    }
     runCommand(
       packageManager,
       [
         "install",
-        "--prefer-offline",
+        ...(registryVersion === undefined ? ["--prefer-offline"] : []),
         "--ignore-scripts",
         "--reporter=append-only",
       ],
       consumerDirectory,
     );
+    if (registryVersion !== undefined) {
+      await verifyInstalledRegistryVersion(consumerDirectory, registryVersion);
+    }
     runCommand(packageManager, ["exec", "tsc", "--noEmit"], consumerDirectory);
     runCommand(packageManager, ["exec", "vite", "build"], consumerDirectory);
     await verifyBuiltStylesheet(consumerDirectory);
     runCommand("node", ["verify-runtime.mjs"], consumerDirectory);
 
     const packageMetadata = JSON.parse(
-      await readFile(join(packageRoot, "package.json"), "utf8"),
+      await readFile(join(getPackageRoot(), "package.json"), "utf8"),
     );
     const archive = await readdir(temporaryDirectory).then((files) =>
       files.find((fileName) => fileName.endsWith(".tgz")),
     );
 
     console.log(
-      `Verified ${packageMetadata.name}@${packageMetadata.version} from packed artifact in an isolated unit-build consumer (${archive}).`,
+      registryVersion === undefined
+        ? `Verified ${packageMetadata.name}@${packageMetadata.version} from packed artifact in an isolated unit-build consumer (${archive}).`
+        : `Verified ${packageMetadata.name}@${registryVersion} from GitHub Packages in an isolated unit-build consumer.`,
     );
 
     return 0;
@@ -70,7 +124,7 @@ async function createPackageArchive(destinationDirectory) {
   runCommand(
     packageManager,
     ["pack", "--pack-destination", destinationDirectory],
-    packageRoot,
+    getPackageRoot(),
   );
 
   const archive = (await readdir(destinationDirectory)).find((fileName) =>
@@ -88,10 +142,13 @@ async function createPackageArchive(destinationDirectory) {
  * Writes the Vite app and package metadata used for consumer verification.
  *
  * @param consumerDirectory - Consumer project directory to populate.
- * @param archivePath - Local package archive installed by the consumer.
+ * @param packageSource - Local archive path or exact published version.
  * @returns Resolves after the consumer files have been written.
  */
-async function writeConsumerFiles(consumerDirectory, archivePath) {
+async function writeConsumerFiles(consumerDirectory, packageSource) {
+  const dependency = packageSource.startsWith("/")
+    ? `file:${packageSource}`
+    : packageSource;
   await mkdir(join(consumerDirectory, "src"), { recursive: true });
 
   await writeFile(
@@ -106,7 +163,7 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
           typecheck: "tsc --noEmit",
         },
         dependencies: {
-          "@nexglobalorg/nex-ui": `file:${archivePath}`,
+          "@nexglobalorg/nex-ui": dependency,
           react: "18.3.1",
           "react-dom": "18.3.1",
         },
@@ -251,6 +308,45 @@ async function writeConsumerFiles(consumerDirectory, archivePath) {
 }
 
 /**
+ * Writes the scoped GitHub Packages registry configuration for the consumer.
+ *
+ * @param consumerDirectory - Consumer project directory to populate.
+ * @returns Resolves after the configuration file has been written.
+ */
+async function writeRegistryConfiguration(consumerDirectory) {
+  readRegistryToken();
+  await writeFile(
+    join(consumerDirectory, ".npmrc"),
+    [
+      `${registryScope}:registry=${registryUrl}`,
+      `${registryUrl.replace("https:", "")}/:_authToken=${"${NODE_AUTH_TOKEN}"}`,
+      "",
+    ].join("\n"),
+  );
+}
+
+/**
+ * Confirms the installed package is the exact published version requested.
+ *
+ * @param consumerDirectory - Consumer project directory to inspect.
+ * @param version - Published version requested from the registry.
+ * @returns Resolves when the installed package version matches.
+ */
+async function verifyInstalledRegistryVersion(consumerDirectory, version) {
+  const installed = JSON.parse(
+    await readFile(
+      join(consumerDirectory, "node_modules/@nexglobalorg/nex-ui/package.json"),
+      "utf8",
+    ),
+  );
+  if (installed.version !== version) {
+    throw new Error(
+      `Installed ${String(installed.version)} does not match published version ${version}.`,
+    );
+  }
+}
+
+/**
  * Recursively lists files under one directory.
  *
  * @param directory - Directory to traverse.
@@ -323,9 +419,15 @@ function runCommand(command, args, cwd) {
   }
 }
 
-try {
-  process.exitCode = await verifyConsumer();
-} catch (error) {
-  console.error(error);
-  process.exitCode = 1;
+const isCliEntry =
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isCliEntry) {
+  try {
+    process.exitCode = await verifyConsumer();
+  } catch (error) {
+    console.error(error);
+    process.exitCode = 1;
+  }
 }
