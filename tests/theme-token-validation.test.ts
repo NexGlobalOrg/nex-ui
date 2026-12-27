@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { inspectThemeTokens } from "@scripts/check-theme-tokens.mjs";
+import { inspectThemeTokens } from "@scripts/design/validate-theme-tokens.mjs";
 
 const completeTheme = `
 :root, [data-nex-theme="light"] {

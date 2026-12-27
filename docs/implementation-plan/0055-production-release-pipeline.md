@@ -243,7 +243,7 @@ evidence, and validation outcomes will be recorded after execution.
 - New release orchestration scripts under `scripts/` for plan/publish/finalize
   and dry-run.
 - `scripts/release-workflow.test.mjs`, new release config/policy tests, and
-  `scripts/implementation-governance.mjs`/tests if release commit policy is
+  `scripts/governance/validate-implementation-records.mjs`/tests if release commit policy is
   needed.
 - `package.json` and lockfile for release-please dev tooling/scripts.
 - `release-please-config.json`, `.release-please-manifest.json`, release docs,

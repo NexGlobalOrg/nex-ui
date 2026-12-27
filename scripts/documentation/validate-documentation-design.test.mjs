@@ -8,7 +8,7 @@ import {
   documentationDesignPaths,
   inspectDocumentationDesign,
   runCheck,
-} from "./check-documentation-design.mjs";
+} from "./validate-documentation-design.mjs";
 
 /**
  * Loads the current repository source snapshot for validation tests.

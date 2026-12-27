@@ -156,7 +156,7 @@ after execution.
 `showcase/**`, `src/showcase/**`, `src/adapters/code-highlighter-adapter.ts`,
 `vite.storybook.config.ts`, `tsconfig.json`, `vitest.config.ts`,
 `dependency-cruiser.cjs`, `eslint.config.mjs`, package scripts,
-`scripts/check-*`, `scripts/verify-package.mjs`, tests, active docs, and this
+`scripts/check-*`, `scripts/package/validate-package-distribution.mjs`, tests, active docs, and this
 record.
 
 ## 18. Public API and Contract Changes

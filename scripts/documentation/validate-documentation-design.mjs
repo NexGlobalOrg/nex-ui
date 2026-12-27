@@ -26,9 +26,10 @@ export const documentationDesignPaths = {
   apiPropertyTable: "showcase/src/documentation/api-property-table.tsx",
   documentationDesignDoc: "docs/design/DOCUMENTATION_DESIGN.md",
   accessibilitySkill: ".github/skills/accessibility-visual-quality/SKILL.md",
-  designGovernanceCheck: "scripts/check-design-governance.mjs",
-  componentDocsCheck: "scripts/check-component-documentation.mjs",
-  themeCheck: "scripts/check-theme-tokens.mjs",
+  designGovernanceCheck: "scripts/documentation/validate-design-governance.mjs",
+  componentDocsCheck:
+    "scripts/documentation/validate-component-documentation.mjs",
+  themeCheck: "scripts/design/validate-theme-tokens.mjs",
   packageJson: "package.json",
 };
 
@@ -508,10 +509,10 @@ function inspectCompleteness(files) {
   }
   if (
     !`${scripts["design:check"] ?? ""}`.includes(
-      "check-design-governance.mjs",
+      "validate-design-governance.mjs",
     ) ||
     !`${scripts["design:check"] ?? ""}`.includes(
-      "check-documentation-design.mjs",
+      "validate-documentation-design.mjs",
     )
   ) {
     findings.push(

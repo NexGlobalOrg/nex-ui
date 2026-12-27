@@ -15,7 +15,7 @@ import {
   validateAutomatedReleaseCommit,
   validateCommitTraceability,
   validateImplementationDocuments,
-} from "./implementation-governance.mjs";
+} from "./validate-implementation-records.mjs";
 
 const recordPath = "docs/implementation-plan/0001-traceability-governance.md";
 const recordId = "IMP-0001";
@@ -286,7 +286,7 @@ describe("release pull request message policy", () => {
       spawnSync: () => ({ status: 0, stderr: "", stdout: "" }),
     }));
     try {
-      const module = await import("./implementation-governance.mjs");
+      const module = await import("./validate-implementation-records.mjs");
       const findings = await module.validatePullRequest({
         base: "base",
         head: "head",

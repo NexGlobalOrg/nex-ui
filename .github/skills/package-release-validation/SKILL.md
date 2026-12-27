@@ -79,7 +79,7 @@ readiness, or NexSignVault dependency/vendor decisions.
 Run `pnpm implementation:validate`, `pnpm quality`, `pnpm build`,
 `pnpm package:verify`, and `pnpm verify:consumer`; use the focused
 release/governance tests (`pnpm exec vitest run
-scripts/release-workflow.test.mjs scripts/check-governance.test.mjs`) when
+scripts/release/release-workflow.test.mjs scripts/governance/validate-repository-governance.test.mjs`) when
 changing release policy or validators. Before diagnosing a release
 pull-request failure, read
 `gh api orgs/NexGlobalOrg/actions/permissions/workflow` and

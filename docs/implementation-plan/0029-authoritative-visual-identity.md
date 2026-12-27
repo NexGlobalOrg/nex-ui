@@ -124,7 +124,7 @@ or assets.
 
 Affected files are `docs/design/VISUAL_IDENTITY.md`, `README.md`,
 `BRAND_IDENTITY.md`, `DESIGN_TOKENS.md`, `COMPOSITION_PATTERNS.md`,
-`scripts/check-design-governance.mjs` and its tests, skills, `AGENTS.md`,
+`scripts/documentation/validate-design-governance.mjs` and its tests, skills, `AGENTS.md`,
 implementation record and changelog. No component, token, showcase, package, or
 application source changes.
 
@@ -201,7 +201,7 @@ case. No component, token value, application, or business source was changed.
 - `docs/design/VISUAL_IDENTITY.md` (new)
 - `docs/design/README.md`, `BRAND_IDENTITY.md`, `DESIGN_TOKENS.md`,
   `COMPOSITION_PATTERNS.md`
-- `scripts/check-design-governance.mjs`,
+- `scripts/documentation/validate-design-governance.mjs`,
   `scripts/check-design-governance.test.mjs`
 - `.github/skills/accessibility-visual-quality/SKILL.md`,
   `design-system/SKILL.md`, `component-development/SKILL.md`, `AGENTS.md`

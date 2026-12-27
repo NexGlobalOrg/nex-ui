@@ -102,7 +102,7 @@ from re-entering through future edits.
 
 ## 9. Existing Implementation Analysis
 
-- `scripts/check-design-governance.mjs` requires headings including
+- `scripts/documentation/validate-design-governance.mjs` requires headings including
   "### Professional SaaS composition" and phrases (Resend, AI-generated,
   existing public components, visual self-review).
 - `docs/design/COMPOSITION_PATTERNS.md` includes measurable/anti-pattern
@@ -184,7 +184,7 @@ AI-generated UI anti-patterns, visual quality gate, and browser inspection.
 - `.github/skills/accessibility-visual-quality/SKILL.md`,
   `component-development/SKILL.md`, `design-system/SKILL.md`
 - `.github/skills/SKILL_ACTIVATION.md`, `AGENTS.md`
-- `scripts/check-design-governance.mjs`,
+- `scripts/documentation/validate-design-governance.mjs`,
   `scripts/check-design-governance.test.mjs`
 - record/changelog
 

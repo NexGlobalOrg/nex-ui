@@ -40,8 +40,8 @@ hygiene validation to the existing governance checker.
 ## 2. Background and Context
 
 Nex UI already has `.github/skills/package-release-validation/SKILL.md`,
-GitHub Packages registry/metadata checks in `scripts/check-governance.mjs`,
-strict package tarball/metadata validation in `scripts/verify-package.mjs`,
+GitHub Packages registry/metadata checks in `scripts/governance/validate-repository-governance.mjs`,
+strict package tarball/metadata validation in `scripts/package/validate-package-distribution.mjs`,
 Release Please configuration, and release workflow/ordering tests in
 `scripts/release-workflow.test.mjs`. The current skill covers artifact
 validation, authentication, and pipeline ordering but does not state every
@@ -138,17 +138,17 @@ and release-process regressions.
 - `.github/skills/README.md`, `.github/skills/SKILL_ACTIVATION.md`, and agent
   profiles reference `package-release-validation`; the skill name must remain
   stable to preserve links.
-- `scripts/check-governance.mjs` validates package identity, GitHub Packages
+- `scripts/governance/validate-repository-governance.mjs` validates package identity, GitHub Packages
   registry/access, metadata, skill structure/catalogs, agent profiles, docs,
   and quality command inclusion; it does not scan repository content for
   committed credentials.
-- `scripts/verify-package.mjs` validates the exact production tarball,
+- `scripts/package/validate-package-distribution.mjs` validates the exact production tarball,
   metadata, exports, README, and LICENSE.
 - `scripts/release-workflow.test.mjs` covers main-only triggers, pinned setup,
   frozen install, complete quality before publish, package/consumer ordering,
   least-privilege permissions, Release Please baseline/policy, idempotent
   publish, and duplicate finalization.
-- `scripts/implementation-governance.mjs` enforces commits/records/changelog
+- `scripts/governance/validate-implementation-records.mjs` enforces commits/records/changelog
   including the narrow automated Release Please commit policy.
 
 ## 10. Impact Analysis
@@ -220,7 +220,7 @@ recorded after execution.
 - `.github/skills/package-release-validation/SKILL.md`
 - `.github/skills/README.md`, `.github/skills/SKILL_ACTIVATION.md`
 - `AGENTS.md` and relevant agent profile wording if required
-- `scripts/check-governance.mjs`, `scripts/check-governance.test.mjs`
+- `scripts/governance/validate-repository-governance.mjs`, `scripts/check-governance.test.mjs`
 - `docs/distribution/RELEASE_PROCESS.md`, `docs/distribution/PACKAGE_BUILD.md`,
   `docs/engineering/IMPLEMENTATION_TRACEABILITY.md` only for concise governance
   links/consumer rules if needed

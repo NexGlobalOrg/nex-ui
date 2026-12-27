@@ -78,7 +78,7 @@ a reviewable history and align with the existing per-record commitment model.
 - The record template must include a numbered Validation Plan section with
   instructions to define commands, focused tests, manual checks, acceptance
   evidence, and quality gates, and to record actual results.
-- `scripts/implementation-governance.mjs` must reject records without a
+- `scripts/governance/validate-implementation-records.mjs` must reject records without a
   Validation Plan heading.
 - Existing records must contain a Validation Plan heading; the existing
   non-standard section 39 in IMP-0005 keeps its heading while receiving a
@@ -101,7 +101,7 @@ a reviewable history and align with the existing per-record commitment model.
 ## 9. Existing Implementation Analysis
 
 - `docs/implementation-plan/TEMPLATE.md` defines 38 numbered sections.
-- `scripts/implementation-governance.mjs` requires sections `## 1.` through
+- `scripts/governance/validate-implementation-records.mjs` requires sections `## 1.` through
   `## 38.` and validates changelog parity and commit trailers.
 - `scripts/implementation-governance.test.mjs` generates 38-section fixtures.
 - Existing records 0001–0023 contain sections 1–38; IMP-0005 also contains a
@@ -168,7 +168,7 @@ mutation, leave the change unstaged and report the atomic boundary for commit.
 ## 16. Detailed Implementation
 
 Added `## 39. Validation Plan` to the record template. Extended
-`scripts/implementation-governance.mjs` to require a
+`scripts/governance/validate-implementation-records.mjs` to require a
 `## 39. Validation Plan` heading in every record while preserving the
 canonical sections 1–38. Updated governance fixtures and added a negative test
 for records missing the Validation Plan section. Appended a Validation Plan to
@@ -183,7 +183,7 @@ validation plan.
 ## 17. Affected Files and Modules
 
 - `docs/implementation-plan/TEMPLATE.md`
-- `scripts/implementation-governance.mjs`
+- `scripts/governance/validate-implementation-records.mjs`
 - `scripts/implementation-governance.test.mjs`
 - `docs/implementation-plan/0001-...` through `0023-...` (Validation Plan)
 - `docs/implementation-plan/README.md`

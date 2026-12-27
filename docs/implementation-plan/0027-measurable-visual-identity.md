@@ -114,7 +114,7 @@ explicit and verifiable.
 - `docs/design/DESIGN_TOKENS.md` documents token hierarchy and color policy but
   not a measurable table of radii/surfaces/elevation/control dimensions.
 - `docs/design/COMPOSITION_PATTERNS.md` defines required sections and examples;
-  `scripts/check-design-governance.mjs` checks exact headings/phrases only.
+  `scripts/documentation/validate-design-governance.mjs` checks exact headings/phrases only.
 - `Card` has border/radius-lg/shadow-sm but no padding.
 - `FileDropzone` has 10rem minimum height and 24px padding, forcing consumers to
   add page overrides for compact upload areas.
@@ -184,7 +184,7 @@ Planned; record verified outcomes after implementation.
 ## 17. Affected Files and Modules
 
 - `docs/design/DESIGN_TOKENS.md`, `COMPOSITION_PATTERNS.md`
-- `scripts/check-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
+- `scripts/documentation/validate-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
 - `stylelint.config.mjs`
 - Card/FileDropzone/PageHeader CSS, docs, stories, tests as needed
 - `src/showcase/showcase.tsx`, `src/showcase/showcase.css`,

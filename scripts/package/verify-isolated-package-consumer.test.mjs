@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { readRegistryVersion } from "./verify-consumer.mjs";
+import { readRegistryVersion } from "./verify-isolated-package-consumer.mjs";
 
 describe("consumer registry verification arguments", () => {
   it("returns the published version requested with --registry", () => {

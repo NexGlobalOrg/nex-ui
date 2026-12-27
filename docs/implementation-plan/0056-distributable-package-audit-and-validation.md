@@ -23,8 +23,8 @@ affected_versions: []
 Audit the packed Nex UI tarball and harden the existing package and consumer
 verification scripts so only intended production artifacts ship: compiled ESM,
 declaration files, public CSS, theme-token entry points, `README.md`, `LICENSE`,
-and required package metadata. Extend `scripts/verify-package.mjs` and
-`scripts/verify-consumer.mjs` rather than adding duplicate validators, and keep
+and required package metadata. Extend `scripts/package/validate-package-distribution.mjs` and
+`scripts/package/verify-isolated-package-consumer.mjs` rather than adding duplicate validators, and keep
 the checks in the existing quality and release publish order.
 
 ## 2. Background and Context
@@ -36,14 +36,14 @@ contains no tests, source maps, or development source. The manifest currently
 sets `files: ["dist"]`, `license: "UNLICENSED"`, and exports the root API,
 `./theme-tokens`, and `./styles.css`.
 
-`scripts/verify-package.mjs` checks three required files, validates exports and
+`scripts/package/validate-package-distribution.mjs` checks three required files, validates exports and
 peers, and allows any `package/dist/**` entry plus optional `CHANGELOG.md`,
 `README.md`, and `package.json`. It does not require `LICENSE`, validate
 packed metadata, require the theme-token entry, or reject source maps, tests,
 credentials, implementation plans, development configurations, or other
 unnecessary files outside the broad `dist` prefix.
 
-`scripts/verify-consumer.mjs` packs the artifact, installs it in a temporary
+`scripts/package/verify-isolated-package-consumer.mjs` packs the artifact, installs it in a temporary
 Vite/TypeScript React consumer, and runs `tsc --noEmit` and `vite build`. The
 consumer imports the root entry and `styles.css`, but does not import
 `./theme-tokens`, apply custom theme configuration, or assert the built CSS.
@@ -138,11 +138,11 @@ artifact is incomplete or contaminated.
 - `package.json` declares `files: ["dist"]`, `license: "UNLICENSED"`,
   `exports` for `.`, `./theme-tokens`, and `./styles.css`, React peers, and
   runtime dependencies on `@floating-ui/react` and `lucide-react`.
-- `scripts/verify-package.mjs` currently requires only `dist/index.js`,
+- `scripts/package/validate-package-distribution.mjs` currently requires only `dist/index.js`,
   `dist/styles.css`, and `dist/types/index.d.ts`; `allowedPackedFiles` is
   `package/CHANGELOG.md`, `package/README.md`, and `package/package.json`, and
   every `package/dist/` path is accepted.
-- `scripts/verify-consumer.mjs` creates a temp consumer with root imports,
+- `scripts/package/verify-isolated-package-consumer.mjs` creates a temp consumer with root imports,
   `styles.css`, `ThemeProvider`, and `ThemeSwitcher`, runs `tsc --noEmit`, then
   `vite build`, but does not import `./theme-tokens` or inspect built CSS.
 - `dist/theme-tokens.js` re-exports from the shared hashed chunk
@@ -150,7 +150,7 @@ artifact is incomplete or contaminated.
 - `tests/readme.test.ts` requires README references to the package name,
   version, styles export, `UNLICENSED`, and the no-license statement. Those
   statements remain valid with an `UNLICENSED` LICENSE notice.
-- `scripts/check-governance.mjs` already enforces package identity, registry,
+- `scripts/governance/validate-repository-governance.mjs` already enforces package identity, registry,
   public access, and `UNLICENSED`; package verification should validate the
   packed manifest rather than replacing that governance check.
 
@@ -213,9 +213,9 @@ validator script is added.
 
 1. Create and validate this implementation record and linked changelog entry.
 2. Add `LICENSE` and explicit production file allowlisting in `package.json`.
-3. Extend `scripts/verify-package.mjs` with required artifacts, tar-path
+3. Extend `scripts/package/validate-package-distribution.mjs` with required artifacts, tar-path
    classification, packed metadata, LICENSE/README checks, and export targets.
-4. Extend `scripts/verify-consumer.mjs` with theme-token import, custom theme
+4. Extend `scripts/package/verify-isolated-package-consumer.mjs` with theme-token import, custom theme
    usage, styles bundle assertion, and installed package runtime check.
 5. Add focused unit tests for verifier helpers and update package/workflow
    tests if needed.
@@ -243,7 +243,7 @@ Implemented the production artifact contract and verification extension.
 - Changed `package.json` `files` to the explicit allowlist `dist`, `README.md`,
   and `LICENSE`; left public exports, metadata, dependencies, and version
   unchanged.
-- Extended `scripts/verify-package.mjs` with required packed root, CSS,
+- Extended `scripts/package/validate-package-distribution.mjs` with required packed root, CSS,
   theme-token, declaration, README, license, and manifest checks; exact
   production file classification; forbidden artifact categories; packed
   metadata validation; export target resolution against the tarball; and
@@ -251,7 +251,7 @@ Implemented the production artifact contract and verification extension.
 - Added `scripts/verify-package.test.mjs` with seven focused tests covering
   accepted production files, missing/unexpected/forbidden entries, metadata,
   exports, and packed documentation.
-- Extended `scripts/verify-consumer.mjs` to import the public `./theme-tokens`
+- Extended `scripts/package/verify-isolated-package-consumer.mjs` to import the public `./theme-tokens`
   entry, apply a typed custom theme through `ThemeProvider`, verify generated
   theme variables, import public styles, assert Vite-emitted CSS contains
   public theme tokens, and execute a runtime check of installed public exports.
@@ -264,8 +264,8 @@ Implemented the production artifact contract and verification extension.
 
 - `LICENSE` - new explicit `UNLICENSED` proprietary notice.
 - `package.json` - explicit file allowlist and existing metadata preserved.
-- `scripts/verify-package.mjs` - stricter tarball, metadata, and export checks.
-- `scripts/verify-consumer.mjs` - theme-tokens, custom theme, and CSS checks.
+- `scripts/package/validate-package-distribution.mjs` - stricter tarball, metadata, and export checks.
+- `scripts/package/verify-isolated-package-consumer.mjs` - theme-tokens, custom theme, and CSS checks.
 - `scripts/verify-package.test.mjs` and optional consumer helper tests - focused
   unit coverage.
 - `docs/distribution/PACKAGE_BUILD.md`,
@@ -343,7 +343,7 @@ in `finally` blocks.
 
 ## 28. Unit Testing Strategy
 
-Export pure verifier helpers from `scripts/verify-package.mjs` while guarding
+Export pure verifier helpers from `scripts/package/validate-package-distribution.mjs` while guarding
 CLI execution, and add `scripts/verify-package.test.mjs` covering accepted
 production files, rejected forbidden categories, required artifact checks,
 packed metadata validation, export map validation, and LICENSE/README content.

@@ -150,7 +150,7 @@ intact.
 list` shows no releases; npm registry and GitHub Packages probes return 404;
   GitHub package API returns 404 and package list requires `read:packages`.
 - `CHANGELOG.md` has legacy `## 0.1.0` and `[Unreleased]` implementation entries;
-  `scripts/implementation-governance.mjs` enforces implementation links and
+  `scripts/governance/validate-implementation-records.mjs` enforces implementation links and
   records; release commits/notes must not rewrite this file.
 - `.github/workflows/release.yml` currently triggers on `release: published`
   with `permissions: {}` at workflow level, `contents: read` verify job, and

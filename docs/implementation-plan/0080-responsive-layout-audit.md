@@ -84,7 +84,7 @@ Pending implementation.
 
 ## 17. Affected Files and Modules
 
-src/components/** (CSS and logic), src/styles.css, showcase/src/** (layout/docs CSS), docs/design/RESPONSIVE_AUDIT.md, RESPONSIVE_COMPONENTS.md, .github/skills/accessibility-visual-quality, scripts/check-design-governance.mjs, tests/_standards_, docs/implementation-plan/0080*, CHANGELOG.md.
+src/components/** (CSS and logic), src/styles.css, showcase/src/** (layout/docs CSS), docs/design/RESPONSIVE_AUDIT.md, RESPONSIVE_COMPONENTS.md, .github/skills/accessibility-visual-quality, scripts/documentation/validate-design-governance.mjs, tests/_standards_, docs/implementation-plan/0080*, CHANGELOG.md.
 
 ## 18. Public API and Contract Changes
 

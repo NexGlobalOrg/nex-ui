@@ -24,7 +24,7 @@ Audit the entire skill ecosystem of the repository, execute every skill's valida
 
 ## 2. Background and Context
 
-Nex UI maintains project-owned skills in `.github/skills/`, a skill catalog and activation matrix, `scripts/check-governance.mjs`, canonical docs and `pnpm quality`. The audit covers all 13 skills and the full package/showcase/docs surface.
+Nex UI maintains project-owned skills in `.github/skills/`, a skill catalog and activation matrix, `scripts/governance/validate-repository-governance.mjs`, canonical docs and `pnpm quality`. The audit covers all 13 skills and the full package/showcase/docs surface.
 
 ## 3. Problem Statement
 
@@ -84,7 +84,7 @@ Pending implementation.
 
 ## 17. Affected Files and Modules
 
-.github/skills/**/SKILL.md, .github/skills/README.md, .github/skills/SKILL_ACTIVATION.md, AGENTS.md skill references, scripts/check-governance.mjs and its tests when validation changes, docs referenced by skills, package.json/README/docs or source files confirmed non-compliant.
+.github/skills/**/SKILL.md, .github/skills/README.md, .github/skills/SKILL_ACTIVATION.md, AGENTS.md skill references, scripts/governance/validate-repository-governance.mjs and its tests when validation changes, docs referenced by skills, package.json/README/docs or source files confirmed non-compliant.
 
 ## 18. Public API and Contract Changes
 

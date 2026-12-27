@@ -43,7 +43,7 @@ Nex UI already has:
 - `AGENTS.md` requiring the skill, visual identity, measurable standards and a
   recorded visual self-review, with unavailable browser inspection recorded as
   a limitation.
-- `scripts/check-design-governance.mjs` validating canonical design docs and
+- `scripts/documentation/validate-design-governance.mjs` validating canonical design docs and
   reference phrases, with unit tests in
   `scripts/check-design-governance.test.mjs`.
 - Storybook/showcase documentation and the composition guide.
@@ -137,13 +137,13 @@ inspection unavailable` evidence format.
 - `nex-ui/docs/design/README.md` and `docs/design/VISUAL_IDENTITY.md` describe
   visual self-review and checklist items without screenshot/Storybook/
   visually unverified rules.
-- `scripts/check-design-governance.mjs` required phrases include
+- `scripts/documentation/validate-design-governance.mjs` required phrases include
   `visual quality gate`, `browser inspection`, `visual self-review`,
   `measurable visual standards`, `AI-generated UI anti-patterns` but not the
   new mandatory evidence phrases.
 - Tests: `scripts/check-design-governance.test.mjs` builds fixture documents
   and asserts missing/duplicate sections and reference phrases.
-- Governance `scripts/check-governance.mjs` enforces skill metadata, required
+- Governance `scripts/governance/validate-repository-governance.mjs` enforces skill metadata, required
   headings and AGENTS line limit.
 
 ## 10. Impact Analysis
@@ -211,7 +211,7 @@ components against approved Nex UI Storybook examples when browser inspection
 is available; treating lint, TypeScript, build, and unit success as
 insufficient evidence; and explicitly reporting an implementation as visually
 unverified when inspection cannot be performed. Extended
-`scripts/check-design-governance.mjs` required phrases with
+`scripts/documentation/validate-design-governance.mjs` required phrases with
 `before-and-after screenshots`, `Storybook examples`, and `visually unverified`
 for the visual skill and AGENTS, and updated
 `scripts/check-design-governance.test.mjs` fixtures plus negative tests. No
@@ -222,7 +222,7 @@ package/component code or E2E tooling changed.
 - `.github/skills/accessibility-visual-quality/SKILL.md`
 - `AGENTS.md`
 - `docs/design/README.md`, `docs/design/VISUAL_IDENTITY.md`
-- `scripts/check-design-governance.mjs`,
+- `scripts/documentation/validate-design-governance.mjs`,
   `scripts/check-design-governance.test.mjs`
 - record and `CHANGELOG.md`
 

@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
  * @returns Absolute path of the repository root directory.
  */
 function getPackageRoot() {
-  return fileURLToPath(new URL("../", import.meta.url));
+  return fileURLToPath(new URL("../../", import.meta.url));
 }
 const packageManager = "pnpm";
 const registryUrl = "https://npm.pkg.github.com";

@@ -76,7 +76,7 @@ implicitly absent; concurrency existed on pages and release.
 
 ## 10. Impact Analysis
 
-All four workflow files, `scripts/check-workflows.mjs` and its test,
+All four workflow files, `scripts/governance/validate-workflow-policy.mjs` and its test,
 `package.json` scripts, `AGENTS.md`, the workflow documentation, `CHANGELOG.md`,
 and this record.
 
@@ -203,7 +203,7 @@ standardized, workflow validator and tests added; local validation executed.
 
 ## 37. Related Resources
 
-`.github/workflows`, `scripts/check-workflows.mjs`, IMP-0103.
+`.github/workflows`, `scripts/governance/validate-workflow-policy.mjs`, IMP-0103.
 
 ## 38. Final Outcome
 

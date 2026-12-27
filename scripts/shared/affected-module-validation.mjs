@@ -499,7 +499,7 @@ function runCli() {
   const isMissingBase = baseIndex >= 0 && requestedBase === undefined;
   if (isMissingMode || isMissingBase) {
     console.error(
-      "Usage: node scripts/affected-validation.mjs [lint|test|quality] [--base <ref>]",
+      "Usage: node scripts/shared/affected-module-validation.mjs [lint|test|quality] [--base <ref>]",
     );
     process.exitCode = 1;
     return;

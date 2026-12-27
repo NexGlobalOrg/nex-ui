@@ -223,7 +223,7 @@ unavailable` with the uninspected states.
   remain in `showcase.css`; those legacy rules stay untouched.
 - `storybook/main.tsx` imports `showcase.css` and `styles.css`; new shared
   documentation CSS must be imported here.
-- `scripts/check-source-comments.mjs` prohibits CSS comments; the new stylesheet
+- `scripts/documentation/validate-source-comments.mjs` prohibits CSS comments; the new stylesheet
   must contain declarations only. `stylelint` disallows raw spacing/radius/
   typography values and uppercase transforms; `check-theme-tokens.mjs` scans all
   CSS under `src` for literal colors and mode-specific selectors.

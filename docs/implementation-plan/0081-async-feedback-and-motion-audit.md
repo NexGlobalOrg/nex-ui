@@ -84,7 +84,7 @@ Pending implementation.
 
 ## 17. Affected Files and Modules
 
-src/components/feedback/**, src/components/overlays/**, src/components/inputs/**, src/motion/**, src/providers/**, src/styles.css, showcase/src/**, docs/design/ASYNC_FEEDBACK.md, docs/design/MOTION_SYSTEM.md, .github/skills, scripts/check-design-governance.mjs, tests, docs/implementation-plan/0081*, CHANGELOG.md.
+src/components/feedback/**, src/components/overlays/**, src/components/inputs/**, src/motion/**, src/providers/**, src/styles.css, showcase/src/**, docs/design/ASYNC_FEEDBACK.md, docs/design/MOTION_SYSTEM.md, .github/skills, scripts/documentation/validate-design-governance.mjs, tests, docs/implementation-plan/0081*, CHANGELOG.md.
 
 ## 18. Public API and Contract Changes
 

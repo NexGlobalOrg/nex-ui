@@ -71,7 +71,7 @@ the output.
 
 ## 10. Impact Analysis
 
-`scripts/verify-showcase-artifact.mjs` and its test, `package.json`,
+`scripts/documentation/verify-showcase-artifact.mjs` and its test, `package.json`,
 `docs/distribution/SHOWCASE_DEPLOYMENT.md`, `CHANGELOG.md`, and this record.
 
 ## 11. Architecture and Design

@@ -137,7 +137,7 @@ than accumulating page-specific pixel workarounds.
   shared sticky offset.
 - `src/showcase/showcase.tsx`: renders `.showcaseShell`, `.showcaseTopbar`,
   `.showcaseContentRow`, `.showcaseMain`, and `<OnThisPage>`.
-- `scripts/check-documentation-design.mjs` enforces sticky declarations and
+- `scripts/documentation/validate-documentation-design.mjs` enforces sticky declarations and
   generic `scroll-margin-top: calc(`; tests assert source constraints.
 - `tests/documentation-outline.test.ts` and `tests/on-this-page.test.tsx` cover
   outline derivation, active heading selection, direct hash scrolling, and
@@ -236,7 +236,7 @@ visual inspection evidence, and test results will be recorded after execution.
 - `src/showcase/documentation/documentation.css` - shared heading scroll margin.
 - `tests/documentation-outline.test.ts`, `tests/on-this-page.test.tsx` -
   regression coverage.
-- `scripts/check-documentation-design.mjs` and
+- `scripts/documentation/validate-documentation-design.mjs` and
   `scripts/check-documentation-design.test.mjs` - enforced sticky-offset
   contract.
 - `docs/design/DOCUMENTATION_DESIGN.md` and

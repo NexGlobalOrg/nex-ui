@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { validateWorkflowSource } from "./check-workflows.mjs";
+import { validateWorkflowSource } from "./validate-workflow-policy.mjs";
 
 /**
  * Builds a compliant workflow fixture with optional job changes.

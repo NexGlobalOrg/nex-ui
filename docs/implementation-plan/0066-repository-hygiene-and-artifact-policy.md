@@ -146,7 +146,7 @@ Implementation has not started. Actual changes/results recorded after execution.
 ## 17. Affected Files and Modules
 
 `.gitignore`, `docs/engineering/REPOSITORY_HYGIENE.md`, `AGENTS.md`,
-`scripts/check-governance.mjs`, `scripts/check-governance.test.mjs`, this record
+`scripts/governance/validate-repository-governance.mjs`, `scripts/check-governance.test.mjs`, this record
 and `CHANGELOG.md`.
 
 ## 18. Public API and Contract Changes

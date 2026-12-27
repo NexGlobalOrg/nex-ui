@@ -127,7 +127,7 @@ section message as well as the whole commit.
 
 ## 17. Affected Files and Modules
 
-`scripts/implementation-governance.mjs`,
+`scripts/governance/validate-implementation-records.mjs`,
 `scripts/implementation-governance.test.mjs`, `package.json`,
 `.github/workflows/quality.yml`, `.github/PULL_REQUEST_TEMPLATE.md`,
 `docs/engineering/IMPLEMENTATION_TRACEABILITY.md`,
@@ -194,7 +194,7 @@ path, changelog collection, and ordinary-commit behaviour.
 
 ## 30. Quality Gate Results
 
-`node scripts/implementation-governance.mjs range 1f88e20 2f3473d` →
+`node scripts/governance/validate-implementation-records.mjs range 1f88e20 2f3473d` →
 implementation traceability checks passed. Full `pnpm quality` executed
 before merge and recorded in section 36.
 
@@ -251,7 +251,7 @@ governance suite passes with 21 tests.
 
 ## 37. Related Resources
 
-`scripts/implementation-governance.mjs`, IMP-0096, IMP-0098,
+`scripts/governance/validate-implementation-records.mjs`, IMP-0096, IMP-0098,
 `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ## 38. Final Outcome
@@ -263,7 +263,7 @@ exception.
 ## 39. Validation Plan
 
 Run `pnpm exec vitest run scripts/implementation-governance.test.mjs`,
-`pnpm implementation:validate`, `node scripts/implementation-governance.mjs
+`pnpm implementation:validate`, `node scripts/governance/validate-implementation-records.mjs
 range 1f88e20 2f3473d`, and `pnpm quality`; confirm GitHub squash settings use
 the pull request title and body and that the pull request `quality` check
 validates the message.

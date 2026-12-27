@@ -1366,7 +1366,7 @@ async function main() {
     );
     if (!messagePath)
       throw new Error(
-        "Usage: implementation-governance.mjs commit <message-file>",
+        "Usage: validate-implementation-records.mjs commit <message-file>",
       );
     const message = await readFile(resolve(process.cwd(), messagePath), "utf8");
     const snapshot = readStagedDocuments();
@@ -1385,7 +1385,7 @@ async function main() {
     const [base, head] = arguments_;
     if (!base || !head)
       throw new Error(
-        "Usage: implementation-governance.mjs range <base-sha> <head-sha>",
+        "Usage: validate-implementation-records.mjs range <base-sha> <head-sha>",
       );
     return report(await validateCommitRange(base, head));
   }
@@ -1393,7 +1393,7 @@ async function main() {
     const [base, head, messagePath] = arguments_;
     if (!base || !head || !messagePath)
       throw new Error(
-        "Usage: implementation-governance.mjs pr <base-sha> <head-sha> <message-file>",
+        "Usage: validate-implementation-records.mjs pr <base-sha> <head-sha> <message-file>",
       );
     return report(await validatePullRequest({ base, head, messagePath }));
   }
@@ -1401,7 +1401,7 @@ async function main() {
     const remoteName = arguments_[0];
     if (!remoteName)
       throw new Error(
-        "Usage: implementation-governance.mjs push-range <remote-name>",
+        "Usage: validate-implementation-records.mjs push-range <remote-name>",
       );
     return report(
       await validatePushUpdates(readFileSync(0, "utf8"), remoteName),

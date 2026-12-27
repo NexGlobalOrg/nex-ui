@@ -33,7 +33,7 @@ vi.mock("node:fs/promises", () => ({
   },
 }));
 
-import { inspectGovernance } from "./check-governance.mjs";
+import { inspectGovernance } from "./validate-repository-governance.mjs";
 
 const root = "/governance";
 const docs = [

@@ -74,8 +74,8 @@ duplicating several static commands.
 
 ## 10. Impact Analysis
 
-`package.json` scripts, `scripts/check-governance.mjs`,
-`scripts/check-documentation-design.mjs`, `CHANGELOG.md`, and this record.
+`package.json` scripts, `scripts/governance/validate-repository-governance.mjs`,
+`scripts/documentation/validate-documentation-design.mjs`, `CHANGELOG.md`, and this record.
 
 ## 11. Architecture and Design
 
@@ -204,8 +204,8 @@ measured, lint and quality executed.
 
 ## 37. Related Resources
 
-`package.json`, `scripts/check-governance.mjs`,
-`scripts/check-documentation-design.mjs`, IMP-0090, IMP-0091.
+`package.json`, `scripts/governance/validate-repository-governance.mjs`,
+`scripts/documentation/validate-documentation-design.mjs`, IMP-0090, IMP-0091.
 
 ## 38. Final Outcome
 

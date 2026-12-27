@@ -86,7 +86,7 @@ with `package.json` and the tag string.
 ## 10. Impact Analysis
 
 `.release-please-manifest.json`, `release-please-config.json`,
-`scripts/check-release-metadata.mjs` (new), `scripts/release-orchestrator.mjs`,
+`scripts/release/validate-release-metadata.mjs` (new), `scripts/release/orchestrate-release.mjs`,
 `.github/workflows/release.yml`, `package.json` scripts and the `semver`
 development dependency, `docs/distribution/RELEASE_PROCESS.md`,
 `.github/skills/package-release-validation/SKILL.md`, `AGENTS.md`,
@@ -229,7 +229,7 @@ GitHub Actions candidate pending.
 
 ## 37. Related Resources
 
-`.github/workflows/release.yml`, `scripts/release-orchestrator.mjs`,
+`.github/workflows/release.yml`, `scripts/release/orchestrate-release.mjs`,
 `docs/distribution/RELEASE_PROCESS.md`, IMP-0054, IMP-0055, IMP-0101.
 
 ## 38. Final Outcome

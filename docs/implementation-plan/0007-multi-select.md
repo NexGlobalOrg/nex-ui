@@ -128,7 +128,7 @@ package and adopted its local artifact in NexSignVault without publication.
 ## 17. Affected Files and Modules
 
 Changes include `src/components/inputs/multi-select.*`, `src/index.ts`,
-`src/showcase/stories.tsx`, `scripts/verify-consumer.mjs`, the native-control
+`src/showcase/stories.tsx`, `scripts/package/verify-isolated-package-consumer.mjs`, the native-control
 ownership rule and tests, component/API documentation, and the NexSignVault
 local package manifest, lockfile, and artifact.
 
