@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0106 — Release and Git governance enforcement](docs/implementation-plan/0106-release-and-git-governance-enforcement.md): In progress: pin regression fixtures for both historical GitHub squash message shapes and record agent execution obligations for validation, Git operations, and remote verification.
+
+### Changed
+
 - [IMP-0105 — GitHub Actions modernization](docs/implementation-plan/0105-github-actions-modernization.md): In progress: upgrade actions to Node 24-ready majors pinned to commit SHAs, standardize timeouts, concurrency, and least-privilege permissions, and validate workflow policy inside `pnpm lint`.
 
 ### Changed
