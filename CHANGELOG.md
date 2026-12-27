@@ -4,7 +4,7 @@
 
 ### Added
 
-- [IMP-0115 — Workspace FlowGraph orchestration](docs/implementation-plan/0115-workspace-flowgraph-orchestration.md): In progress: document that the same FlowGraph workflows also run from the nex-workspace directory for one, several, or all repositories, with canonical workspace definitions in nex-workspace/.flowgraph, a sanitized versioned copy in the organization staging, and unchanged per-repository branch, commit, pull request, review, CI, merge, and post-merge governance.
+- [IMP-0115 — Workspace FlowGraph orchestration](docs/implementation-plan/0115-workspace-flowgraph-orchestration.md): COMPLETED: document in `docs/engineering/WORKFLOW_AUTOMATION.md` and `AGENTS.md` that the same FlowGraph workflows also run from the `nex-workspace` directory for one, several, or all repositories, with canonical workspace definitions in `nex-workspace/.flowgraph`, a sanitized versioned copy in the organization staging, and unchanged per-repository branch, commit, pull request, review, CI, merge, and post-merge governance; pull request #35 was squash-merged as `f0b4db2`, and this follow-up restores the squash body the merge dropped.
 
 ### Changed
 
