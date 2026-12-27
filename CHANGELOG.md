@@ -4,7 +4,7 @@
 
 ### Changed
 
-- [IMP-0114 — FlowGraph development lifecycle certification](docs/implementation-plan/0114-flowgraph-lifecycle-certification.md): In progress: certify the complete FlowGraph delivery lifecycle in Nex UI by delivering the FlowGraph integration, validation gate, and certification record through the `feature-delivery` workflow.
+- [IMP-0114 — FlowGraph development lifecycle certification](docs/implementation-plan/0114-flowgraph-lifecycle-certification.md): COMPLETED: the `feature-delivery` workflow delivered IMP-0112, IMP-0113, and IMP-0114 through quality gates (78 files, 463 tests), parallel reviews, pull request #33, independent PR review, required CI checks, human merge approval, squash merge `9e60e37`, and verified post-merge workflows; failure probes confirmed that a defective delivery cannot reach merge.
 
 ### Added
 
