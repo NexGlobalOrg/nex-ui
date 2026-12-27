@@ -159,6 +159,34 @@ describe("release workflow pipeline", () => {
     }
     expect(workflowSource).not.toMatch(/force-push|publish.*npmjs/iu);
   });
+
+  it("authorizes release pull requests through the short-lived repository token only", async () => {
+    const workflow = await readReleaseWorkflow();
+    const workflowSource = await readFile(
+      ".github/workflows/release.yml",
+      "utf8",
+    );
+    const tokenExpression =
+      "${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}";
+    const planStep = workflow.jobs.plan.steps.find(
+      (step) => step.id === "plan",
+    );
+    const finalizeStep = workflow.jobs.finalize.steps.find(
+      (step) => step.run === "pnpm release:finalize",
+    );
+
+    expect(planStep.env.GITHUB_TOKEN).toBe(tokenExpression);
+    expect(finalizeStep.env.GITHUB_TOKEN).toBe(tokenExpression);
+    expect(workflow.permissions).toEqual({});
+    expect(workflow.jobs.quality.permissions).toEqual({ contents: "read" });
+    expect(workflow.jobs.publish.permissions).toEqual({
+      contents: "read",
+      packages: "write",
+    });
+    expect(workflowSource).not.toMatch(
+      /gh pr review|--approve|ghp_|github_pat_/iu,
+    );
+  });
 });
 
 describe("release configuration and policy", () => {

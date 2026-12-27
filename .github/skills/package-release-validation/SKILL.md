@@ -50,6 +50,11 @@ readiness, or NexSignVault dependency/vendor decisions.
    optional release-PR token. Never commit tokens, literal `.npmrc` auth values,
    private keys, or environment secrets; placeholders such as
    `${GH_PACKAGES_READ_TOKEN}` and `${{ secrets.* }}` are allowed.
+   Release pull requests need the organization and repository Actions workflow
+   permission `can_approve_pull_request_reviews`; the built-in per-run
+   `GITHUB_TOKEN` stays the default credential, the narrower
+   `RELEASE_PLEASE_TOKEN` secret (fine-grained token or GitHub App installation
+   token) remains supported, and no workflow approves pull requests.
 8. Enforce the NexSignVault consumer contract: consume only the canonical
    `@nexglobalorg/nex-ui` package from GitHub Packages at an explicitly
    pinned published version (no sibling source, deep imports, ranges, `latest`,
@@ -67,7 +72,12 @@ Run `pnpm implementation:validate`, `pnpm quality`, `pnpm build`,
 `pnpm package:verify`, and `pnpm verify:consumer`; use the focused
 release/governance tests (`pnpm exec vitest run
 scripts/release-workflow.test.mjs scripts/check-governance.test.mjs`) when
-changing release policy or validators. Verify `pnpm release:dry-run` performs no
+changing release policy or validators. Before diagnosing a release
+pull-request failure, read
+`gh api orgs/NexGlobalOrg/actions/permissions/workflow` and
+`gh api repos/NexGlobalOrg/nex-ui/actions/permissions/workflow`; both must
+report `can_approve_pull_request_reviews: true` with
+`default_workflow_permissions: read`. Verify `pnpm release:dry-run` performs no
 PR, tag, release, or publish mutation when an authorized read-only token and
 clean context are available. Do not claim publication or consumer validation
 without actual evidence.
