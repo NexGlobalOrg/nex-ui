@@ -191,3 +191,7 @@
 - Change workflow definitions with the same record, changelog, and validation
   discipline as any other governance change; `pnpm lint` validates them through
   the official standalone FlowGraph CLI from the pinned development dependency.
+- The same workflows also run from `nex-workspace` for one, several, or all
+  repositories, with canonical definitions in `nex-workspace/.flowgraph` and a
+  sanitized versioned copy in the organization staging; each repository keeps
+  its own branch, commits, PR, review, CI, merge, and post-merge governance.
