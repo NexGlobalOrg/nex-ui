@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0107 — Reliable showcase deployment verification](docs/implementation-plan/0107-reliable-showcase-deployment-verification.md): In progress: validate the built showcase artifact—required files, `/nex-ui/` base paths, referenced assets, SPA fallback, and bundles—inside `pnpm quality` before upload.
+
+### Changed
+
 - [IMP-0106 — Release and Git governance enforcement](docs/implementation-plan/0106-release-and-git-governance-enforcement.md): In progress: pin regression fixtures for both historical GitHub squash message shapes and record agent execution obligations for validation, Git operations, and remote verification.
 
 ### Changed
