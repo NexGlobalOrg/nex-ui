@@ -131,7 +131,10 @@
   ownership, generated artifacts, secrets, and package distribution.
 - CI installs from the frozen lockfile and runs unit-only `pnpm quality`. Hooks
   must propagate failures; pre-push runs the full suite. Do not publish or
-  deploy without authorization. For package artifacts, GitHub Packages,
+  deploy without authorization. Release versions come from Release Please and
+  Conventional Commits; `package.json` and `.release-please-manifest.json` keep
+  the same accepted baseline, and `pnpm check:release` runs inside `pnpm lint`
+  and the pre-commit hook so a version can never move below that baseline. For package artifacts, GitHub Packages,
   authentication, or consumer compatibility, follow
   [package release governance](./.github/skills/package-release-validation/SKILL.md)
   and its canonical distribution contracts. Release pull requests use the

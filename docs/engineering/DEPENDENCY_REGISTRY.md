@@ -38,6 +38,7 @@ re-export vendor-specific types.
 | `@commitlint/cli`                 | `21.3.0`  | Conventional Commit message validation   | MIT; quality tooling                             |
 | `@commitlint/config-conventional` | `21.3.0`  | Conventional Commit rule configuration   | MIT; quality tooling                             |
 | `release-please`                  | `17.13.1` | Automated semantic release planning      | Apache-2.0; release automation                   |
+| `semver`                          | `7.8.6`   | Release version parsing and comparison   | ISC; release automation                          |
 | `sugar-high`                      | `2.8.2`   | Showcase source-code syntax highlighting | MIT; showcase adapter only                       |
 | `yaml`                            | `2.9.1`   | YAML parsing for governance tooling      | ISC; quality tooling                             |
 | `prettier`                        | `3.10.3`  | Source and documentation formatting      | MIT; quality tool                                |
