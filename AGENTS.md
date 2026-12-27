@@ -146,6 +146,18 @@
   [quality gates](./docs/engineering/QUALITY_GATES.md) and
   [quality-gate integrity](./.github/skills/quality-gate-integrity/SKILL.md).
 
+### Agent execution obligations
+
+- Validate the reported problem before implementing and record the evidence.
+- Create the implementation record and linked `CHANGELOG.md` entry before
+  editing.
+- Use only approved Git operations; never bypass runtime permission
+  restrictions or use `--no-verify` to hide a hook failure.
+- Never suppress, weaken, or raise thresholds, skip tests, or edit CI to avoid
+  a finding.
+- Never report an unexecuted command, hook, or remote check as passing; verify
+  the actual GitHub Actions result after pushing.
+
 ### Zero validation suppression policy
 
 - Never suppress, ignore, hide, bypass, or weaken mandatory validation findings.

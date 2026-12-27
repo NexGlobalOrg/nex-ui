@@ -611,3 +611,105 @@ describe("GitHub squash merge traceability", () => {
     expect([...ids]).toEqual(["IMP-0001"]);
   });
 });
+
+describe("historical GitHub squash regression fixtures", () => {
+  const record0096 = "docs/implementation-plan/0096-x.md";
+  const record0098 = "docs/implementation-plan/0098-y.md";
+  const records = new Map([
+    ["IMP-0096", { path: record0096, metadata: { id: "IMP-0096" } }],
+    ["IMP-0098", { path: record0098, metadata: { id: "IMP-0098" } }],
+  ]);
+
+  it("accepts the historical multi-commit squash commit 2f3473d", () => {
+    const message = [
+      "feat(design-system): merge complete design system experience (#15)",
+      "",
+      "* feat(design-system): merge complete design system experience",
+      "",
+      "Integrate the published feature branch into main.",
+      "",
+      "Implementation: IMP-0096",
+      "",
+      "* fix(scripts): match npm registry configuration by URL host",
+      "",
+      "Replace the substring scans of serialized publish configuration.",
+      "",
+      "Implementation: IMP-0098",
+      "",
+      "---------",
+      "",
+      "Co-authored-by: Gabriel <186773289+GabrielAlmeidaFlores@users.noreply.github.com>",
+    ].join("\n");
+    const sections = parseSquashCommitSections(message);
+
+    expect(sections?.map((section) => section.subject)).toEqual([
+      "feat(design-system): merge complete design system experience",
+      "fix(scripts): match npm registry configuration by URL host",
+    ]);
+    expect(
+      validateCommitTraceability({
+        message,
+        trailers: [
+          "Co-authored-by: Gabriel <186773289+GabrielAlmeidaFlores@users.noreply.github.com>",
+        ],
+        stagedPaths: new Set([record0096, record0098]),
+        records,
+      }),
+    ).toEqual([]);
+    expect(stripGeneratedFooter(message)).not.toContain("---------");
+  });
+
+  it("accepts the historical single-commit squash with a co-author paragraph", () => {
+    const message = [
+      "fix(governance): strip trailing generated co-author footer (#17)",
+      "",
+      "GitHub appends its generated co-author trailer as a separate paragraph",
+      "when the pull request contains a single commit.",
+      "",
+      "Implementation: IMP-0096",
+      "",
+      "Co-authored-by: Gabriel <186773289+GabrielAlmeidaFlores@users.noreply.github.com>",
+    ].join("\n");
+
+    expect(parseSquashCommitSections(message)).toBeNull();
+    expect(stripGeneratedFooter(message)).toBe(
+      [
+        "fix(governance): strip trailing generated co-author footer (#17)",
+        "",
+        "GitHub appends its generated co-author trailer as a separate paragraph",
+        "when the pull request contains a single commit.",
+        "",
+        "Implementation: IMP-0096",
+      ].join("\n"),
+    );
+    expect(
+      validateCommitTraceability({
+        message,
+        trailers: ["Implementation: IMP-0096"],
+        stagedPaths: new Set([record0096]),
+        records,
+      }),
+    ).toEqual([]);
+  });
+
+  it("still rejects the same shapes without a valid implementation reference", () => {
+    const message = [
+      "fix(governance): strip trailing generated co-author footer (#17)",
+      "",
+      "A body without any implementation reference.",
+      "",
+      "Co-authored-by: Gabriel <186773289+GabrielAlmeidaFlores@users.noreply.github.com>",
+    ].join("\n");
+
+    expect(
+      validateCommitTraceability({
+        message,
+        trailers: [],
+        stagedPaths: new Set([record0096]),
+        records,
+      }).join("\n"),
+    ).toContain(
+      "Commit message requires at least one Implementation: IMP-#### trailer.",
+    );
+  });
+});
