@@ -5,43 +5,44 @@ versions and SPDX license identifiers were verified from installed package
 metadata and cross-checked against `pnpm licenses list`. The package does not
 re-export vendor-specific types.
 
-| Package                           | Version   | Responsibility                           | License / import boundary                        |
-| --------------------------------- | --------- | ---------------------------------------- | ------------------------------------------------ |
-| `react`                           | `18.3.1`  | UI framework peer                        | MIT; application peer, externalized              |
-| `react-dom`                       | `18.3.1`  | DOM renderer peer                        | MIT; application peer, externalized              |
-| `lucide-react`                    | `0.468.0` | SVG icon implementations                 | ISC; only `src/adapters/icon-adapter.tsx`        |
-| `@floating-ui/react`              | `0.27.20` | Anchored overlay positioning and focus   | MIT; only `src/adapters/floating-ui-adapter.tsx` |
-| `@typescript-eslint/parser`       | `8.77.0`  | ESLint rule tests and TypeScript AST     | MIT; quality tooling                             |
-| `husky`                           | `9.1.7`   | Pre-commit and pre-push integration      | MIT; Git hooks only                              |
-| `@testing-library/react`          | `16.3.3`  | Observable React component tests         | MIT; tests only                                  |
-| `@testing-library/user-event`     | `14.6.1`  | User interaction simulation              | MIT; tests only                                  |
-| `@testing-library/jest-dom`       | `8.0.0`   | DOM assertions                           | MIT; tests only                                  |
-| `@types/node`                     | `24.19.5` | Node.js declaration types                | MIT; build and tests                             |
-| `@types/react`                    | `18.3.18` | React declaration types                  | MIT; build and tests                             |
-| `@types/react-dom`                | `18.3.5`  | React DOM declaration types              | MIT; build and tests                             |
-| `@vitejs/plugin-react`            | `5.2.0`   | React transform for Vite                 | MIT; build and gallery                           |
-| `@vitest/coverage-v8`             | `5.1.2`   | V8 coverage provider                     | MIT; tests only                                  |
-| `@eslint/js`                      | `9.39.5`  | ESLint recommended rules                 | MIT; quality tooling                             |
-| `globals`                         | `17.15.1` | ESLint environment globals               | MIT; quality tooling                             |
-| `jsdom`                           | `31.3.0`  | Browser-like unit-test environment       | MIT; tests only                                  |
-| `postcss`                         | `8.5.35`  | CSS token and comment parsing            | MIT; quality tooling                             |
-| `parse5`                          | `8.1.1`   | HTML comment parsing                     | MIT; quality tooling                             |
-| `typescript`                      | `5.9.3`   | Strict compile and declarations          | Apache-2.0; build tool                           |
-| `typescript-eslint`               | `8.77.0`  | ESLint TypeScript parser/configuration   | MIT; quality tooling                             |
-| `eslint`                          | `9.39.5`  | Flat-config lint                         | MIT; quality tool                                |
-| `eslint-plugin-jsdoc`             | `65.3.16` | JSDoc documentation lint rules           | MIT; quality tooling                             |
-| `vite`                            | `7.3.8`   | ESM/CSS package build and gallery        | MIT; build tool                                  |
-| `vitest`                          | `5.1.2`   | Unit and coverage runner                 | MIT; tests only                                  |
-| `stylelint`                       | `18.2.0`  | CSS validation                           | MIT; quality tool                                |
-| `dependency-cruiser`              | `18.9.1`  | Dependency boundary validation           | MIT; quality tool                                |
-| `stylelint-config-standard`       | `41.1.0`  | Standard CSS lint rules                  | MIT; quality tool                                |
-| `@commitlint/cli`                 | `21.3.0`  | Conventional Commit message validation   | MIT; quality tooling                             |
-| `@commitlint/config-conventional` | `21.3.0`  | Conventional Commit rule configuration   | MIT; quality tooling                             |
-| `release-please`                  | `17.13.1` | Automated semantic release planning      | Apache-2.0; release automation                   |
-| `semver`                          | `7.8.6`   | Release version parsing and comparison   | ISC; release automation                          |
-| `sugar-high`                      | `2.8.2`   | Showcase source-code syntax highlighting | MIT; showcase adapter only                       |
-| `yaml`                            | `2.9.1`   | YAML parsing for governance tooling      | ISC; quality tooling                             |
-| `prettier`                        | `3.10.3`  | Source and documentation formatting      | MIT; quality tool                                |
+| Package                                | Version   | Responsibility                             | License / import boundary                        |
+| -------------------------------------- | --------- | ------------------------------------------ | ------------------------------------------------ |
+| `react`                                | `18.3.1`  | UI framework peer                          | MIT; application peer, externalized              |
+| `react-dom`                            | `18.3.1`  | DOM renderer peer                          | MIT; application peer, externalized              |
+| `lucide-react`                         | `0.468.0` | SVG icon implementations                   | ISC; only `src/adapters/icon-adapter.tsx`        |
+| `@floating-ui/react`                   | `0.27.20` | Anchored overlay positioning and focus     | MIT; only `src/adapters/floating-ui-adapter.tsx` |
+| `@typescript-eslint/parser`            | `8.77.0`  | ESLint rule tests and TypeScript AST       | MIT; quality tooling                             |
+| `husky`                                | `9.1.7`   | Pre-commit and pre-push integration        | MIT; Git hooks only                              |
+| `@testing-library/react`               | `16.3.3`  | Observable React component tests           | MIT; tests only                                  |
+| `@testing-library/user-event`          | `14.6.1`  | User interaction simulation                | MIT; tests only                                  |
+| `@testing-library/jest-dom`            | `8.0.0`   | DOM assertions                             | MIT; tests only                                  |
+| `@types/node`                          | `24.19.5` | Node.js declaration types                  | MIT; build and tests                             |
+| `@types/react`                         | `18.3.18` | React declaration types                    | MIT; build and tests                             |
+| `@types/react-dom`                     | `18.3.5`  | React DOM declaration types                | MIT; build and tests                             |
+| `@vitejs/plugin-react`                 | `5.2.0`   | React transform for Vite                   | MIT; build and gallery                           |
+| `@vitest/coverage-v8`                  | `5.1.2`   | V8 coverage provider                       | MIT; tests only                                  |
+| `@eslint/js`                           | `9.39.5`  | ESLint recommended rules                   | MIT; quality tooling                             |
+| `globals`                              | `17.15.1` | ESLint environment globals                 | MIT; quality tooling                             |
+| `jsdom`                                | `31.3.0`  | Browser-like unit-test environment         | MIT; tests only                                  |
+| `postcss`                              | `8.5.35`  | CSS token and comment parsing              | MIT; quality tooling                             |
+| `parse5`                               | `8.1.1`   | HTML comment parsing                       | MIT; quality tooling                             |
+| `typescript`                           | `5.9.3`   | Strict compile and declarations            | Apache-2.0; build tool                           |
+| `typescript-eslint`                    | `8.77.0`  | ESLint TypeScript parser/configuration     | MIT; quality tooling                             |
+| `eslint`                               | `9.39.5`  | Flat-config lint                           | MIT; quality tool                                |
+| `eslint-plugin-jsdoc`                  | `65.3.16` | JSDoc documentation lint rules             | MIT; quality tooling                             |
+| `vite`                                 | `7.3.8`   | ESM/CSS package build and gallery          | MIT; build tool                                  |
+| `vitest`                               | `5.1.2`   | Unit and coverage runner                   | MIT; tests only                                  |
+| `stylelint`                            | `18.2.0`  | CSS validation                             | MIT; quality tool                                |
+| `dependency-cruiser`                   | `18.9.1`  | Dependency boundary validation             | MIT; quality tool                                |
+| `stylelint-config-standard`            | `41.1.0`  | Standard CSS lint rules                    | MIT; quality tool                                |
+| `@commitlint/cli`                      | `21.3.0`  | Conventional Commit message validation     | MIT; quality tooling                             |
+| `@commitlint/config-conventional`      | `21.3.0`  | Conventional Commit rule configuration     | MIT; quality tooling                             |
+| `release-please`                       | `17.13.1` | Automated semantic release planning        | Apache-2.0; release automation                   |
+| `semver`                               | `7.8.6`   | Release version parsing and comparison     | ISC; release automation                          |
+| `sugar-high`                           | `2.8.2`   | Showcase source-code syntax highlighting   | MIT; showcase adapter only                       |
+| `yaml`                                 | `2.9.1`   | YAML parsing for governance tooling        | ISC; quality tooling                             |
+| `prettier`                             | `3.10.3`  | Source and documentation formatting        | MIT; quality tool                                |
+| `@alvarolorentedev/opencode-flowgraph` | `2.0.1`   | Official FlowGraph workflow validation CLI | Apache-2.0; quality tooling                      |
 
 Other direct development dependencies provide the ESLint TypeScript parser and
 plugin, React typings, Vite React integration, coverage provider, jsdom,

@@ -1,0 +1,30 @@
+version: 1
+name: release-validation
+description: "Validate release metadata, package build, distribution contents, and isolated consumer installation for Nex UI."
+
+entry: release-quality
+
+limits:
+  max_steps: 6
+  timeout_seconds: 5400
+  node_timeout_seconds: 3000
+  max_result_retries: 2
+  max_recovery_attempts: 2
+  max_repeat_transitions: 2
+
+nodes:
+  release-quality:
+    agent: nex-quality-reviewer
+    label: Validate release metadata, package build, distribution, and consumer install
+    routes:
+      approved: release-architecture
+      changes_requested: fail
+      blocked: fail
+
+  release-architecture:
+    agent: nex-architecture-reviewer
+    label: Verify package boundary, public API, and distribution contract
+    routes:
+      approved: complete
+      changes_requested: fail
+      blocked: fail

@@ -1,0 +1,21 @@
+version: 1
+name: documentation
+description: "Documentation delivery without unintended product changes, then the shared Nex UI feature-delivery lifecycle."
+
+entry: delivery
+
+limits:
+  max_steps: 32
+  timeout_seconds: 21600
+  node_timeout_seconds: 2700
+  max_result_retries: 2
+  max_recovery_attempts: 3
+  max_repeat_transitions: 6
+
+nodes:
+  delivery:
+    label: Run the shared feature-delivery lifecycle for the documentation change
+    workflow: feature-delivery
+    routes:
+      complete: complete
+      fail: fail

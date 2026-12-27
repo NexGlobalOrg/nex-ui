@@ -1,0 +1,22 @@
+version: 1
+name: code-review
+description: "Read-only independent review of the current pull request or branch diff. Never modifies code, branches, or pull requests."
+
+entry: review
+
+limits:
+  max_steps: 4
+  timeout_seconds: 3600
+  node_timeout_seconds: 1800
+  max_result_retries: 2
+  max_recovery_attempts: 2
+  max_repeat_transitions: 2
+
+nodes:
+  review:
+    agent: nex-pull-request-reviewer
+    label: Review the pull request or branch diff independently
+    routes:
+      approved: complete
+      changes_requested: complete
+      blocked: fail

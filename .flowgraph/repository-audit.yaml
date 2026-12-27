@@ -1,0 +1,38 @@
+version: 1
+name: repository-audit
+description: "Read-only repository audit: canonical quality gates, architecture boundaries, and security posture, reported as evidence and findings."
+
+entry: audit-quality
+
+limits:
+  max_steps: 6
+  timeout_seconds: 5400
+  node_timeout_seconds: 2400
+  max_result_retries: 2
+  max_recovery_attempts: 2
+  max_repeat_transitions: 2
+
+nodes:
+  audit-quality:
+    agent: nex-quality-reviewer
+    label: Execute canonical quality gates and record findings
+    routes:
+      approved: audit-architecture
+      changes_requested: audit-architecture
+      blocked: fail
+
+  audit-architecture:
+    agent: nex-architecture-reviewer
+    label: Review architecture boundaries and dependency direction
+    routes:
+      approved: audit-security
+      changes_requested: audit-security
+      blocked: fail
+
+  audit-security:
+    agent: nex-security-reviewer
+    label: Review security posture and dependency risk
+    routes:
+      approved: complete
+      changes_requested: complete
+      blocked: fail

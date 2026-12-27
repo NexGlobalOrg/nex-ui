@@ -16,6 +16,9 @@ yarn-error.log*
 # Local validation and tool caches
 /.cache/
 
+# OpenCode FlowGraph runtime state (never committed)
+/.flowgraph/state/
+
 # Test reports and coverage
 /coverage/
 /test-results/
