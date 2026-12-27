@@ -84,11 +84,18 @@ deployment creates no commits containing compiled assets.
 
 ## Repository configuration
 
-Enable GitHub Pages in repository settings with **Source: GitHub Actions**.
-No `gh-pages` branch or `docs/` publishing source is used. Keep the repository
-homepage URL at <https://nexglobalorg.github.io/nex-ui/> and keep the package
-manifest `homepage` aligned; `pnpm docs:check` enforces the package metadata
-contract. README links to the live site and to this guide.
+Enable GitHub Pages in repository settings with **Source: GitHub Actions**
+(`build_type: workflow`, for example with
+`gh api -X POST repos/NexGlobalOrg/nex-ui/pages -f build_type=workflow`). No
+`gh-pages` branch or `docs/` publishing source is used. Until that setting
+exists, `actions/configure-pages` fails with a missing Pages site error even
+when every earlier job step passed, and `GET /repos/…/pages` answers 404 with
+`has_pages: false`.
+
+Keep the repository homepage URL at <https://nexglobalorg.github.io/nex-ui/>
+and keep the package manifest `homepage` aligned; `pnpm docs:check` enforces
+the package metadata contract. README links to the live site and to this
+guide.
 
 ## Validation
 

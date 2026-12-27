@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- [IMP-0099 — GitHub squash merge and commit traceability](docs/implementation-plan/0099-github-squash-merge-traceability.md): COMPLETED: squash commits now use the pull request title and body, pull request messages are validated before merge, GitHub multi-commit squash sections, the generated GitHub footer, and several implementation references are supported, and every reference must exist, be changed by the same commit, and publish an Unreleased changelog entry.
+
+### Fixed
+
+- [IMP-0100 — Showcase GitHub Pages deployment recovery](docs/implementation-plan/0100-showcase-github-pages-deployment-recovery.md): COMPLETED: GitHub Pages is enabled with the GitHub Actions build type, the repository homepage points at the published showcase, and the deployment guide records the previously missing setting and the production build verification.
+
 ### Fixed
 
 - [IMP-0098 — Package registry host validation](docs/implementation-plan/0098-package-registry-host-validation.md): COMPLETED: the governance and package verification validators now detect npm registry publish configuration by resolved hostname labels instead of URL substrings, clearing the two CodeQL pull request alerts without suppressing the rule or changing the findings.

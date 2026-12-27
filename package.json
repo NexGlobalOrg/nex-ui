@@ -114,6 +114,7 @@
     "implementation:validate": "node scripts/implementation-governance.mjs validate",
     "implementation:commit": "node scripts/implementation-governance.mjs commit",
     "implementation:push-range": "node scripts/implementation-governance.mjs push-range",
+    "implementation:pr": "node scripts/implementation-governance.mjs pr",
     "check:source-comments": "node scripts/check-source-comments.mjs",
     "check:theme": "node scripts/check-theme-tokens.mjs",
     "docs:components": "node scripts/check-component-documentation.mjs",
