@@ -288,6 +288,29 @@ function usesNpmRegistryHost(text) {
 }
 
 /**
+ * Collects every pnpm script reachable from one package script.
+ *
+ * @param scripts - Package script map from package.json.
+ * @param name - Starting script name.
+ * @returns Every script name reachable, including the starting script.
+ */
+function reachableScripts(scripts, name) {
+  const seen = new Set();
+  const queue = [name];
+  while (queue.length > 0) {
+    const current = queue.pop();
+    if (seen.has(current)) continue;
+    seen.add(current);
+    for (const match of String(scripts[current] ?? "").matchAll(
+      /pnpm\s+([A-Za-z0-9:_-]+)/gu,
+    )) {
+      queue.push(match[1]);
+    }
+  }
+  return seen;
+}
+
+/**
  * Reads documented direct-dependency rows from the dependency registry.
  *
  * @remarks
@@ -711,7 +734,7 @@ export async function inspectGovernance(rootDirectory) {
   }
 
   const qualityCommand = packageJson.scripts?.quality ?? "";
-  const qualitySteps = qualityCommand.split("&&").map((step) => step.trim());
+  const qualitySteps = reachableScripts(packageJson.scripts ?? {}, "quality");
 
   for (const mandatoryCheck of [
     "check:source-comments",
@@ -727,7 +750,7 @@ export async function inspectGovernance(rootDirectory) {
     "package:verify",
     "verify:consumer",
   ]) {
-    if (!qualitySteps.includes(`pnpm ${mandatoryCheck}`)) {
+    if (!qualitySteps.has(mandatoryCheck)) {
       findings.push(`Canonical quality command omits ${mandatoryCheck}.`);
     }
   }
