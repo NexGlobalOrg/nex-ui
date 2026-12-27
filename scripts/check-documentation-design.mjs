@@ -459,6 +459,30 @@ function inspectContentSeparation(files, documentationCssRoot) {
 }
 
 /**
+ * Collects the command text of every pnpm script reachable from one script.
+ *
+ * @param scripts - Package script map from package.json.
+ * @param name - Starting script name.
+ * @returns Concatenated command text of the reachable scripts.
+ */
+function reachableScriptText(scripts, name) {
+  const seen = new Set();
+  const queue = [name];
+  const parts = [];
+  while (queue.length > 0) {
+    const current = queue.pop();
+    if (seen.has(current)) continue;
+    seen.add(current);
+    const command = String(scripts[current] ?? "");
+    parts.push(command);
+    for (const match of command.matchAll(/pnpm\s+([A-Za-z0-9:_-]+)/gu)) {
+      queue.push(match[1]);
+    }
+  }
+  return parts.join(" && ");
+}
+
+/**
  * Validates documentation completeness, generated contract freshness, and
  * shared metadata sources.
  *
@@ -477,7 +501,7 @@ function inspectCompleteness(files) {
     findings.push(`${packagePath}: package manifest must be valid JSON.`);
   }
   const scripts = packageJson.scripts ?? {};
-  if (!`${scripts["docs:check"] ?? ""}`.includes("docs:components")) {
+  if (!reachableScriptText(scripts, "docs:check").includes("docs:components")) {
     findings.push(
       `${packagePath}: docs:check must enforce component documentation coverage and generated contract freshness via docs:components.`,
     );
@@ -494,9 +518,10 @@ function inspectCompleteness(files) {
       `${packagePath}: design:check must run both design governance and documentation design source validation.`,
     );
   }
+  const qualityScriptText = reachableScriptText(scripts, "quality");
   if (
-    !`${scripts["quality"] ?? ""}`.includes("pnpm docs:check") ||
-    !`${scripts["quality"] ?? ""}`.includes("pnpm check:theme")
+    !qualityScriptText.includes("pnpm docs:check") ||
+    !qualityScriptText.includes("pnpm check:theme")
   ) {
     findings.push(
       `${packagePath}: quality must include docs:check and check:theme gates.`,
@@ -546,7 +571,10 @@ function inspectThemeAccessibility(files) {
   const packageJsonText = files.get(documentationDesignPaths.packageJson) ?? "";
   const quality = (() => {
     try {
-      return JSON.parse(packageJsonText).scripts?.quality ?? "";
+      return reachableScriptText(
+        JSON.parse(packageJsonText).scripts ?? {},
+        "quality",
+      );
     } catch {
       return "";
     }

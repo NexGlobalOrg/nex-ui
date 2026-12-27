@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0108 — Canonical lint consolidation](docs/implementation-plan/0108-canonical-lint-consolidation.md): In progress: run every static validation—governance, workflow policy, source comments, Stylelint, theme tokens, architecture, documentation and design—inside `pnpm lint`, and teach the validators to resolve nested scripts.
+
+### Changed
+
 - [IMP-0107 — Reliable showcase deployment verification](docs/implementation-plan/0107-reliable-showcase-deployment-verification.md): In progress: validate the built showcase artifact—required files, `/nex-ui/` base paths, referenced assets, SPA fallback, and bundles—inside `pnpm quality` before upload.
 
 ### Changed

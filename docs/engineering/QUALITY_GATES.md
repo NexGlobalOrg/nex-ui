@@ -87,3 +87,20 @@ For supported source changes it builds the existing dependency-cruiser JSON grap
 The command intentionally falls back to comprehensive `pnpm quality` when changes touch ESLint/Stylelint/Prettier/Vitest/TypeScript/dependency-cruiser configuration, custom ESLint rules, package manifests, the lockfile, shared tooling/scripts, governance or documentation ownership paths, public API/design-token/shared-platform areas (`src/index.ts`, `src/styles.css`, themes, tokens, adapters, accessibility, providers, motion), or any path not covered reliably by the graph. Graph or baseline failures also fall back rather than skipping validation.
 
 Limitations: static dependency graphs cannot see runtime dynamic imports, reflection, generated code, external package internals, or every semantic public API effect. `vitest related` cannot see tests without a static module edge. The affected command is a development feedback shortcut only; `pnpm quality` remains mandatory before final implementation closure, merge, or release.
+
+## Canonical lint responsibilities
+
+`pnpm lint` is the single static entry point: implementation governance,
+workflow configuration policy, source-comment policy, Stylelint, theme tokens,
+dependency-cruiser architecture, `lint:docs` (repository governance, design
+governance, component documentation coverage), and ESLint with zero
+warnings. `docs:check` adds the documentation test suite on top of
+`lint:docs`. `pnpm quality` stays authoritative and no longer repeats those
+commands: it runs `lint`, typecheck, coverage, `docs:check`, formatting, the
+showcase build and artifact verification, the package build, package
+verification, and consumer verification.
+
+Governance validators resolve nested `pnpm` script references, so delegating
+mandatory gates through `lint` keeps the gate contract enforced. Use
+`pnpm lint:affected` and `pnpm test:affected` while developing and complete
+`pnpm quality` before final closure.
