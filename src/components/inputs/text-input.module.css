@@ -2,7 +2,10 @@
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: var(--nex-control-height-md);
+  min-height: max(
+    var(--nex-control-height-md),
+    var(--nex-interactive-target-min-size)
+  );
   padding: 0 var(--nex-space-3);
   border: var(--nex-border-width) solid var(--nex-color-input-border);
   border-radius: var(--nex-radius-md);
@@ -37,7 +40,10 @@
 }
 
 .sm {
-  min-height: var(--nex-control-height-sm);
+  min-height: max(
+    var(--nex-control-height-sm),
+    var(--nex-interactive-target-min-size)
+  );
   padding-inline: var(--nex-space-2);
 }
 

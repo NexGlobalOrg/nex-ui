@@ -12,6 +12,7 @@ const requiredSemanticColors = [
   "surface-raised",
   "surface-overlay",
   "surface-muted",
+  "skeleton",
   "border",
   "border-subtle",
   "border-strong",
@@ -47,8 +48,19 @@ const requiredSemanticColors = [
   "info-border",
   "shadow",
 ];
-const hardcodedColorPattern = /#[\da-f]{3,8}\b|\b(?:rgb|hsl)a?\s*\(/i;
+const hardcodedColorPattern =
+  /#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})\b|\b(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color|color-mix)\s*\([^)]*\)|\b(?:aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgray|darkgreen|darkgrey|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategray|darkslategrey|darkturquoise|darkviolet|deeppink|deepskyblue|dimgray|dimgrey|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgray|lightgreen|lightgrey|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategray|lightslategrey|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|slategrey|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)\b/i;
 const variableReferencePattern = /var\(\s*(--[\w-]+)/g;
+const primaryDerivedTokens = [
+  "--nex-color-primary-hover",
+  "--nex-color-primary-active",
+  "--nex-color-accent",
+  "--nex-color-accent-foreground",
+  "--nex-color-focus-ring",
+  "--nex-color-selection",
+];
+const themeSpecificSelectorPattern =
+  /\[data-[\w-]*theme(?:\s*(?:=|\]))|\.theme-(?:light|dark)\b|\.dark\b/i;
 
 /**
  * Validates theme token completeness, references, cycles, and component colors.
@@ -103,6 +115,20 @@ export function inspectThemeTokens(
     }
   }
 
+  for (const token of primaryDerivedTokens) {
+    if (!lightTokens.get(token)?.includes("var(--nex-color-primary)")) {
+      findings.push(
+        `The light theme's ${token} must derive from --nex-color-primary.`,
+      );
+    }
+
+    if (!darkTokens.get(token)?.includes("var(--nex-color-primary)")) {
+      findings.push(
+        `The dark theme's ${token} must derive from --nex-color-primary.`,
+      );
+    }
+  }
+
   const tokenDefinitions = new Map([
     ...getCustomProperties(primitiveRoot),
     ...getCustomProperties(semanticRoot),
@@ -118,6 +144,20 @@ export function inspectThemeTokens(
     });
 
     allCss.push({ fileName: componentStyle.fileName, root });
+    root.walkRules((rule) => {
+      if (themeSpecificSelectorPattern.test(rule.selector)) {
+        findings.push(
+          `${componentStyle.fileName}:${rule.source?.start?.line ?? 1} uses theme-specific component styling; use semantic tokens.`,
+        );
+      }
+    });
+    root.walkAtRules((atRule) => {
+      if (atRule.params.includes("prefers-color-scheme")) {
+        findings.push(
+          `${componentStyle.fileName}:${atRule.source?.start?.line ?? 1} uses theme-specific component styling; use semantic tokens.`,
+        );
+      }
+    });
     root.walkDecls((declaration) => {
       const isTokenDefinition = declaration.prop.startsWith("--nex-");
       const isHardcodedColor =
@@ -152,6 +192,12 @@ export function inspectThemeTokens(
   return findings;
 }
 
+/**
+ * Collects semantic color declarations from one theme rule.
+ *
+ * @param rule - PostCSS rule containing theme custom properties.
+ * @returns Color token names mapped to their CSS values.
+ */
 function getColorTokens(rule) {
   const tokens = new Map();
 
@@ -162,6 +208,12 @@ function getColorTokens(rule) {
   return tokens;
 }
 
+/**
+ * Collects Nex UI custom-property declarations from a stylesheet.
+ *
+ * @param root - Parsed stylesheet to inspect.
+ * @returns Custom-property names mapped to their CSS values.
+ */
 function getCustomProperties(root) {
   const properties = new Map();
 
@@ -172,11 +224,23 @@ function getCustomProperties(root) {
   return properties;
 }
 
+/**
+ * Finds circular references among the declared theme tokens.
+ *
+ * @param tokenDefinitions - Custom-property definitions to traverse.
+ * @returns Unique findings describing circular token references.
+ */
 function findTokenCycles(tokenDefinitions) {
   const findings = [];
   const activeTokens = new Set();
   const visitedTokens = new Set();
 
+  /**
+   * Traverses one token's references while tracking the active path.
+   *
+   * @param token - Current token whose references are visited.
+   * @returns No value; accumulates discovered cycle findings.
+   */
   function visit(token) {
     if (activeTokens.has(token)) {
       findings.push(
@@ -214,6 +278,12 @@ function findTokenCycles(tokenDefinitions) {
   return [...new Set(findings)];
 }
 
+/**
+ * Recursively lists CSS files below a source directory.
+ *
+ * @param directory - Directory whose CSS files are collected.
+ * @returns Sorted CSS file paths.
+ */
 async function findCssFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nested = await Promise.all(
@@ -228,6 +298,11 @@ async function findCssFiles(directory) {
   return [...current, ...nested.flat()].sort();
 }
 
+/**
+ * Runs the repository theme-token validation command.
+ *
+ * @returns Zero when token usage is valid, otherwise one.
+ */
 async function runCheck() {
   const tokenDirectory = join(process.cwd(), "src", "tokens");
   const semanticCss = await readFile(
@@ -267,9 +342,7 @@ async function runCheck() {
     return 1;
   }
 
-  console.log(
-    "Nex UI theme tokens are complete and component colors are semantic.",
-  );
+  console.log("Nex UI theme tokens and component color usage are valid.");
   return 0;
 }
 

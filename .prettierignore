@@ -1,2 +1,5 @@
 # Generated Graphify outputs are versionable artifacts, not hand-formatted source.
 /graphify-out/
+
+/showcase/dist/
+.cache

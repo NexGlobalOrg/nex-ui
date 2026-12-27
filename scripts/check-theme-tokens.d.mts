@@ -10,7 +10,9 @@ export function inspectThemeTokens(
   semanticCss: string,
   primitiveCss: string,
   componentStyles?: readonly {
+    /** File path used to identify findings in the style source. */
     readonly fileName: string;
+    /** CSS source to validate for component color usage. */
     readonly source: string;
   }[],
 ): string[];

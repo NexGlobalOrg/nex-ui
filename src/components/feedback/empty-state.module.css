@@ -3,7 +3,7 @@
   align-items: center;
   flex-direction: column;
   gap: var(--nex-space-3);
-  padding: var(--nex-space-8);
+  padding: var(--nex-space-6);
   color: var(--nex-color-text-secondary);
   text-align: center;
 }
@@ -16,7 +16,7 @@
 }
 
 .emptyState p {
-  max-width: 34rem;
+  max-width: var(--nex-empty-state-max-width);
   margin: 0;
   color: var(--nex-color-text-muted);
   font-size: var(--nex-font-size-sm);

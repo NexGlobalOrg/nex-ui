@@ -18,7 +18,7 @@ export interface ProgressBarProps {
  * Renders determinate or indeterminate progress using native semantics.
  *
  * @param props - Accessible label, optional measured value, and maximum.
- * @returns A theme-aware native progress element.
+ * @returns A theme-aware progress track containing the native progress element.
  */
 export function ProgressBar({
   className = "",
@@ -26,16 +26,20 @@ export function ProgressBar({
   max = 100,
   value,
 }: ProgressBarProps) {
-  const progressClassName = [styles.progress, className]
-    .filter(Boolean)
-    .join(" ");
+  const isIndeterminate = value === undefined;
+  const rootClassName = [styles["root"], className].filter(Boolean).join(" ");
 
   return (
-    <progress
-      aria-label={label}
-      className={progressClassName}
-      max={max}
-      value={value}
-    />
+    <span
+      className={rootClassName}
+      data-nex-motion-indeterminate={isIndeterminate ? "true" : undefined}
+    >
+      <progress
+        aria-label={label}
+        className={styles["progress"]}
+        max={max}
+        value={value}
+      />
+    </span>
   );
 }

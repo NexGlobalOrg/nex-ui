@@ -9,12 +9,23 @@ yarn-error.log*
 
 # Reproducible package build output
 /dist/
+/showcase/dist/
 *.tsbuildinfo
+/storybook-static/
+
+# Local validation and tool caches
+/.cache/
 
 # Test reports and coverage
 /coverage/
 /test-results/
 /playwright-report/
+
+# Temporary package archives, screenshots, and logs
+/*.tgz
+/*.log
+/.playwright-*.png
+/playwright-*.png
 
 # Environment files and private credentials
 .env
@@ -39,6 +50,8 @@ id_ecdsa
 .DS_Store
 Thumbs.db
 Desktop.ini
+.idea/
+*.iml
 *.swp
 *.swo
 *~

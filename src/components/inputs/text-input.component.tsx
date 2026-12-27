@@ -7,13 +7,20 @@ import styles from "@/components/inputs/text-input.module.css";
  */
 export interface TextInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "size"
+  "size" | "type"
 > {
   /** Applies the semantic invalid state and `aria-invalid` attribute. */
   readonly invalid?: boolean;
   /** Consistent control dimension; defaults to `md`. */
   readonly scale?: "sm" | "md" | "lg";
+  /** Text-entry mode; specialized native pickers belong to dedicated controls. */
+  readonly type?: TextInputType;
 }
+
+/**
+ * Browser text-entry modes that do not expose specialized native picker UI.
+ */
+export type TextInputType = "email" | "search" | "tel" | "text" | "url";
 
 /**
  * Renders the native input used by the public TextInput component.

@@ -9,46 +9,71 @@ import {
   getSystemTheme,
   useTheme,
 } from "@/providers/theme-provider.js";
+import { Button } from "@/components/actions/button.component.js";
 import type { ThemePreferenceStorage } from "@/themes/theme-preference.js";
 
+/**
+ * Renders theme state and a control that changes the preference.
+ *
+ * @returns Theme state and the preference update control.
+ */
 function ThemeValue() {
   const { mode, resolvedTheme, setMode } = useTheme();
 
   return (
     <div>
-      <output>{`${mode}:${resolvedTheme}`}</output>
-      <button onClick={() => setMode("dark")} type="button">
-        Set dark
-      </button>
+      <div role="status">{`${mode}:${resolvedTheme}`}</div>
+      <Button onClick={() => setMode("dark")}>Set dark</Button>
     </div>
   );
 }
 
+/** State retained by the test error boundary after a render failure. */
 interface ThemeErrorBoundaryState {
+  /** Captured rendering error, when the child throws. */
   readonly error: Error | undefined;
 }
 
+/** Captures the expected error from rendering a hook outside its provider. */
 class ThemeErrorBoundary extends Component<
   PropsWithChildren,
   ThemeErrorBoundaryState
 > {
+  /** Current captured error, if the child has thrown. */
   public override state: ThemeErrorBoundaryState = { error: undefined };
 
+  /**
+   * Stores the thrown render error for display by this boundary.
+   *
+   * @param error - Render error captured by React.
+   * @returns State containing the captured error.
+   */
   public static getDerivedStateFromError(
     error: Error,
   ): ThemeErrorBoundaryState {
     return { error };
   }
 
+  /**
+   * Renders children until an error is captured, then displays its message.
+   *
+   * @returns Child content or the captured error message.
+   */
   public override render() {
     return this.state.error === undefined ? (
       this.props.children
     ) : (
-      <output>{this.state.error.message}</output>
+      <div role="status">{this.state.error.message}</div>
     );
   }
 }
 
+/**
+ * Creates a mutable in-memory implementation of the preference storage API.
+ *
+ * @param initialValue - Preference initially returned by the adapter.
+ * @returns Adapter and reader for asserting persisted values.
+ */
 function createMemoryStorage(initialValue: "light" | "dark" | "system" | null) {
   let savedPreference = initialValue;
   const storage: ThemePreferenceStorage = {
@@ -160,6 +185,30 @@ describe("ThemeProvider", () => {
     expect(onStorageError).toHaveBeenCalledTimes(2);
   });
 
+  it("uses the default console reporting path when storage fails silently", () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const storage: ThemePreferenceStorage = {
+      get() {
+        throw new DOMException("Storage denied.");
+      },
+      set() {
+        throw new DOMException("Storage denied.");
+      },
+    };
+
+    render(
+      <ThemeProvider defaultMode="light" storage={storage}>
+        <ThemeValue />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByText("light:light")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Set dark" }));
+    expect(consoleError).toHaveBeenCalled();
+  });
+
   it("prefers controlled and initial preferences over saved values", () => {
     const savedPreference = createMemoryStorage("dark");
     const onModeChange = vi.fn();
@@ -250,6 +299,12 @@ describe("ThemeProvider", () => {
   it("rejects use outside the provider", () => {
     const expectedErrorMessage =
       "useTheme must be used within a ThemeProvider.";
+    /**
+     * Suppresses only the expected global error emitted by the hook test.
+     *
+     * @param event - Global error event emitted by the test environment.
+     * @returns No value; prevents reporting the expected error.
+     */
     const preventExpectedGlobalError = (event: ErrorEvent) => {
       if (event.message === expectedErrorMessage) {
         event.preventDefault();

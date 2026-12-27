@@ -1,27 +1,168 @@
 # Release process
 
 Nex UI uses Semantic Versioning and publishes
-`@gabrielalmeidaflores/nex-ui` to GitHub Packages. Its `repository` metadata
-links the package to the public `GabrielAlmeidaFlores/nex-ui` repository.
-Publication runs only for a published GitHub Release; the workflow reruns
-`pnpm quality` and uses that repository's `GITHUB_TOKEN` with `packages: write`.
+`@nexglobalorg/nex-ui` exclusively to GitHub Packages. The package
+manifest uses the verified lowercase owner scope, sets
+`publishConfig.registry` to `https://npm.pkg.github.com`, declares
+`publishConfig.access: "public"`, and has no npmjs.com publication
+configuration. Its `repository`, `homepage`, and `bugs` metadata associate the
+package with the public `NexGlobalOrg/nex-ui` repository, while
+`description`, `keywords`, and `author` describe the package and owner. No
+open-source license is assigned; `license` remains `UNLICENSED` until the owner
+decides, and the packed `LICENSE` file records that UNLICENSED status.
 
-For each release:
+## Permanent governance rules
 
-1. Update `package.json` and `CHANGELOG.md` intentionally and keep the React
-   peer range compatible.
-2. Install from the frozen lockfile, run `pnpm audit`, and run `pnpm quality`.
-   Resolve all known advisories before publishing.
-3. Review the packed file list, declarations, CSS, bundle size, and isolated
-   consumer output.
-4. Push the release commit and create a GitHub Release whose tag matches the
-   package version (`vX.Y.Z`). Publishing the release triggers the workflow.
-5. Verify the package version and visibility in GitHub Packages. The initial
-   publication must be public as explicitly authorized; GitHub Packages
+GitHub Packages is the official registry. Published versions, tags, and GitHub
+Releases are immutable and must never be overwritten or deleted. Releases use
+Semantic Versioning and Conventional Commits through the protected-main release
+pull-request flow, require the complete quality and package/consumer gates
+before publication, and keep package metadata and documentation synchronized
+with the packed artifact. NexSignVault consumes only explicitly pinned published
+`@nexglobalorg/nex-ui` versions from GitHub Packages; vendored tarballs
+must not be reintroduced. Credentials never belong in repository files, and
+automation must preserve branch protection and implementation traceability.
+Apply `.github/skills/package-release-validation/SKILL.md` when changing any of
+these contracts.
+
+## Version and release policy
+
+Release Please derives versions and release notes from Conventional Commits
+using `release-please-config.json` and `.release-please-manifest.json`. The
+verified baseline is `0.1.0` from bootstrap commit
+`1f88e20e47448b3045dba7bf1aea18c3c9dca6ba`; no Git tag, GitHub Release, or
+registry package could be confirmed before this baseline. `fix`, `perf`, and
+`revert` commits produce a patch release; `feat` produces a minor release;
+breaking commits produce a major release. `refactor`, `docs`, `test`, `build`,
+`ci`, `chore`, and `style` produce no release unless paired with a releasing or
+breaking change.
+
+Release Please uses `skip-changelog: true`. Release notes live in the GitHub
+Release and release pull request; `CHANGELOG.md` remains the manual
+implementation-record changelog and is never rewritten by automation.
+
+## Release pull requests and protected main
+
+`main` requires pull requests, linear history, squash merges, and required
+`quality` and CodeQL checks with no bypass actors, so the pipeline never pushes
+version commits directly to `main`. On a `main` push, the workflow runs quality
+validation and asks Release Please to either create or update a release pull
+request or identify a merged release candidate. Merging the release pull
+request publishes the new `package.json` and manifest version through the
+normal protected-branch path.
+
+Release Please creates the release pull request commit
+`chore(release): release X.Y.Z` (optionally with a GitHub pull-request suffix).
+Implementation governance accepts only that exact subject when the commit
+changes only `package.json` and `.release-please-manifest.json` with matching
+versions. Ordinary commits still require Commitlint and the implementation
+trailer and record rules.
+
+Creating a pull request with the repository `GITHUB_TOKEN` requires the owner
+to enable **Allow GitHub Actions to create and approve pull requests** in the
+repository Actions settings, which is currently disabled. Alternatively,
+configure an optional fine-grained `RELEASE_PLEASE_TOKEN` secret with
+`contents: write`, `pull-requests: write`, and `issues: write` for the
+repository; the workflow falls back to `github.token` when the secret is
+absent. Publish authentication always uses the native `GITHUB_TOKEN`.
+
+## Ordered pipeline
+
+`.github/workflows/release.yml` triggers only on pushes to `main` and explicit
+manual `workflow_dispatch`; it never triggers on pull requests or feature
+branches. Workflow-level permissions are empty, external actions are pinned to
+immutable commit SHAs, and Node `24.18.0` and pnpm `12.18.0` are pinned. A
+non-cancelling concurrency group serializes release runs.
+
+Each run follows this order:
+
+1. The `quality` job sets up pinned Node/pnpm, installs from the frozen
+   lockfile, validates the incoming commit range, runs `pnpm audit`, and runs
+   the complete `pnpm quality` pipeline. Nothing publishes if any check fails.
+2. The `plan` job runs `pnpm release:plan` with Release Please manifest state.
+   It outputs the candidate version and tag for a merged release pull request,
+   or creates/updates the release pull request for eligible unreleased commits.
+3. The `publish` job runs only for a release candidate on `main` and outside
+   dry-run mode. It verifies that `package.json` name/version and tag `vX.Y.Z`
+   match the planned version, runs `pnpm build`, strict
+   `pnpm package:verify` (production tarball allowlist, required LICENSE/README,
+   metadata, and export targets), and `pnpm verify:consumer` (packed install,
+   public root/theme-token imports, styles, themes, and TypeScript), checks
+   GitHub Packages for the version, and publishes idempotently with
+   `pnpm publish --no-git-checks --access public` using `NODE_AUTH_TOKEN` from
+   `GITHUB_TOKEN` and the scoped GitHub Packages registry.
+4. The `finalize` job runs only after successful publication. Release Please
+   creates the matching Git tag and GitHub Release with generated notes; it
+   rejects candidates that do not match the planned version/tag.
+
+Job permissions are minimal: `quality` has `contents: read`; `plan` needs
+release-PR branch, label, and pull-request writes; `publish` has
+`contents: read` and `packages: write`; `finalize` has `contents`, `issues`,
+and `pull-requests` write for the release and release-PR state. No token is
+committed to the repository.
+
+## Retries and duplicate protection
+
+The registry is checked for the planned version before publishing. If a
+previous run published the package but failed during tag/release creation,
+rerun the workflow with `workflow_dispatch` and `dry_run` set to `false`:
+publication is skipped for the existing version and finalization completes the
+tag/release. Duplicate GitHub Release errors are treated as already finalized
+when Release Please reports the tag/release exists, and Release Please updates
+its release-pull-request labels to reconcile state. Concurrent runs are
+serialized, and an already-tagged release is not published again.
+
+## Manual dry run
+
+`pnpm release:dry-run` runs the Release Please plan in read-only mode and
+prints the candidate release or release pull request without creating a PR,
+tag, release, or package. It requires a GitHub token with repository read
+access and must not be used to bypass protected-branch review. Workflow
+`workflow_dispatch` defaults to `dry_run: true`, which skips publish and
+finalize jobs.
+
+## Authentication and package access
+
+- **Publisher authentication:** Use the native GitHub Actions `GITHUB_TOKEN`.
+  Do not add a long-lived personal access token secret for publishing.
+- **Scoped registry resolution:** The project `.npmrc` remains credential-free and contains
+  only `@nexglobalorg:registry=https://npm.pkg.github.com` (plus the
+  existing `save-exact` setting). Unscoped npm dependencies continue to use
+  their default registry.
+- **NexSignVault package access:** Before the
+  `NexGlobalOrg/NexSignVault` repository can install the published
+  package from GitHub Packages with its own `GITHUB_TOKEN`, a package owner
+  must open the package settings in GitHub, add
+  `NexGlobalOrg/NexSignVault` under **Manage Actions access**, and grant
+  the `Read` role. This is a manual owner/package-admin action after the
+  package exists; GitHub's package REST API requires package permissions not
+  available to ordinary repository tokens. The consumer workflow then requests
+  `packages: read` alongside `contents: read`, uses `setup-node` with the
+  GitHub Packages registry/scope, and supplies `GITHUB_TOKEN` through
+  `NODE_AUTH_TOKEN`; no PAT is necessary for that CI installation path.
+- **Local developers:** Follow the user-level token setup in
+  [local development](./LOCAL_DEVELOPMENT.md). Never commit tokens or an
+  authenticated `.npmrc` to this repository.
+
+## Release verification checklist
+
+1. Confirm the release pull request contains only the versioned package manifest
+   and Release Please manifest changes and preserves implementation records and
+   their `[Unreleased]` changelog entries.
+2. Confirm quality, commit-range validation, audit, package verification, and
+   consumer verification pass before publication.
+3. Confirm the published version and release tag both equal the planned
+   Semantic Version, and confirm package visibility in GitHub Packages. The
+   initial publication must be public as explicitly authorized; GitHub Packages
    requires authentication for npm installs even when a package is public.
-6. Keep the NexSignVault repository granted read access under the package's
+4. Keep the NexSignVault repository granted read access under the package's
    **Manage Actions access** settings so its workflow can install with its
    own `GITHUB_TOKEN` and `packages: read`.
+5. If a run fails after publication, rerun the release workflow with
+   `dry_run: false` rather than publishing manually.
 
-Do not add a license or claim an open-source license until the owner chooses
-one. Never place registry credentials in project files or workflow source.
+Do not add an open-source license or claim one until the owner chooses it;
+keep the manifest's `UNLICENSED` value and the UNLICENSED `LICENSE` notice
+until that decision. Never place registry credentials in project files or
+workflow source, and do not add a competing npmjs.com registry or publish
+configuration.

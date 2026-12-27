@@ -17,7 +17,7 @@ export interface LoadingStateProps {
  * Renders an accessible status with a reusable decorative spinner.
  *
  * @param props - Consumer-owned loading copy and optional class.
- * @returns A polite, busy status region.
+ * @returns A polite status message with a decorative indicator.
  */
 export function LoadingState({
   className = "",
@@ -30,12 +30,7 @@ export function LoadingState({
     .join(" ");
 
   return (
-    <div
-      aria-busy="true"
-      aria-label={label}
-      className={loadingStateClassName}
-      role="status"
-    >
+    <div aria-label={label} className={loadingStateClassName} role="status">
       <Spinner size={18} />
       <span>{label}</span>
       {hasDetail && <span className={styles.detail}>{detail}</span>}

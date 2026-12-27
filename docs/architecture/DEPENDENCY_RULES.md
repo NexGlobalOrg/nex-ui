@@ -2,8 +2,8 @@
 
 - Nex UI must not import `@nexsignvault/*`, NexSignVault source, domain models, translations,
   API clients, application state, or mock services.
-- Consumers use only `@gabrielalmeidaflores/nex-ui` and
-  `@gabrielalmeidaflores/nex-ui/styles.css`.
+- Consumers use only `@nexglobalorg/nex-ui` and
+  `@nexglobalorg/nex-ui/styles.css`.
 - Lucide React imports are allowed only in
   `src/adapters/icon-adapter.tsx`; public components use `IconName`.
 - React and React DOM are peer dependencies and are externalized from the

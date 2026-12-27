@@ -1,8 +1,11 @@
 declare const styles: {
   readonly button: string;
+  readonly buttonContent: string;
+  readonly buttonLabel: string;
   readonly destructive: string;
   readonly ghost: string;
   readonly icon: string;
+  readonly iconButton: string;
   readonly lg: string;
   readonly loadingAnnouncement: string;
   readonly loadingSpinner: string;

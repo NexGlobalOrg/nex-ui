@@ -1,4 +1,6 @@
 import { Icon } from "@/components/actions/icon.js";
+import { Select } from "@/components/inputs/select.component.js";
+import type { SelectOption } from "@/components/inputs/select.types.js";
 import styles from "@/components/theme/theme-switcher.module.css";
 import { useTheme } from "@/providers/theme-provider.js";
 import type { ThemePreference } from "@/themes/theme-preference.js";
@@ -34,7 +36,7 @@ export interface ThemeSwitcherProps {
  * translation keys and applies changes through the nearest ThemeProvider.
  *
  * @param props - Accessible label, localized option labels, and class.
- * @returns A theme icon and native select with visible focus.
+ * @returns A theme icon and the shared accessible selection control.
  */
 export function ThemeSwitcher({
   className = "",
@@ -46,31 +48,26 @@ export function ThemeSwitcher({
   const switcherClassName = [styles.switcher, className]
     .filter(Boolean)
     .join(" ");
+  const options: readonly SelectOption<ThemePreference>[] = [
+    { label: labels.light, value: "light" },
+    { label: labels.dark, value: "dark" },
+    { label: labels.system, value: "system" },
+  ];
 
   return (
-    <label className={switcherClassName}>
+    <div className={switcherClassName}>
       <Icon aria-hidden="true" name={iconName} size={16} />
-      <span className={styles.srOnly}>{label}</span>
-      <select
-        aria-label={label}
+      <Select<ThemePreference>
         className={styles.select}
-        onChange={(event) => {
-          const nextMode = event.currentTarget.value;
-          const isThemeMode =
-            nextMode === "light" ||
-            nextMode === "dark" ||
-            nextMode === "system";
-
-          if (isThemeMode) {
+        label={label}
+        onValueChange={(nextMode) => {
+          if (nextMode !== "") {
             setMode(nextMode);
           }
         }}
+        options={options}
         value={mode}
-      >
-        <option value="light">{labels.light}</option>
-        <option value="dark">{labels.dark}</option>
-        <option value="system">{labels.system}</option>
-      </select>
-    </label>
+      />
+    </div>
   );
 }

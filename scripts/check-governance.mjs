@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
+import { parse as parseYaml } from "yaml";
 
 const externalDirectories = new Set([
   ".git",
@@ -21,7 +22,6 @@ const generatedDirectories = new Set([
   "dist",
   "generated",
   "graphify-out",
-  "playwright-report",
   "storybook-static",
   "test-results",
 ]);
@@ -33,18 +33,30 @@ const requiredDocumentation = [
   "docs/architecture/PUBLIC_API.md",
   "docs/design/COMPONENT_INVENTORY.md",
   "docs/design/DESIGN_TOKENS.md",
+  "docs/design/DOCUMENTATION_DESIGN.md",
   "docs/design/THEME_ARCHITECTURE.md",
   "docs/design/THEME_CUSTOMIZATION.md",
   "docs/engineering/CODE_QUALITY_POLICY.md",
   "docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md",
   "docs/engineering/DEPENDENCY_REGISTRY.md",
   "docs/engineering/QUALITY_GATES.md",
+  "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
+  "docs/engineering/REPOSITORY_HYGIENE.md",
   "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
   "docs/distribution/PACKAGE_BUILD.md",
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
-  "skills/README.md",
-  "skills/SKILL_ACTIVATION.md",
+  "docs/distribution/SHOWCASE_DEPLOYMENT.md",
+  ".github/skills/README.md",
+  ".github/skills/SKILL_ACTIVATION.md",
+  "docs/engineering/AGENT_ECOSYSTEM.md",
+  "docs/implementation-plan/TEMPLATE.md",
+];
+const requiredWorkflowTemplateMarkers = [
+  "## 39. Validation Plan",
+  "## 40. Mandatory Implementation Workflow",
+  "1. Read applicable AGENTS.md files and skills.",
+  "12. Create atomic Conventional Commits.",
 ];
 const requiredSkillSections = [
   "## Activation",
@@ -53,10 +65,325 @@ const requiredSkillSections = [
   "## Remediation",
   "## Definition of done",
 ];
-const packageName = "@gabrielalmeidaflores/nex-ui";
-const packageRepository = "https://github.com/GabrielAlmeidaFlores/nex-ui.git";
+const packageName = "@nexglobalorg/nex-ui";
+const packageRepository = "https://github.com/NexGlobalOrg/nex-ui.git";
+const packageHomepage = "https://nexglobalorg.github.io/nex-ui/";
+const packageBugsUrl = "https://github.com/NexGlobalOrg/nex-ui/issues";
+const packageAuthorName = "NexGlobal";
+const packageAuthorUrl = "https://github.com/NexGlobalOrg";
+const packageLicense = "UNLICENSED";
 const packageRegistry = "https://npm.pkg.github.com";
+const npmRegistryDomain = "npmjs.org";
 const skillMetadataPattern = /^---\s*\n([\s\S]*?)\n---/;
+const credentialTextExtensions = new Set([
+  ".cjs",
+  ".cts",
+  ".html",
+  ".js",
+  ".json",
+  ".jsx",
+  ".md",
+  ".mjs",
+  ".mts",
+  ".sh",
+  ".ts",
+  ".tsx",
+  ".txt",
+  ".yaml",
+  ".yml",
+]);
+const credentialContentPatterns = [
+  {
+    category: "GitHub token",
+    pattern:
+      /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/u,
+  },
+  {
+    category: "private key",
+    pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----/u,
+  },
+  {
+    category: "literal npm auth token",
+    pattern: /(?:^|\/\/[^\s]*):_authToken\s*=\s*(?!\$\{)[^\s"'#]+/u,
+  },
+  {
+    category: "literal NODE_AUTH_TOKEN",
+    pattern: /\bNODE_AUTH_TOKEN\s*[:=]\s*(?!\$\{|\$\{\{)[A-Za-z0-9_-]{12,}/u,
+  },
+];
+
+const requiredIgnorePatterns = [
+  "node_modules/",
+  "/dist/",
+  "*.tsbuildinfo",
+  "/storybook-static/",
+  "/coverage/",
+  "/test-results/",
+  "/*.tgz",
+  "/*.log",
+  ".env",
+  ".env.*",
+  "*.key",
+  "*.pem",
+  ".DS_Store",
+  "/graphify-out/cache/",
+  "/graphify-out/.graphify_build_state.json",
+  "/graphify-out/.graphify_partition_cache.json",
+  "/graphify-out/.graphify_labels.pending.json",
+];
+const forbiddenIgnorePatterns = new Set([
+  "/graphify-out/",
+  "graphify-out/",
+  "docs/",
+  "src/",
+  "docs/screenshots/",
+]);
+
+/**
+ * Validates the root Git ignore policy for required hygiene and intentional assets.
+ *
+ * @remarks
+ * Required patterns protect dependencies, build outputs, caches, temporary
+ * files, and credentials from version control. Broad exclusions that would
+ * hide source, documentation, or intentional generated assets are rejected.
+ *
+ * @param source - Root `.gitignore` contents.
+ * @returns Actionable ignore-policy findings.
+ */
+export function validateIgnorePolicy(source) {
+  const entries = new Set(
+    source
+      .split(/\r?\n/u)
+      .map((line) => line.trim())
+      .filter((line) => line !== "" && !line.startsWith("#")),
+  );
+  if (entries.size === 0) {
+    return ["Root .gitignore must declare repository hygiene patterns."];
+  }
+  const findings = [];
+  for (const pattern of requiredIgnorePatterns) {
+    if (!entries.has(pattern)) {
+      findings.push(
+        `Root .gitignore must retain required hygiene pattern: ${pattern}`,
+      );
+    }
+  }
+  for (const pattern of entries) {
+    if (forbiddenIgnorePatterns.has(pattern)) {
+      findings.push(
+        `Root .gitignore must not apply broad exclusion that hides intentional assets: ${pattern}`,
+      );
+    }
+  }
+  return findings;
+}
+
+/**
+ * Validates the package identity, GitHub Packages policy, and publication metadata.
+ *
+ * @remarks
+ * Checks only package-manifest publishing configuration, deliberately allowing
+ * documentation and audit commands to mention other registries.
+ *
+ * @param packageJson - Parsed package manifest.
+ * @returns Actionable metadata and registry findings.
+ */
+function validatePackageManifest(packageJson) {
+  const findings = [];
+  if (packageJson.name !== packageName) {
+    findings.push("Package name must use the verified GitHub owner scope.");
+  }
+  if (packageJson.private === true) {
+    findings.push(
+      "The package must be publishable from the verified GitHub repository.",
+    );
+  }
+  if (
+    typeof packageJson.description !== "string" ||
+    packageJson.description.trim() === ""
+  ) {
+    findings.push("Package description must be a non-empty string.");
+  }
+  const hasKeywords =
+    Array.isArray(packageJson.keywords) &&
+    packageJson.keywords.length > 0 &&
+    packageJson.keywords.every(
+      (keyword) => typeof keyword === "string" && keyword.trim() !== "",
+    );
+  if (!hasKeywords) {
+    findings.push("Package keywords must be a non-empty list of strings.");
+  }
+  if (packageJson.homepage !== packageHomepage) {
+    findings.push(
+      "Package homepage must link to the verified Nex UI documentation site.",
+    );
+  }
+  if (
+    packageJson.repository?.type !== "git" ||
+    packageJson.repository?.url !== packageRepository
+  ) {
+    findings.push(
+      "Package repository must link to the verified Nex UI repository.",
+    );
+  }
+  if (packageJson.bugs?.url !== packageBugsUrl) {
+    findings.push("Package bugs URL must link to the verified Nex UI issues.");
+  }
+  if (
+    packageJson.author?.name !== packageAuthorName ||
+    packageJson.author?.url !== packageAuthorUrl
+  ) {
+    findings.push("Package author must identify the verified Nex UI owner.");
+  }
+  if (packageJson.license !== packageLicense) {
+    findings.push(
+      "Package license must remain UNLICENSED until the owner chooses one.",
+    );
+  }
+  if (packageJson.publishConfig?.registry !== packageRegistry) {
+    findings.push("Package registry must be GitHub Packages.");
+  }
+  if (packageJson.publishConfig?.access !== "public") {
+    findings.push("Package publishConfig must declare public access.");
+  }
+  if (referencesNpmRegistry(packageJson.publishConfig)) {
+    findings.push(
+      "Conflicting npmjs.com publishing configuration is not allowed.",
+    );
+  }
+  return findings;
+}
+
+/**
+ * Reports whether publish configuration targets the npm registry host.
+ *
+ * @param configuration - Package publish configuration value to inspect.
+ * @returns Whether any configuration key or string value uses the npm host.
+ */
+function referencesNpmRegistry(configuration) {
+  if (typeof configuration !== "object" || configuration === null) return false;
+  return Object.entries(configuration).some(([name, value]) =>
+    [name, typeof value === "string" ? value : ""].some(usesNpmRegistryHost),
+  );
+}
+
+/**
+ * Compares resolved hostname labels instead of substring-matching a URL.
+ *
+ * @param text - Publish configuration key or string value to inspect.
+ * @returns Whether the text resolves to the npm registry host.
+ */
+function usesNpmRegistryHost(text) {
+  for (const candidate of [text, `https://${text}`]) {
+    let hostname;
+    try {
+      hostname = new URL(candidate, "https://registry.invalid").hostname;
+    } catch {
+      continue;
+    }
+    const labelSuffix = hostname.split(".").slice(-2).join(".");
+    if (labelSuffix === npmRegistryDomain) return true;
+  }
+  return false;
+}
+
+/**
+ * Reads documented direct-dependency rows from the dependency registry.
+ *
+ * @remarks
+ * Only four-column rows with backticked package and version cells are treated
+ * as registry entries; prose and header rows are ignored.
+ *
+ * @param source - Complete dependency registry Markdown source.
+ *
+ * @returns A map from package name to its documented version and boundary data.
+ */
+function readDependencyRegistryEntries(source) {
+  const entries = new Map();
+  const rowPattern =
+    /^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/u;
+  for (const line of source.split(/\r?\n/u)) {
+    const match = line.match(rowPattern);
+    if (match === null) continue;
+    const [, name, version, responsibility, boundary] = match;
+    entries.set(name, {
+      version: version.trim(),
+      responsibility: responsibility.trim(),
+      boundary: boundary.trim(),
+    });
+  }
+  return entries;
+}
+
+/**
+ * Validates that every direct package dependency is documented accurately.
+ *
+ * @remarks
+ * The registry is the architectural record of third-party responsibility,
+ * license, and import isolation; missing, stale, or mismatched rows hide
+ * dependency ownership from review.
+ *
+ * @param packageJson - Parsed package manifest.
+ *
+ * @param registrySource - Complete dependency registry Markdown source.
+ *
+ * @returns Human-readable findings for registry omissions or stale entries.
+ */
+export function validateDependencyRegistry(packageJson, registrySource) {
+  const findings = [];
+  const entries = readDependencyRegistryEntries(registrySource);
+  const declaredDependencies = new Map();
+  for (const section of [
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+    "optionalDependencies",
+  ]) {
+    const dependencies = packageJson[section];
+    if (dependencies === undefined || dependencies === null) continue;
+    if (typeof dependencies !== "object" || Array.isArray(dependencies)) {
+      continue;
+    }
+    for (const [name, version] of Object.entries(dependencies)) {
+      if (typeof version !== "string") continue;
+      const versions = declaredDependencies.get(name) ?? new Set();
+      versions.add(version);
+      declaredDependencies.set(name, versions);
+    }
+  }
+  for (const [name, versions] of declaredDependencies) {
+    const entry = entries.get(name);
+    if (entry === undefined) {
+      findings.push(
+        `Dependency ${name} must be documented in docs/engineering/DEPENDENCY_REGISTRY.md.`,
+      );
+      continue;
+    }
+    const documentedVersion = entry.version;
+    const matchesVersion = [...versions].some((version) => {
+      const normalized = version.replace(/^[~^]/u, "");
+      return documentedVersion === version || documentedVersion === normalized;
+    });
+    if (!matchesVersion) {
+      findings.push(
+        `Dependency registry version for ${name} must match package.json (${[...versions].join(", ")}).`,
+      );
+    }
+    if (entry.responsibility.length === 0 || entry.boundary.length === 0) {
+      findings.push(
+        `Dependency registry entry for ${name} must document responsibility and license/import boundary.`,
+      );
+    }
+  }
+  for (const name of entries.keys()) {
+    if (!declaredDependencies.has(name)) {
+      findings.push(
+        `Dependency registry lists ${name}, which is not a direct package.json dependency.`,
+      );
+    }
+  }
+  return findings;
+}
 
 /**
  * Validates mandatory Nex UI governance docs, agent instructions, and skills.
@@ -66,12 +393,15 @@ const skillMetadataPattern = /^---\s*\n([\s\S]*?)\n---/;
  */
 export async function inspectGovernance(rootDirectory) {
   const findings = [];
-  const entries = await findGovernanceFiles(rootDirectory, rootDirectory);
+  const entries = await findProjectEntries(rootDirectory, rootDirectory);
   const agentEntries = entries.filter(({ path }) =>
     /(^|[/\\])agents\.md$/i.test(path),
   );
   const skillFiles = entries
     .filter(({ path, generated }) => !generated && path.endsWith("SKILL.md"))
+    .map(({ path }) => path);
+  const customAgentFiles = entries
+    .filter(({ path, generated }) => !generated && path.endsWith(".agent.md"))
     .map(({ path }) => path);
   let config;
   try {
@@ -108,6 +438,12 @@ export async function inspectGovernance(rootDirectory) {
       ? config.specialized
       : {};
   const requiredBoundaries = new Set(["."]);
+  /**
+   * Checks whether a registry path is a safe, non-root relative directory.
+   *
+   * @param path - Registry path to validate.
+   * @returns Whether the path is a safe relative directory.
+   */
   const isValidBoundary = (path) =>
     typeof path === "string" &&
     path !== "." &&
@@ -173,6 +509,21 @@ export async function inspectGovernance(rootDirectory) {
     }
   }
 
+  const implementationTemplatePath = "docs/implementation-plan/TEMPLATE.md";
+  if (await fileExists(join(rootDirectory, implementationTemplatePath))) {
+    const implementationTemplate = await readFile(
+      join(rootDirectory, implementationTemplatePath),
+      "utf8",
+    );
+    for (const marker of requiredWorkflowTemplateMarkers) {
+      if (!implementationTemplate.includes(marker)) {
+        findings.push(
+          `${implementationTemplatePath} is missing required workflow marker: ${marker}.`,
+        );
+      }
+    }
+  }
+
   for (const boundary of requiredBoundaries) {
     const requiredFile = join(boundary, "AGENTS.md");
     if (!(await fileExists(join(rootDirectory, requiredFile)))) {
@@ -203,6 +554,7 @@ export async function inspectGovernance(rootDirectory) {
       .filter((entry) => !entry.generated)
       .map((entry) => entry.path),
     ...skillFiles,
+    ...customAgentFiles,
   ]) {
     const source = await readFile(fileName, "utf8");
     const lineCount =
@@ -233,12 +585,17 @@ export async function inspectGovernance(rootDirectory) {
         continue;
       }
       if (!cleanTarget) continue;
-      const candidates = cleanTarget.startsWith(".")
-        ? [resolve(dirname(fileName), cleanTarget)]
-        : [
-            resolve(rootDirectory, cleanTarget),
-            resolve(dirname(fileName), cleanTarget),
-          ];
+      let referenceBases;
+      if (cleanTarget.startsWith(".github/")) {
+        referenceBases = [rootDirectory];
+      } else if (cleanTarget.startsWith(".")) {
+        referenceBases = [dirname(fileName)];
+      } else {
+        referenceBases = [rootDirectory, dirname(fileName)];
+      }
+      const candidates = referenceBases.map((base) =>
+        resolve(base, cleanTarget),
+      );
       const valid = await Promise.all(candidates.map(fileExists));
       if (!valid.some(Boolean)) {
         findings.push(
@@ -253,6 +610,18 @@ export async function inspectGovernance(rootDirectory) {
   for (const fileName of skillFiles) {
     const source = await readFile(fileName, "utf8");
     const relativeFileName = relative(rootDirectory, fileName);
+    const skillPath = relativeFileName.split(sep);
+    if (
+      skillPath.length !== 4 ||
+      skillPath[0] !== ".github" ||
+      skillPath[1] !== "skills" ||
+      skillPath[3] !== "SKILL.md"
+    ) {
+      findings.push(
+        `${relativeFileName}: skills must be under .github/skills.`,
+      );
+      continue;
+    }
     const metadata = source.match(skillMetadataPattern)?.[1];
     const name = metadata?.match(/^name:\s*([^\r\n]+)$/m)?.[1]?.trim();
     const description = metadata
@@ -266,7 +635,7 @@ export async function inspectGovernance(rootDirectory) {
       continue;
     }
 
-    if (name !== relativeFileName.split("/").at(-2)) {
+    if (name !== skillPath[2]) {
       findings.push(`${relativeFileName} name must match its directory.`);
     }
 
@@ -281,8 +650,8 @@ export async function inspectGovernance(rootDirectory) {
     const catalogEntry = `./${name}/SKILL.md`;
 
     for (const catalogPath of [
-      "skills/README.md",
-      "skills/SKILL_ACTIVATION.md",
+      ".github/skills/README.md",
+      ".github/skills/SKILL_ACTIVATION.md",
     ]) {
       const catalog = await readFile(
         join(rootDirectory, catalogPath),
@@ -299,6 +668,15 @@ export async function inspectGovernance(rootDirectory) {
     findings.push("At least one operational skill is required.");
   }
 
+  findings.push(
+    ...(await validateAgentSystem(
+      rootDirectory,
+      config.agentSystem,
+      entries,
+      skillNames,
+    )),
+  );
+
   const rootAgentPath = join(rootDirectory, "AGENTS.md");
   const rootAgent = await readFile(rootAgentPath, "utf8").catch(() => "");
 
@@ -314,28 +692,26 @@ export async function inspectGovernance(rootDirectory) {
   const packageJsonPath = join(rootDirectory, "package.json");
   const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8"));
 
-  if (packageJson.name !== packageName) {
-    findings.push("Package name must use the verified GitHub owner scope.");
-  }
-  if (packageJson.private === true) {
-    findings.push(
-      "The package must be publishable from the verified GitHub repository.",
-    );
-  }
-  if (packageJson.repository?.url !== packageRepository) {
-    findings.push(
-      "Package repository must link to the verified Nex UI repository.",
-    );
-  }
-  if (packageJson.publishConfig?.registry !== packageRegistry) {
-    findings.push("Package registry must be GitHub Packages.");
-  }
+  findings.push(...validatePackageManifest(packageJson));
+  const dependencyRegistry = await readFile(
+    join(rootDirectory, "docs/engineering/DEPENDENCY_REGISTRY.md"),
+    "utf8",
+  ).catch(() => "");
+  findings.push(...validateDependencyRegistry(packageJson, dependencyRegistry));
+  findings.push(...(await inspectCredentialHygiene(entries, rootDirectory)));
+
+  const rootIgnore = await readFile(
+    join(rootDirectory, ".gitignore"),
+    "utf8",
+  ).catch(() => "");
+  findings.push(...validateIgnorePolicy(rootIgnore));
 
   if (Object.hasOwn(packageJson.scripts ?? {}, "publish")) {
     findings.push("Automatic package publication is not authorized.");
   }
 
   const qualityCommand = packageJson.scripts?.quality ?? "";
+  const qualitySteps = qualityCommand.split("&&").map((step) => step.trim());
 
   for (const mandatoryCheck of [
     "check:source-comments",
@@ -344,22 +720,386 @@ export async function inspectGovernance(rootDirectory) {
     "lint:styles",
     "check:theme",
     "lint:architecture",
-    "test",
-    "test:e2e",
+    "test:coverage",
     "docs:check",
     "format:check",
     "build",
     "package:verify",
     "verify:consumer",
   ]) {
-    if (!qualityCommand.includes(mandatoryCheck)) {
+    if (!qualitySteps.includes(`pnpm ${mandatoryCheck}`)) {
       findings.push(`Canonical quality command omits ${mandatoryCheck}.`);
+    }
+  }
+  if (
+    /(?:^|\s)(?:test:e2e|e2e|integration|browser|playwright|cypress|puppeteer|selenium)(?:$|\s)/i.test(
+      qualityCommand,
+    )
+  ) {
+    findings.push(
+      "Canonical quality command must remain unit-only and omit E2E, integration, browser, and visual automation.",
+    );
+  }
+
+  const prohibitedDependencies = [
+    "@axe-core/playwright",
+    "@playwright/test",
+    "playwright",
+    "playwright-core",
+    "cypress",
+    "puppeteer",
+    "selenium",
+  ];
+  for (const section of [
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+  ]) {
+    const dependencies = packageJson[section] ?? {};
+    for (const dependency of Object.keys(dependencies)) {
+      if (
+        prohibitedDependencies.some((name) =>
+          dependency.toLowerCase().includes(name),
+        )
+      ) {
+        findings.push(
+          `Unit-only policy forbids testing dependency ${dependency}.`,
+        );
+      }
+    }
+  }
+
+  for (const scriptName of Object.keys(packageJson.scripts ?? {})) {
+    if (/(?:^|:)e2e(?:$|:)|integration|browser|visual/i.test(scriptName)) {
+      findings.push(`Unit-only policy forbids testing script ${scriptName}.`);
+    }
+  }
+
+  for (const { path, generated } of entries) {
+    const relativePath = relative(rootDirectory, path).replaceAll(sep, "/");
+    const isTestingArtifact =
+      relativePath === "test-results" || relativePath === "playwright-report";
+    if (generated && !isTestingArtifact) continue;
+    if (
+      /^(?:playwright|cypress|wdio)\.config\./.test(relativePath) ||
+      /^(?:e2e|integration|cypress)(?:\/|$)/i.test(relativePath) ||
+      /(?:^|\/)(?:__e2e__|__integration__|integration-tests)(?:\/|$)/i.test(
+        relativePath,
+      ) ||
+      /(?:^|\/)(?:tests?|__tests__)\/(?:e2e|integration)(?:\/|$)/i.test(
+        relativePath,
+      ) ||
+      /(?:^|\/)[^/]+\.(?:e2e|integration)\.(?:test|spec)\.[cm]?[jt]sx?$/i.test(
+        relativePath,
+      ) ||
+      isTestingArtifact
+    ) {
+      findings.push(
+        `Unit-only policy forbids testing-exclusive infrastructure: ${relativePath}.`,
+      );
     }
   }
 
   return findings;
 }
 
+/**
+ * Validates custom-agent discovery, frontmatter, capabilities, and skill ownership.
+ *
+ * @param rootDirectory - Package root used to resolve registered paths.
+ * @param agentSystem - Agent-system registry from `agents.config.json`.
+ * @param entries - Discovered governance files and their generated status.
+ * @param skillNames - Skill identifiers validated from their canonical files.
+ * @returns Actionable findings for missing, orphaned, or invalid agent profiles.
+ */
+async function validateAgentSystem(
+  rootDirectory,
+  agentSystem,
+  entries,
+  skillNames,
+) {
+  const findings = [];
+  if (!agentSystem || typeof agentSystem !== "object") {
+    return ["agents.config.json must define an agentSystem registry."];
+  }
+
+  const {
+    agentsDirectory,
+    skillsDirectory,
+    inventory,
+    maxDefinitionLines,
+    requiredSections,
+    allowedTools,
+    readOnlyAgents,
+    agents,
+    capabilities,
+  } = agentSystem;
+
+  if (agentsDirectory !== ".github/agents") {
+    findings.push("agentSystem.agentsDirectory must use .github/agents.");
+  }
+  if (agentSystem.harness !== "vscode-copilot") {
+    findings.push(
+      "agentSystem.harness must identify vscode-copilot discovery.",
+    );
+  }
+  if (skillsDirectory !== ".github/skills") {
+    findings.push("agentSystem.skillsDirectory must use .github/skills.");
+  }
+  const resolvedInventory =
+    typeof inventory === "string" ? resolve(rootDirectory, inventory) : "";
+  const inventoryRelativePath =
+    resolvedInventory === "" ? "" : relative(rootDirectory, resolvedInventory);
+  const inventoryPathIsSafe =
+    typeof inventory === "string" &&
+    !isAbsolute(inventory) &&
+    inventoryRelativePath !== ".." &&
+    !inventoryRelativePath.startsWith(`..${sep}`);
+  if (!inventoryPathIsSafe || !(await fileExists(resolvedInventory))) {
+    findings.push(
+      "agentSystem.inventory must reference an existing ecosystem inventory.",
+    );
+  }
+  if (
+    !Number.isInteger(maxDefinitionLines) ||
+    maxDefinitionLines <= 0 ||
+    maxDefinitionLines > 200
+  ) {
+    findings.push("agentSystem.maxDefinitionLines must be between 1 and 200.");
+  }
+  if (!Array.isArray(requiredSections) || requiredSections.length === 0) {
+    findings.push(
+      "agentSystem.requiredSections must list required profile sections.",
+    );
+  }
+  if (
+    !Array.isArray(allowedTools) ||
+    allowedTools.length === 0 ||
+    allowedTools.some((tool) => typeof tool !== "string" || tool.trim() === "")
+  ) {
+    findings.push("agentSystem.allowedTools must list supported tool names.");
+  }
+  if (!Array.isArray(agents) || agents.length === 0) {
+    findings.push("agentSystem.agents must list registered profile names.");
+  }
+  if (
+    !Array.isArray(readOnlyAgents) ||
+    readOnlyAgents.some((name) => typeof name !== "string")
+  ) {
+    findings.push(
+      "agentSystem.readOnlyAgents must list read-only profile names.",
+    );
+  }
+  if (!Array.isArray(capabilities) || capabilities.length === 0) {
+    findings.push(
+      "agentSystem.capabilities must assign implemented capabilities to owners.",
+    );
+  }
+
+  const agentNames = Array.isArray(agents) ? agents : [];
+  const registeredNames = new Set();
+  for (const name of agentNames) {
+    if (typeof name !== "string" || !/^[a-z0-9-]+$/.test(name)) {
+      findings.push(`Invalid agentSystem agent name: ${String(name)}.`);
+    } else if (registeredNames.has(name)) {
+      findings.push(`Agent ${name} is registered more than once.`);
+    } else {
+      registeredNames.add(name);
+    }
+  }
+  for (const name of Array.isArray(readOnlyAgents) ? readOnlyAgents : []) {
+    if (!registeredNames.has(name)) {
+      findings.push(`Read-only agent ${String(name)} is not registered.`);
+    }
+  }
+
+  const capabilityIds = new Set();
+  const capabilityOwners = new Set();
+  for (const capability of Array.isArray(capabilities) ? capabilities : []) {
+    if (!capability || typeof capability !== "object") {
+      findings.push("Every agent capability must be an object.");
+      continue;
+    }
+    const { id, owner, status } = capability;
+    if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) {
+      findings.push("Every agent capability must have a kebab-case id.");
+    } else if (capabilityIds.has(id)) {
+      findings.push(`Capability ${id} is registered more than once.`);
+    } else {
+      capabilityIds.add(id);
+    }
+    if (!registeredNames.has(owner)) {
+      findings.push(`Capability ${String(id)} has no registered agent owner.`);
+    } else {
+      capabilityOwners.add(owner);
+    }
+    if (status !== "implemented" && status !== "planned") {
+      findings.push(`Capability ${String(id)} must be implemented or planned.`);
+    }
+  }
+  for (const name of registeredNames) {
+    if (!capabilityOwners.has(name)) {
+      findings.push(`Agent ${name} has no owned capability.`);
+    }
+  }
+
+  const agentFiles = entries
+    .filter(
+      ({ path, generated }) =>
+        !generated &&
+        relative(rootDirectory, path).startsWith(".github/agents/") &&
+        path.endsWith(".agent.md"),
+    )
+    .map(({ path }) => path);
+  const misplacedAgentFiles = entries
+    .filter(
+      ({ path, generated }) =>
+        !generated &&
+        path.endsWith(".agent.md") &&
+        !relative(rootDirectory, path).startsWith(".github/agents/"),
+    )
+    .map(({ path }) => relative(rootDirectory, path));
+  for (const relativePath of misplacedAgentFiles) {
+    findings.push(`${relativePath} must be stored under .github/agents/.`);
+  }
+  const discoveredNames = new Set();
+  const displayNames = new Set();
+
+  for (const fileName of agentFiles) {
+    const relativePath = relative(rootDirectory, fileName);
+    const profileName = relativePath
+      .slice(`${agentsDirectory}/`.length)
+      .replace(/\.agent\.md$/, "");
+
+    if (!registeredNames.has(profileName)) {
+      findings.push(`${relativePath} is not registered in agentSystem.agents.`);
+    }
+    discoveredNames.add(profileName);
+
+    const source = await readFile(fileName, "utf8");
+    const lineCount =
+      source === ""
+        ? 0
+        : source.split(/\r\n|\n|\r/).length -
+          (/\r\n$|[\r\n]$/.test(source) ? 1 : 0);
+    if (
+      Number.isInteger(maxDefinitionLines) &&
+      lineCount > maxDefinitionLines
+    ) {
+      findings.push(
+        `${relativePath} exceeds the ${maxDefinitionLines}-line agent definition limit.`,
+      );
+    }
+
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    if (frontmatter === null) {
+      findings.push(`${relativePath} is missing YAML frontmatter.`);
+      continue;
+    }
+
+    let metadata;
+    try {
+      metadata = parseYaml(frontmatter[1]);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      findings.push(`${relativePath} has invalid YAML frontmatter: ${detail}`);
+      continue;
+    }
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+      findings.push(`${relativePath} frontmatter must be a YAML mapping.`);
+      continue;
+    }
+
+    if (typeof metadata.name !== "string" || metadata.name.trim() === "") {
+      findings.push(`${relativePath} must declare a non-empty agent name.`);
+    } else if (displayNames.has(metadata.name)) {
+      findings.push(`Agent display name "${metadata.name}" is duplicated.`);
+    } else {
+      displayNames.add(metadata.name);
+    }
+    if (
+      typeof metadata.description !== "string" ||
+      metadata.description.trim() === ""
+    ) {
+      findings.push(
+        `${relativePath} must declare a non-empty agent description.`,
+      );
+    }
+    if (metadata.target !== "github-copilot") {
+      findings.push(`${relativePath} must target github-copilot.`);
+    }
+    if (
+      !Array.isArray(metadata.tools) ||
+      metadata.tools.length === 0 ||
+      metadata.tools.some(
+        (tool) => !Array.isArray(allowedTools) || !allowedTools.includes(tool),
+      )
+    ) {
+      findings.push(
+        `${relativePath} must use tools from agentSystem.allowedTools.`,
+      );
+    }
+    if (
+      readOnlyAgents?.includes(profileName) &&
+      (!Array.isArray(metadata.tools) ||
+        metadata.tools.length !== 2 ||
+        !metadata.tools.includes("read") ||
+        !metadata.tools.includes("search"))
+    ) {
+      findings.push(
+        `${relativePath} is read-only and may use only read and search tools.`,
+      );
+    }
+    if (
+      !Array.isArray(metadata.skills) ||
+      metadata.skills.length === 0 ||
+      metadata.skills.some((skill) => !skillNames.has(skill))
+    ) {
+      findings.push(`${relativePath} must reference existing skills.`);
+    }
+    for (const section of Array.isArray(requiredSections)
+      ? requiredSections
+      : []) {
+      if (typeof section === "string" && !source.includes(section)) {
+        findings.push(`${relativePath} is missing ${section}.`);
+      }
+    }
+  }
+
+  for (const name of registeredNames) {
+    if (!discoveredNames.has(name)) {
+      findings.push(`Registered agent ${name} has no .agent.md definition.`);
+    }
+  }
+
+  if (inventoryPathIsSafe && (await fileExists(resolvedInventory))) {
+    const inventoryContent = await readFile(resolvedInventory, "utf8");
+    for (const name of registeredNames) {
+      if (!inventoryContent.includes(name)) {
+        findings.push(`Agent ecosystem inventory omits ${name}.`);
+      }
+    }
+    for (const capability of Array.isArray(capabilities) ? capabilities : []) {
+      if (
+        typeof capability?.id === "string" &&
+        !inventoryContent.includes(capability.id)
+      ) {
+        findings.push(
+          `Agent ecosystem inventory omits capability ${capability.id}.`,
+        );
+      }
+    }
+  }
+
+  return findings;
+}
+
+/**
+ * Extracts local Markdown references from project instruction text.
+ *
+ * @param source - Markdown or instruction text to inspect.
+ * @returns Referenced Markdown paths, excluding external URLs and anchors.
+ */
 function instructionReferences(source) {
   const references = [];
   for (const match of source.matchAll(
@@ -374,11 +1114,15 @@ function instructionReferences(source) {
   return references;
 }
 
-async function findGovernanceFiles(
-  directory,
-  rootDirectory,
-  generated = false,
-) {
+/**
+ * Recursively inventories project paths for governance and test-policy checks.
+ *
+ * @param directory - Directory whose entries are inspected.
+ * @param rootDirectory - Repository root used to identify generated paths.
+ * @param generated - Whether an ancestor is generated output.
+ * @returns Sorted project paths with their generated status.
+ */
+async function findProjectEntries(directory, rootDirectory, generated = false) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nestedFiles = await Promise.all(
     entries
@@ -391,17 +1135,11 @@ async function findGovernanceFiles(
           generated ||
           generatedDirectories.has(entry.name) ||
           generatedDirectories.has(relative(rootDirectory, path));
-        return findGovernanceFiles(path, rootDirectory, isGenerated);
+        return findProjectEntries(path, rootDirectory, isGenerated);
       }),
   );
   const localFiles = entries
-    .filter(
-      (entry) =>
-        entry.isFile() &&
-        (/^agents\.md$/i.test(entry.name) ||
-          entry.name === "SKILL.md" ||
-          entry.name === "package.json"),
-    )
+    .filter((entry) => entry.isFile() || entry.isDirectory())
     .map((entry) => ({ path: join(directory, entry.name), generated }));
 
   return [...localFiles, ...nestedFiles.flat()].sort((a, b) =>
@@ -409,6 +1147,12 @@ async function findGovernanceFiles(
   );
 }
 
+/**
+ * Checks whether a file can be read, treating missing paths as absent.
+ *
+ * @param fileName - Candidate file path.
+ * @returns Whether the path is a readable file.
+ */
 async function fileExists(fileName) {
   try {
     await readFile(fileName);
@@ -426,6 +1170,12 @@ async function fileExists(fileName) {
   }
 }
 
+/**
+ * Checks whether a directory can be enumerated.
+ *
+ * @param path - Candidate directory path.
+ * @returns Whether the directory exists.
+ */
 async function directoryExists(path) {
   try {
     await readdir(path);
@@ -436,6 +1186,88 @@ async function directoryExists(path) {
   }
 }
 
+/**
+ * Detects credential-shaped paths and committed secret content in project files.
+ *
+ * @remarks
+ * Generated directories and dependencies are excluded. Documented environment
+ * placeholders such as `${GH_PACKAGES_READ_TOKEN}` and GitHub Actions secret
+ * expressions are allowed; literal token assignments are rejected.
+ *
+ * @param entries - Project entries returned by the repository inventory.
+ * @param rootDirectory - Repository root used for relative findings.
+ * @returns Credential-hygiene findings with path and line context.
+ */
+export async function inspectCredentialHygiene(entries, rootDirectory) {
+  const findings = [];
+
+  for (const { path, generated } of entries) {
+    if (generated) continue;
+    const relativePath = relative(rootDirectory, path).split(sep).join("/");
+    const baseName = relativePath.split("/").at(-1) ?? "";
+    if (isCredentialFileName(baseName)) {
+      findings.push(
+        `${relativePath}: credential-bearing file is prohibited; keep secrets outside version control.`,
+      );
+    }
+    if (!isCredentialTextFile(relativePath, baseName)) continue;
+    let source;
+    try {
+      source = await readFile(path, "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT" || error.code === "EISDIR") continue;
+      throw error;
+    }
+    const lines = source.split(/\r?\n/u);
+    for (let index = 0; index < lines.length; index += 1) {
+      const line = lines[index] ?? "";
+      const match = credentialContentPatterns.find(({ pattern }) =>
+        pattern.test(line),
+      );
+      if (match !== undefined) {
+        findings.push(
+          `${relativePath}:${index + 1}: possible committed ${match.category}; use environment variables or secret placeholders.`,
+        );
+        break;
+      }
+    }
+  }
+
+  return findings;
+}
+
+/**
+ * Determines whether a filename is a prohibited credential-bearing file.
+ *
+ * @param baseName - File basename without directories.
+ * @returns Whether the file path itself must be rejected.
+ */
+function isCredentialFileName(baseName) {
+  if (baseName === ".env") return true;
+  if (/\.(?:pem|key|p12|pfx|p8|crt|cer)$/iu.test(baseName)) return true;
+  return /^id_(?:rsa|ed25519|ecdsa)$/iu.test(baseName);
+}
+
+/**
+ * Determines whether a file should be scanned for embedded credential strings.
+ *
+ * @param relativePath - Repository-relative path.
+ * @param baseName - File basename.
+ * @returns Whether the file is a credential-text candidate.
+ */
+function isCredentialTextFile(relativePath, baseName) {
+  if (baseName === ".npmrc") return true;
+  if (baseName === ".env" || baseName.startsWith(".env.")) return true;
+  return credentialTextExtensions.has(
+    relativePath.slice(relativePath.lastIndexOf(".")),
+  );
+}
+
+/**
+ * Runs governance validation for the current package directory.
+ *
+ * @returns Zero when governance is complete, otherwise one.
+ */
 async function runCheck() {
   const rootDirectory = process.cwd();
   const findings = await inspectGovernance(rootDirectory);

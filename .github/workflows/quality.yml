@@ -12,6 +12,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 12.18.0
@@ -20,14 +22,10 @@ jobs:
           node-version: 24.18.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Validate implementation records and commit range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '0000000000000000000000000000000000000000' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: pnpm lint:commits -- "$BASE_SHA" "$HEAD_SHA"
       - run: pnpm audit --registry=https://registry.npmjs.org
-      - run: pnpm exec playwright install chromium
       - run: pnpm quality
-      - name: Upload Playwright results on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-results
-          path: test-results/
-          if-no-files-found: ignore
-          retention-days: 7
