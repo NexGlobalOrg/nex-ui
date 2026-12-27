@@ -107,6 +107,17 @@ tree, and FlowGraph does not serialize them. Independent read-only review
 branches inside one run are safe. Runtime state is written under
 `.flowgraph/state/`, which is ignored and never committed.
 
+## Workspace orchestration
+
+The same FlowGraph workflows also run from the `nex-workspace` directory for
+one, several, or all repositories. Canonical workspace definitions live in
+`nex-workspace/.flowgraph`, with a sanitized versioned copy in the organization
+staging at `nex-workspace/organization/workflows/workspace/`. Each repository
+keeps its own branch, commits, pull request, review, CI, merge, and post-merge
+governance, so a workspace run never combines repositories in one branch,
+commit, pull request, or merge. Workspace paths are named in prose only; this
+repository links no path outside `nex-ui`.
+
 ## Known limitations
 
 FlowGraph 2.0.1 discovers only project-local definitions (no global workflow

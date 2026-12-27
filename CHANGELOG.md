@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- [IMP-0115 — Workspace FlowGraph orchestration](docs/implementation-plan/0115-workspace-flowgraph-orchestration.md): In progress: document that the same FlowGraph workflows also run from the nex-workspace directory for one, several, or all repositories, with canonical workspace definitions in nex-workspace/.flowgraph, a sanitized versioned copy in the organization staging, and unchanged per-repository branch, commit, pull request, review, CI, merge, and post-merge governance.
+
 ### Changed
 
 - [IMP-0114 — FlowGraph development lifecycle certification](docs/implementation-plan/0114-flowgraph-lifecycle-certification.md): COMPLETED: the `feature-delivery` workflow delivered IMP-0112, IMP-0113, and IMP-0114 through quality gates (78 files, 463 tests), parallel reviews, pull request #33, independent PR review, required CI checks, human merge approval, squash merge `9e60e37`, and verified post-merge workflows; failure probes confirmed that a defective delivery cannot reach merge.
