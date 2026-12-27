@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0103 — Automated GitHub Packages publication](docs/implementation-plan/0103-automated-github-packages-publication.md): In progress: move quality gates to deterministic ubuntu runners, verify the published package version in an isolated consumer after publication, and record the first verified GitHub Packages release.
+
+### Changed
+
 - [IMP-0099 — GitHub squash merge and commit traceability](docs/implementation-plan/0099-github-squash-merge-traceability.md): COMPLETED: squash commits now use the pull request title and body, pull request messages are validated before merge, GitHub multi-commit squash sections, both generated GitHub footer layouts, and several implementation references are supported, and every reference must exist, be changed by the same commit, and publish an Unreleased changelog entry.
 
 ### Fixed
