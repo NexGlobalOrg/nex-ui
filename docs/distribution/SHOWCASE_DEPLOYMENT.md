@@ -108,3 +108,21 @@ URL access, reloads, internal navigation, both themes, and branding images.
 `pnpm quality` remains the mandatory comprehensive gate. Deployment success is
 only reported after the public site has been verified following an authorized
 merge and push.
+
+## Artifact verification
+
+`pnpm verify:showcase` validates the built artifact before upload and runs
+inside `pnpm quality` right after `pnpm build:showcase`. It fails when
+`index.html`, `404.html`, `.nojekyll`, `assets/`, or `branding/` are missing,
+when `404.html` is not an exact copy of `index.html`, when any referenced
+asset is absent, when a reference does not use the `/nex-ui/` base path, or
+when the JavaScript or CSS bundle is missing.
+
+## Validation
+
+Run `pnpm build:showcase` and `pnpm verify:showcase`, then confirm the
+Deploy Showcase run succeeds and open the deployed URL. Root, direct component
+routes, refresh on nested routes, search, theme switching, and mobile
+navigation are verified in a browser; deep links still answer with the 404
+fallback status before the client router renders, which is the documented
+GitHub Pages static-host limitation.
