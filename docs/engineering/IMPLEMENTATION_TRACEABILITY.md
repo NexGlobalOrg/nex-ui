@@ -52,6 +52,11 @@ necessary URLs. Types are `feat`, `fix`, `refactor`, `perf`, `docs`, `test`,
 `build`, `ci`, `chore`, `style`, and `revert`. Scope is required and should
 name the affected architecture area; do not maintain a closed scope enum.
 
+GitHub appends a pull request number suffix to squash subjects, so a subject
+that fits the 72-character header limit before the ` (#N)` suffix is accepted;
+the pull request message itself is still validated without that suffix before
+merge.
+
 Every ordinary implementation commit ends with
 `Implementation: IMP-####`. Use `Related-Implementation:` for another
 repository's identifier. Breaking changes follow Conventional Commits and

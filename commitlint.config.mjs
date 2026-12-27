@@ -12,8 +12,17 @@ const commitTypes = [
   "revert",
 ];
 
+/**
+ * Matches a GitHub-generated squash subject whose Conventional header fits the
+ * line limit before GitHub appends its pull request number suffix.
+ */
+const generatedSquashSubject = /^.{1,72} \(#\d+\)$/u;
+
 export default {
   extends: ["@commitlint/config-conventional"],
+  ignores: [
+    (message) => generatedSquashSubject.test(message.split(/\r?\n/u)[0] ?? ""),
+  ],
   rules: {
     "type-enum": [2, "always", commitTypes],
     "type-case": [2, "always", "lower-case"],

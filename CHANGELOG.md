@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- [IMP-0110 — GitHub squash subject suffix allowance](docs/implementation-plan/0110-github-squash-subject-suffix.md): COMPLETED: accept the generated ` (#N)` GitHub squash subject suffix when the underlying Conventional header fits the 72-character limit, unblocking ranges that contain commit `6c26b1e`.
+
 ### Changed
 
 - [IMP-0109 — Final engineering and release readiness audit](docs/implementation-plan/0109-final-engineering-and-release-readiness-audit.md): COMPLETED: audited governance, skills, workflows and remote results on main; `pnpm quality` passes with 440 tests and 94.84% statement coverage, and the pending release chain remains open.
