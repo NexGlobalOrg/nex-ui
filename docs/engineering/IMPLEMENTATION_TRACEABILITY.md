@@ -112,7 +112,13 @@ on `main` valid under the ordinary rules; the commit itself was not rewritten.
 
 Automated dependency updates, release operations, merge commits, and reverts
 must use narrowly defined message forms; none may be a generic enforcement
-bypass. Release Please release-PR commits use the exact
+bypass. Dependabot commits use `build(deps): Bump <package>` or
+`build(deps-dev): Bump <package>` and may change only dependency metadata and
+workflow files; `commitlint` ignores that exact subject shape and
+`isAutomatedDependencyMessage` plus `validateAutomatedDependencyCommit` enforce
+the file allowlist. The squash commit from the pull request still carries the
+Conventional subject, the descriptive body, and the `Implementation:` trailer
+with a record changed by the same pull request. Release Please release-PR commits use the exact
 `chore(release): release X.Y.Z` subject (optionally with a GitHub PR suffix),
 must update only `package.json` and `.release-please-manifest.json`, and must
 carry the same version in both files; the range validator checks that narrow

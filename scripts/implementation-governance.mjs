@@ -467,6 +467,83 @@ export function validateAutomatedReleaseCommit({
 }
 
 /**
+ * Matches the automated dependency subject produced by Dependabot.
+ *
+ * @remarks
+ * The narrow automated dependency policy accepts only this subject shape and
+ * constrains its changed files, so ordinary commits keep strict Commitlint
+ * validation.
+ */
+export const automatedDependencySubjectPattern =
+  /^build\(deps(?:-dev)?\): (?:Bump|bump) \S/u;
+
+/**
+ * Dependency metadata files an automated dependency commit may change.
+ */
+const automatedDependencyFiles = new Set([
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  ".github/dependabot.yml",
+]);
+
+/**
+ * Workflow file pattern an automated dependency commit may change.
+ */
+const automatedWorkflowPathPattern = /^\.github\/workflows\/[^/]+\.ya?ml$/u;
+
+/**
+ * Reports whether a commit message uses the automated dependency subject.
+ *
+ * @param message - Complete commit message text.
+ * @returns Whether the subject matches the documented dependency shape.
+ */
+export function isAutomatedDependencyMessage(message) {
+  const subject = (message.split(/\r?\n/u)[0] ?? "").trim();
+  return automatedDependencySubjectPattern.test(subject);
+}
+
+/**
+ * Validates the narrow automated dependency update commit policy.
+ *
+ * @remarks
+ * Dependabot commits keep Conventional Commit type and scope but cannot carry
+ * implementation trailers, so the policy accepts only their exact subject
+ * shape and only dependency metadata or workflow changes; everything else
+ * remains a normal governed commit.
+ *
+ * @param options - Commit message and the paths the commit changed.
+ * @param options.message - Complete commit message text.
+ * @param options.changedPaths - Repository-relative paths changed by the commit.
+ * @returns Actionable findings for automated dependency commits.
+ */
+export function validateAutomatedDependencyCommit({ message, changedPaths }) {
+  const findings = [];
+  const subject = (message.split(/\r?\n/u)[0] ?? "").trim();
+  if (!automatedDependencySubjectPattern.test(subject)) {
+    findings.push(
+      "Automated dependency commit subject must use build(deps): Bump <package>.",
+    );
+  }
+  if (changedPaths.length === 0) {
+    findings.push(
+      "Automated dependency commit must change dependency metadata.",
+    );
+  }
+  for (const changedPath of changedPaths) {
+    const isAllowed =
+      automatedDependencyFiles.has(changedPath) ||
+      automatedWorkflowPathPattern.test(changedPath);
+    if (!isAllowed) {
+      findings.push(
+        `Automated dependency commit cannot change ${changedPath}.`,
+      );
+    }
+  }
+  return findings;
+}
+
+/**
  * Validates one commit's implementation references and staged record updates.
  *
  * @remarks
@@ -1002,6 +1079,14 @@ export async function validateCommitRange(base, head) {
       });
       findings.push(
         ...releaseFindings.map(
+          (finding) => `${commit.slice(0, 12)}: ${finding}`,
+        ),
+      );
+      continue;
+    }
+    if (isAutomatedDependencyMessage(message)) {
+      findings.push(
+        ...validateAutomatedDependencyCommit({ changedPaths, message }).map(
           (finding) => `${commit.slice(0, 12)}: ${finding}`,
         ),
       );

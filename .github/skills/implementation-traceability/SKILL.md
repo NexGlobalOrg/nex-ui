@@ -32,7 +32,10 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
    `Implementation: IMP-####`. Commit completed, coherent units atomically as
    each feature, fix, or documentation change finishes; never batch unrelated
    work. Use qualified related-record trailers only for actual cross-repository
-   changes.
+   changes. Dependabot commits use the documented `build(deps): Bump <package>`
+   shape over dependency metadata and workflow files only; pull requests still
+   need a record change and the `Implementation:` trailer in the pull request
+   body before merge.
 7. Plan the squash message before opening a pull request: the pull request
    title is the Conventional Commit header and its body becomes the squash
    body, so it must end with one `Implementation: IMP-####` trailer per

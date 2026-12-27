@@ -12,8 +12,22 @@ const commitTypes = [
   "revert",
 ];
 
+/**
+ * Matches the automated dependency subject format produced by Dependabot.
+ *
+ * @remarks
+ * Only the automated dependency policy validator may rely on this shape; it
+ * also constrains the changed files and is documented in the dependency
+ * registry.
+ */
+const automatedDependencySubject = /^build\(deps(?:-dev)?\): (?:Bump|bump) \S/u;
+
 export default {
   extends: ["@commitlint/config-conventional"],
+  ignores: [
+    (message) =>
+      automatedDependencySubject.test(message.split(/\r?\n/u)[0] ?? ""),
+  ],
   rules: {
     "type-enum": [2, "always", commitTypes],
     "type-case": [2, "always", "lower-case"],

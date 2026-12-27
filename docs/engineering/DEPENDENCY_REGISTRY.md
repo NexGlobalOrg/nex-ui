@@ -56,3 +56,44 @@ transitive bundler at a version that includes the published security fixes.
 After updating PostCSS, parse5, Rollup, Vite, and its React plugin, the full
 `pnpm audit --registry=https://registry.npmjs.org` check reported no known
 vulnerabilities and `pnpm quality` passed.
+
+## Automated dependency updates
+
+`.github/dependabot.yml` runs weekly npm and GitHub Actions updates with
+Conventional `build(deps)` and `build(deps-dev)` subjects, groups minor and
+patch updates, and keeps major updates as individual pull requests for review.
+Dependabot cannot author implementation records, so its commits use a narrow
+automated dependency policy: only subjects matching
+`build(deps): Bump <package>` over `package.json`, `pnpm-lock.yaml`,
+`pnpm-workspace.yaml`, `.github/dependabot.yml`, or `.github/workflows/*.yml`
+are accepted, and Commitlint ignores exactly that subject shape. Every other
+commit keeps strict Commitlint, trailer, and record rules.
+
+Canonical acceptance workflow for one dependency pull request:
+
+1. Read the update notes and decide whether the change is compatible; do not
+   accept a major upgrade without a migration assessment.
+2. Run `pnpm install`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and
+   `pnpm quality` locally and confirm affected behaviour.
+3. Append a dated progress line to the dependency implementation record and add
+   the Conventional `Implementation: IMP-####` trailer plus a descriptive body
+   to the pull request (the pull request title stays the Conventional commit
+   subject).
+4. Confirm every required check passes before squash merging; never enable
+   auto-merge.
+
+Deferred upgrades are recorded in the implementation record with their
+technical reason instead of being merged.
+
+## Deferred upgrades
+
+| Pull request | Update                                         | Decision                                                                                             |
+| ------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| #1           | `actions/checkout` 4 → 7                       | Deferred: major action upgrade needs workflow migration review of the pinned SHA and step behaviour. |
+| #2           | `pnpm/action-setup` 4 → 6                      | Deferred: major action upgrade needs setup and cache validation.                                     |
+| #3           | `actions/setup-node` 4 → 7                     | Deferred: major action upgrade needs Node runtime and cache changes validated.                       |
+| #11          | `github/codeql-action` 3 → 4                   | Deferred: major CodeQL action upgrade requires analysis configuration review.                        |
+| #4           | `react`, `react-dom`, `@types/react`           | Deferred: major React runtime upgrade is a breaking migration for the component package.             |
+| #8           | `eslint` 9 → 10                                | Deferred: major linter upgrade requires flat-config and plugin compatibility work.                   |
+| #6           | `@testing-library/user-event` 14.6.1 → 14.6.15 | Accepted: patch update; validate with the full pipeline after the governance change lands.           |
+| #13          | `stylelint` 18.2.0 → 18.3.0                    | Accepted: minor update; validate with the full pipeline after the governance change lands.           |

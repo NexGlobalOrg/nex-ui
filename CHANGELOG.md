@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0104 — Automated dependency update governance](docs/implementation-plan/0104-automated-dependency-update-governance.md): In progress: configure Conventional grouped Dependabot updates and accept only the narrow automated dependency commit shape over dependency metadata and workflow files, keeping full Commitlint and traceability rules for every other commit.
+
+### Changed
+
 - [IMP-0103 — Automated GitHub Packages publication](docs/implementation-plan/0103-automated-github-packages-publication.md): In progress: move quality gates to deterministic ubuntu runners, verify the published package version in an isolated consumer after publication, and record the first verified GitHub Packages release.
 
 ### Changed

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   changelogEntryIds,
+  isAutomatedDependencyMessage,
+  validateAutomatedDependencyCommit,
   createImplementationDraft,
   getAutomatedReleaseVersion,
   implementationReferences,
@@ -609,5 +611,62 @@ describe("GitHub squash merge traceability", () => {
       ].join("\n"),
     );
     expect([...ids]).toEqual(["IMP-0001"]);
+  });
+});
+
+describe("automated dependency commit policy", () => {
+  it("accepts only the Dependabot subject over dependency metadata files", () => {
+    const message = "build(deps): Bump actions/checkout from 4 to 7";
+
+    expect(isAutomatedDependencyMessage(message)).toBe(true);
+    expect(
+      isAutomatedDependencyMessage(
+        "build(deps-dev): Bump stylelint from 18 to 19",
+      ),
+    ).toBe(true);
+    expect(isAutomatedDependencyMessage("build(ci): update the runner")).toBe(
+      false,
+    );
+    expect(isAutomatedDependencyMessage("build(deps): tidy the file")).toBe(
+      false,
+    );
+    expect(
+      validateAutomatedDependencyCommit({
+        changedPaths: [".github/workflows/quality.yml", "package.json"],
+        message,
+      }),
+    ).toEqual([]);
+    expect(
+      validateAutomatedDependencyCommit({
+        changedPaths: ["package.json", "pnpm-lock.yaml"],
+        message: "build(deps-dev): Bump stylelint from 18.2.0 to 18.3.0",
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects unrelated paths, empty changes, and other subjects", () => {
+    const findings = validateAutomatedDependencyCommit({
+      changedPaths: ["src/index.ts", "package.json"],
+      message: "build(deps): tidy the files",
+    }).join("\n");
+
+    expect(findings).toContain(
+      "Automated dependency commit subject must use build(deps): Bump <package>.",
+    );
+    expect(findings).toContain(
+      "Automated dependency commit cannot change src/index.ts.",
+    );
+    expect(
+      validateAutomatedDependencyCommit({
+        changedPaths: [],
+        message: "build(deps): Bump react from 18.3.1 to 18.4.0",
+      }).join("\n"),
+    ).toContain("must change dependency metadata");
+    expect(
+      validateAutomatedDependencyCommit({
+        changedPaths: ["docs/engineering/DEPENDENCY_REGISTRY.md"],
+        message: "build(deps): Bump react from 18.3.1 to 18.4.0",
+      }).join("\n"),
+    ).toContain("cannot change docs/engineering/DEPENDENCY_REGISTRY.md.");
   });
 });
