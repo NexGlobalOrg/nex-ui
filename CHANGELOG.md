@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0105 — GitHub Actions modernization](docs/implementation-plan/0105-github-actions-modernization.md): In progress: upgrade actions to Node 24-ready majors pinned to commit SHAs, standardize timeouts, concurrency, and least-privilege permissions, and validate workflow policy inside `pnpm lint`.
+
+### Changed
+
 - [IMP-0103 — Automated GitHub Packages publication](docs/implementation-plan/0103-automated-github-packages-publication.md): In progress: move quality gates to deterministic ubuntu runners, verify the published package version in an isolated consumer after publication, and record the first verified GitHub Packages release.
 
 ### Changed
