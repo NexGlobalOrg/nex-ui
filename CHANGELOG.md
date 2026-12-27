@@ -4,6 +4,10 @@
 
 ### Changed
 
+- [IMP-0109 — Final engineering and release readiness audit](docs/implementation-plan/0109-final-engineering-and-release-readiness-audit.md): COMPLETED: audited governance, skills, workflows and remote results on main; `pnpm quality` passes with 440 tests and 94.84% statement coverage, and the pending release chain remains open.
+
+### Changed
+
 - [IMP-0108 — Canonical lint consolidation](docs/implementation-plan/0108-canonical-lint-consolidation.md): In progress: run every static validation—governance, workflow policy, source comments, Stylelint, theme tokens, architecture, documentation and design—inside `pnpm lint`, and teach the validators to resolve nested scripts.
 
 ### Changed
