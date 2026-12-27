@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { describe, expect, it, vi } from "vitest";
 
 import {
   changelogEntryIds,
@@ -239,6 +243,61 @@ describe("automated release commit policy", () => {
         manifestVersion: "0.2.0",
       }).join("\n"),
     ).toContain("cannot change docs/other.md");
+  });
+});
+
+describe("release pull request message policy", () => {
+  it("accepts a narrow automated release pull request without an implementation trailer", async () => {
+    const documents = new Map(validSnapshot());
+    documents.set("package.json", JSON.stringify({ version: "0.2.0" }));
+    documents.set(
+      ".release-please-manifest.json",
+      JSON.stringify({ ".": "0.2.0" }),
+    );
+    const directory = mkdtempSync(join(tmpdir(), "nex-ui-release-pr-"));
+    const messagePath = join(directory, "message.txt");
+    writeFileSync(
+      messagePath,
+      "chore(release): release 0.2.0\n\nRelease notes for the demo package.\n",
+      "utf8",
+    );
+    vi.resetModules();
+    vi.doMock("node:child_process", () => ({
+      execFileSync: (command, args) => {
+        if (command === "pnpm") return "";
+        if (args[0] === "ls-tree")
+          return [
+            ...documents.keys(),
+            "package.json",
+            ".release-please-manifest.json",
+          ]
+            .map((path) => `${path}\0`)
+            .join("");
+        if (args[0] === "show") {
+          const path = String(args[1]).slice(String(args[1]).indexOf(":") + 1);
+          return documents.get(path);
+        }
+        if (args[0] === "merge-base") return "base-commit\n";
+        if (args[0] === "diff")
+          return "package.json\n.release-please-manifest.json\n";
+        if (args[0] === "interpret-trailers") return "";
+        throw new Error(`Unexpected command: ${args.join(" ")}`);
+      },
+      spawnSync: () => ({ status: 0, stderr: "", stdout: "" }),
+    }));
+    try {
+      const module = await import("./implementation-governance.mjs");
+      const findings = await module.validatePullRequest({
+        base: "base",
+        head: "head",
+        messagePath,
+      });
+      expect(findings).toEqual([]);
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+      vi.doUnmock("node:child_process");
+      vi.resetModules();
+    }
   });
 });
 
