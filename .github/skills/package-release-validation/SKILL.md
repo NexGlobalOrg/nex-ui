@@ -34,7 +34,12 @@ readiness, or NexSignVault dependency/vendor decisions.
    frozen install, commit-range and implementation governance, complete
    `pnpm quality`, build, strict `pnpm package:verify`, and
    `pnpm verify:consumer`. A failed gate stops publication; do not use manual
-   publishing to bypass the pipeline.
+   publishing to bypass the pipeline. A publish exit code is not proof: the job
+   then installs the exact published version from GitHub Packages in an
+   isolated consumer (`pnpm verify:consumer -- --registry <version>`), and a
+   release is reported complete only when the registry version, the `vX.Y.Z`
+   tag, and the GitHub Release agree. A published version is skipped and an
+   existing release is reconciled, so retrying a failed run is safe.
 6. Verify the packed artifact contains only compiled ESM, declarations, public
    CSS, theme-token files, `package.json`, `README.md`, and `LICENSE`, with
    accurate exports, metadata, documentation, and no tests, source maps,

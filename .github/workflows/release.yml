@@ -21,7 +21,7 @@ concurrency:
 jobs:
   quality:
     if: ${{ github.ref == 'refs/heads/main' }}
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -118,6 +118,10 @@ jobs:
           RELEASE_VERSION: ${{ needs.plan.outputs.version }}
           RELEASE_TAG: ${{ needs.plan.outputs.tag_name }}
         run: pnpm release:publish
+      - name: Verify published package in isolated consumer
+        env:
+          RELEASE_VERSION: ${{ needs.plan.outputs.version }}
+        run: pnpm verify:consumer -- --registry "$RELEASE_VERSION"
 
   finalize:
     needs: [plan, publish]

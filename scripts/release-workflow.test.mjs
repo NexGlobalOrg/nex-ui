@@ -321,6 +321,20 @@ describe("release orchestrator behavior", () => {
     expect(skippedCommand).not.toHaveBeenCalled();
   });
 
+  it("verifies the published package from the registry on deterministic runners", async () => {
+    const workflow = await readReleaseWorkflow();
+    const publishCommands = getJobCommands(workflow.jobs.publish);
+    const publishIndex = publishCommands.indexOf("pnpm release:publish");
+    const verifyIndex = publishCommands.indexOf(
+      'pnpm verify:consumer -- --registry "$RELEASE_VERSION"',
+    );
+
+    expect(verifyIndex).toBeGreaterThan(publishIndex);
+    for (const job of Object.values(workflow.jobs)) {
+      expect(job["runs-on"]).toBe("ubuntu-latest");
+    }
+  });
+
   it("creates release notes/tag only after publish and handles duplicate finalization", async () => {
     const manifest = {
       buildReleases: vi.fn().mockResolvedValue([
