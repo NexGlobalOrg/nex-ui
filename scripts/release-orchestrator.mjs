@@ -5,6 +5,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 import { Errors, GitHub, Manifest } from "release-please";
+import semver from "semver";
 
 const TARGET_BRANCH = "main";
 const CONFIG_FILE = "release-please-config.json";
@@ -79,6 +80,58 @@ export async function createReleaseManifest(
 }
 
 /**
+ * Resolves the accepted release baseline from the package and manifest pair.
+ *
+ * @param options - Versions read from the checked-out repository.
+ * @param options.packageVersion - Version declared in `package.json`.
+ * @param options.manifestVersion - Baseline declared in the release manifest.
+ * @returns The accepted baseline version.
+ * @throws {Error} When either version is not an exact SemVer or they differ.
+ */
+export function resolveReleaseBaseline({ packageVersion, manifestVersion }) {
+  const hasValidPackageVersion =
+    typeof packageVersion === "string" &&
+    semver.valid(packageVersion) === packageVersion;
+  if (!hasValidPackageVersion) {
+    throw new Error(
+      `package.json version must be an exact SemVer string: ${String(packageVersion)}.`,
+    );
+  }
+  if (manifestVersion !== packageVersion) {
+    throw new Error(
+      `Release baseline ${String(manifestVersion)} must equal package.json version ${packageVersion}.`,
+    );
+  }
+  return packageVersion;
+}
+
+/**
+ * Requires a proposed release version to be valid and above the baseline.
+ *
+ * @param version - Proposed release version.
+ * @param baseline - Accepted baseline version, or undefined when unknown.
+ * @returns The validated version.
+ * @throws {Error} When the version is invalid or would downgrade the baseline.
+ */
+export function assertReleaseAdvancesBaseline(version, baseline) {
+  const hasValidVersion =
+    typeof version === "string" && semver.valid(version) === version;
+  if (!hasValidVersion) {
+    throw new Error(
+      `Proposed release version must be an exact SemVer string: ${String(version)}.`,
+    );
+  }
+  const hasBaseline =
+    typeof baseline === "string" && semver.valid(baseline) === baseline;
+  if (hasBaseline && !semver.gt(version, baseline)) {
+    throw new Error(
+      `Proposed release version ${version} must be greater than the accepted baseline ${baseline}.`,
+    );
+  }
+  return version;
+}
+
+/**
  * Evaluates eligible releases or updates the Release Please release PR.
  *
  * @param manifest - Release Please manifest client.
@@ -91,6 +144,9 @@ export async function createReleaseManifest(
 export async function planRelease(manifest, options = {}) {
   const dryRun = options.dryRun === true;
   const output = options.output ?? writeActionOutput;
+  if (options.baseline !== undefined) {
+    output("baseline", options.baseline);
+  }
   const releases = await manifest.buildReleases();
   if (releases.length > 1) {
     throw new Error("Expected at most one pending release candidate.");
@@ -99,6 +155,7 @@ export async function planRelease(manifest, options = {}) {
   if (release !== undefined) {
     const version = release.tag.version.toString();
     const tagName = release.tag.toString();
+    assertReleaseAdvancesBaseline(version, options.baseline);
     output("has_release", "true");
     output("version", version);
     output("tag_name", tagName);
@@ -114,6 +171,9 @@ export async function planRelease(manifest, options = {}) {
   const pullRequest = pullRequests[0];
   if (pullRequest !== undefined) {
     const version = pullRequest.version?.toString();
+    if (version !== undefined) {
+      assertReleaseAdvancesBaseline(version, options.baseline);
+    }
     console.log(
       `${dryRun ? "Dry run release PR" : "Release PR"}: ${pullRequest.title.toString()}${version === undefined ? "" : ` (${version})`}`,
     );
@@ -131,13 +191,15 @@ export async function planRelease(manifest, options = {}) {
  * Verifies the checked-out package manifest matches the planned release.
  *
  * @param manifest - Parsed package manifest from the checked-out commit.
- * @param expected - Version and tag determined by the plan job.
+ * @param expected - Version, tag, and baseline determined by the plan job.
  * @param expected.version - Semantic version expected in package.json.
  * @param expected.tagName - Git tag expected for the version.
+ * @param expected.baseline - Accepted baseline the version must exceed.
  * @returns No value; throws when package identity or version does not match.
  * @throws {Error} When package name, version, or tag synchronization fails.
  */
-export function verifyReleaseVersion(manifest, { version, tagName }) {
+export function verifyReleaseVersion(manifest, { version, tagName, baseline }) {
+  assertReleaseAdvancesBaseline(version, baseline);
   const expectedTag = `v${version}`;
   if (manifest.name !== PACKAGE_NAME) {
     throw new Error(`Unexpected package name: ${String(manifest.name)}.`);
@@ -203,6 +265,7 @@ export async function isVersionPublished(version, options) {
  * @throws {Error} When registry lookup or publication fails.
  */
 export async function publishRelease(options) {
+  assertReleaseAdvancesBaseline(options.version, options.baseline);
   const token =
     options.token ?? process.env.NODE_AUTH_TOKEN ?? process.env.GITHUB_TOKEN;
   const isPublished = await isVersionPublished(options.version, {
@@ -255,6 +318,7 @@ export async function finalizeRelease(manifest, options = {}) {
       `Pending release tag ${tagName} does not match planned tag ${options.tagName}.`,
     );
   }
+  assertReleaseAdvancesBaseline(version, options.baseline);
   if (dryRun) {
     console.log(
       `Dry run: would create tag ${tagName} and GitHub Release with notes.`,
@@ -302,6 +366,23 @@ function runCommandSync(command, args) {
 }
 
 /**
+ * Reads the accepted release baseline from the checked-out repository files.
+ *
+ * @returns The validated accepted baseline version.
+ * @throws {Error} When package.json and the release manifest disagree.
+ */
+async function readReleaseBaseline() {
+  const [packageJson, manifest] = await Promise.all([
+    readFile(PACKAGE_JSON_PATH, "utf8").then((value) => JSON.parse(value)),
+    readFile(MANIFEST_FILE, "utf8").then((value) => JSON.parse(value)),
+  ]);
+  return resolveReleaseBaseline({
+    manifestVersion: manifest["."],
+    packageVersion: packageJson.version,
+  });
+}
+
+/**
  * Executes one release-pipeline command from environment configuration.
  *
  * @returns No value; throws on invalid command, missing configuration, or
@@ -316,6 +397,7 @@ async function runCli() {
   if (command === "verify-version") {
     const packageJson = JSON.parse(await readFile(PACKAGE_JSON_PATH, "utf8"));
     verifyReleaseVersion(packageJson, {
+      baseline: process.env.RELEASE_BASELINE,
       tagName: requireEnvironment("RELEASE_TAG"),
       version: requireEnvironment("RELEASE_VERSION"),
     });
@@ -334,7 +416,8 @@ async function runCli() {
       throw new Error("A GitHub token is required for release planning.");
     }
     const manifest = await createReleaseManifest(token);
-    await planRelease(manifest, { dryRun });
+    const baseline = await readReleaseBaseline();
+    await planRelease(manifest, { baseline, dryRun });
     return;
   }
 
@@ -342,8 +425,9 @@ async function runCli() {
     const version = requireEnvironment("RELEASE_VERSION");
     const tagName = requireEnvironment("RELEASE_TAG");
     const packageJson = JSON.parse(await readFile(PACKAGE_JSON_PATH, "utf8"));
-    verifyReleaseVersion(packageJson, { tagName, version });
-    await publishRelease({ version });
+    const baseline = process.env.RELEASE_BASELINE;
+    verifyReleaseVersion(packageJson, { baseline, tagName, version });
+    await publishRelease({ baseline, version });
     return;
   }
 
@@ -357,6 +441,7 @@ async function runCli() {
     }
     const manifest = await createReleaseManifest(token);
     await finalizeRelease(manifest, {
+      baseline: process.env.RELEASE_BASELINE,
       dryRun,
       tagName: process.env.RELEASE_TAG,
       version: process.env.RELEASE_VERSION,

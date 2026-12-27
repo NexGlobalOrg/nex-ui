@@ -30,6 +30,14 @@ readiness, or NexSignVault dependency/vendor decisions.
    Release Please using the committed manifest/config and protected-main release
    pull-request flow. Keep GitHub Release notes separate from the
    implementation-governed `CHANGELOG.md`.
+   `package.json` and `.release-please-manifest.json` must declare the same
+   version at or above the accepted baseline; `pnpm check:release` enforces this
+   contract, and the plan job passes the baseline to the publish and finalize
+   jobs so automation can never propose or publish a lower version. A version
+   already present in GitHub Packages is detected and skipped, never
+   republished; duplicate tags or releases are reconciled instead of created.
+   Documentation-only and development-only changes do not trigger a release
+   unless the documented policy explicitly requires one.
 5. Require all quality gates before any publication mutation: pinned setup,
    frozen install, commit-range and implementation governance, complete
    `pnpm quality`, build, strict `pnpm package:verify`, and

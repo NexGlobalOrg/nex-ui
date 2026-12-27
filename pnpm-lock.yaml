@@ -289,6 +289,9 @@ importers:
       release-please:
         specifier: 17.13.1
         version: 17.13.1(supports-color@7.2.0)
+      semver:
+        specifier: 7.8.6
+        version: 7.8.6
       stylelint:
         specifier: 18.2.0
         version: 18.2.0

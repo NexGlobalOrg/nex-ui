@@ -6,10 +6,12 @@ import { parse } from "yaml";
 
 import { getAutomatedReleaseVersion } from "./implementation-governance.mjs";
 import {
+  assertReleaseAdvancesBaseline,
   finalizeRelease,
   isVersionPublished,
   planRelease,
   publishRelease,
+  resolveReleaseBaseline,
   verifyReleaseVersion,
 } from "./release-orchestrator.mjs";
 
@@ -190,15 +192,15 @@ describe("release workflow pipeline", () => {
 });
 
 describe("release configuration and policy", () => {
-  it("keeps the verified 0.1.0 baseline and explicit Conventional Commit policy", async () => {
+  it("keeps the verified 0.13.0 baseline and explicit Conventional Commit policy", async () => {
     const manifest = await readJson(".release-please-manifest.json");
     const config = await readJson("release-please-config.json");
     const packageJson = await readJson("package.json");
     const root = config.packages["."];
 
-    expect(manifest).toEqual({ ".": "0.1.0" });
+    expect(manifest).toEqual({ ".": "0.13.0" });
     expect(config["bootstrap-sha"]).toBe(
-      "1f88e20e47448b3045dba7bf1aea18c3c9dca6ba",
+      "2f3473ddc6da39549faa34e1f1b76a29493c2bd4",
     );
     expect(root).toMatchObject({
       "include-component-in-tag": false,
@@ -361,6 +363,117 @@ describe("release orchestrator behavior", () => {
     for (const job of Object.values(workflow.jobs)) {
       expect(job["runs-on"]).toBe("ubuntu-latest");
     }
+  });
+
+  it("rejects invalid versions and proposals below the accepted baseline", async () => {
+    expect(
+      resolveReleaseBaseline({
+        manifestVersion: "0.13.0",
+        packageVersion: "0.13.0",
+      }),
+    ).toBe("0.13.0");
+    expect(() =>
+      resolveReleaseBaseline({
+        manifestVersion: "0.1.0",
+        packageVersion: "0.13.0",
+      }),
+    ).toThrow("must equal package.json version");
+    expect(() =>
+      resolveReleaseBaseline({
+        manifestVersion: "0.13",
+        packageVersion: "0.13",
+      }),
+    ).toThrow("must be an exact SemVer string");
+
+    expect(assertReleaseAdvancesBaseline("0.13.1", "0.13.0")).toBe("0.13.1");
+    expect(assertReleaseAdvancesBaseline("0.14.0-rc.1", "0.13.0")).toBe(
+      "0.14.0-rc.1",
+    );
+    expect(() => assertReleaseAdvancesBaseline("0.2.0", "0.13.0")).toThrow(
+      "must be greater than the accepted baseline 0.13.0",
+    );
+    expect(() => assertReleaseAdvancesBaseline("0.13.0", "0.13.0")).toThrow(
+      "must be greater than the accepted baseline",
+    );
+    expect(() => assertReleaseAdvancesBaseline("v0.13.1", "0.13.0")).toThrow(
+      "must be an exact SemVer string",
+    );
+
+    const downgradeManifest = {
+      buildReleases: vi.fn().mockResolvedValue([
+        {
+          notes: "Release notes",
+          tag: {
+            toString: () => "v0.2.0",
+            version: { toString: () => "0.2.0" },
+          },
+        },
+      ]),
+      buildPullRequests: vi.fn(),
+      createPullRequests: vi.fn(),
+    };
+    const output = vi.fn();
+    await expect(
+      planRelease(downgradeManifest, { baseline: "0.13.0", output }),
+    ).rejects.toThrow("must be greater than the accepted baseline 0.13.0");
+    expect(output).toHaveBeenCalledWith("baseline", "0.13.0");
+    expect(output).not.toHaveBeenCalledWith("has_release", "true");
+
+    const advanceManifest = {
+      buildReleases: vi.fn().mockResolvedValue([
+        {
+          notes: "Release notes",
+          tag: {
+            toString: () => "v0.13.1",
+            version: { toString: () => "0.13.1" },
+          },
+        },
+      ]),
+      buildPullRequests: vi.fn(),
+      createPullRequests: vi.fn(),
+    };
+    await expect(
+      planRelease(advanceManifest, { baseline: "0.13.0", output }),
+    ).resolves.toMatchObject({ tagName: "v0.13.1", version: "0.13.1" });
+
+    const releasePullRequestManifest = {
+      buildReleases: vi.fn().mockResolvedValue([]),
+      buildPullRequests: vi.fn().mockResolvedValue([
+        {
+          title: { toString: () => "chore(release): release 0.2.0" },
+          version: { toString: () => "0.2.0" },
+        },
+      ]),
+      createPullRequests: vi.fn(),
+    };
+    await expect(
+      planRelease(releasePullRequestManifest, { baseline: "0.13.0", output }),
+    ).rejects.toThrow("must be greater than the accepted baseline");
+
+    expect(() =>
+      verifyReleaseVersion(
+        { name: "@nexglobalorg/nex-ui", version: "0.13.1" },
+        { baseline: "0.13.0", tagName: "v0.13.1", version: "0.13.1" },
+      ),
+    ).not.toThrow();
+    expect(() =>
+      verifyReleaseVersion(
+        { name: "@nexglobalorg/nex-ui", version: "0.2.0" },
+        { baseline: "0.13.0", tagName: "v0.2.0", version: "0.2.0" },
+      ),
+    ).toThrow("must be greater than the accepted baseline");
+
+    const publishCommand = vi.fn();
+    await expect(
+      publishRelease({
+        baseline: "0.13.0",
+        fetchImpl: vi.fn(),
+        runCommand: publishCommand,
+        token: "token",
+        version: "0.2.0",
+      }),
+    ).rejects.toThrow("must be greater than the accepted baseline");
+    expect(publishCommand).not.toHaveBeenCalled();
   });
 
   it("creates release notes/tag only after publish and handles duplicate finalization", async () => {

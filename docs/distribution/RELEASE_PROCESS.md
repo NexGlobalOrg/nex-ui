@@ -29,17 +29,41 @@ these contracts.
 
 Release Please derives versions and release notes from Conventional Commits
 using `release-please-config.json` and `.release-please-manifest.json`. The
-verified baseline is `0.1.0` from bootstrap commit
-`1f88e20e47448b3045dba7bf1aea18c3c9dca6ba`; no Git tag, GitHub Release, or
-registry package could be confirmed before this baseline. `fix`, `perf`, and
-`revert` commits produce a patch release; `feat` produces a minor release;
-breaking commits produce a major release. `refactor`, `docs`, `test`, `build`,
-`ci`, `chore`, and `style` produce no release unless paired with a releasing or
-breaking change.
+accepted baseline is `0.13.0`, the version declared by `package.json`, with
+`bootstrap-sha` at `2f3473ddc6da39549faa34e1f1b76a29493c2bd4`, the commit that
+introduced it. Verified repository history: no Git tag, no GitHub Release, and
+no `@nexglobalorg/nex-ui` or legacy `@gabrielalmeidaflores/nex-ui` version is
+published to GitHub Packages, so the baseline comes from the declared package
+version rather than a published artefact. The earlier `0.1.0` manifest value was
+a stale bootstrap value that made the planner propose `0.2.0`, a downgrade.
+
+`package.json` and `.release-please-manifest.json` must always declare the same
+version; `pnpm check:release` enforces that along with valid SemVer strings, the
+Release Please configuration, and changelog headings. Release versions use
+Semantic Versioning with Conventional Commits types:
+
+- `fix`, `perf`, and `revert` produce a patch release.
+- `feat` produces a minor release.
+- A breaking change marker produces a major release.
+- `refactor`, `docs`, `test`, `build`, `ci`, `chore`, and `style` produce no
+  release unless paired with a releasing or breaking change; documentation-only
+  and development-only changes therefore ship inside the next releasing change.
+- Pre-release versions such as `0.14.0-rc.1` are valid SemVer, must still be
+  greater than the accepted baseline, and keep the `vX.Y.Z` tag format.
+- The first publication is the first planned version above the accepted
+  baseline. A version already present in GitHub Packages is never republished;
+  the publish step detects it and skips publication, and duplicate tags or
+  releases are reconciled instead of recreated.
+- The plan job passes the accepted baseline to the publish and finalize jobs.
+  A proposed version that is invalid or not greater than the baseline fails the
+  workflow before publication, so automation cannot downgrade the package.
+- Raising the accepted baseline in `scripts/check-release-metadata.mjs` is part
+  of accepting a higher released version.
 
 Release Please uses `skip-changelog: true`. Release notes live in the GitHub
 Release and release pull request; `CHANGELOG.md` remains the manual
-implementation-record changelog and is never rewritten by automation.
+implementation-record changelog and is never rewritten by automation. Its
+`## X.Y.Z` headings must stay valid SemVer at or below the package version.
 
 ## Release pull requests and protected main
 
