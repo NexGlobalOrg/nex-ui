@@ -24,11 +24,11 @@ Replace the substring scans that detected conflicting npm registry publish confi
 
 ## 2. Background and Context
 
-`scripts/check-governance.mjs` and `scripts/verify-package.mjs` reject publish configuration that targets the npm registry. Both matched the literal text `npmjs.org` inside `JSON.stringify(publishConfig)`, which CodeQL flags because a matching substring can appear anywhere in a URL.
+`scripts/governance/validate-repository-governance.mjs` and `scripts/package/validate-package-distribution.mjs` reject publish configuration that targets the npm registry. Both matched the literal text `npmjs.org` inside `JSON.stringify(publishConfig)`, which CodeQL flags because a matching substring can appear anywhere in a URL.
 
 ## 3. Problem Statement
 
-The CodeQL required check for the integration pull request failed with two new high severity alerts at `scripts/check-governance.mjs:252` and `scripts/verify-package.mjs:215`, blocking the merge without any actual npm publishing configuration being present.
+The CodeQL required check for the integration pull request failed with two new high severity alerts at `scripts/governance/validate-repository-governance.mjs:252` and `scripts/package/validate-package-distribution.mjs:215`, blocking the merge without any actual npm publishing configuration being present.
 
 ## 4. Motivation
 
@@ -84,7 +84,7 @@ One commit: `fix(scripts): match npm registry configuration by URL host`.
 
 ## 17. Affected Files and Modules
 
-`scripts/check-governance.mjs`, `scripts/verify-package.mjs`, `scripts/check-governance.test.mjs`, `scripts/verify-package.test.mjs`, `CHANGELOG.md`, this record.
+`scripts/governance/validate-repository-governance.mjs`, `scripts/package/validate-package-distribution.mjs`, `scripts/check-governance.test.mjs`, `scripts/verify-package.test.mjs`, `CHANGELOG.md`, this record.
 
 ## 18. Public API and Contract Changes
 
@@ -164,7 +164,7 @@ None.
 
 ## 37. Related Resources
 
-`scripts/check-governance.mjs`, `scripts/verify-package.mjs`, IMP-0064, IMP-0096.
+`scripts/governance/validate-repository-governance.mjs`, `scripts/package/validate-package-distribution.mjs`, IMP-0064, IMP-0096.
 
 ## 38. Final Outcome
 

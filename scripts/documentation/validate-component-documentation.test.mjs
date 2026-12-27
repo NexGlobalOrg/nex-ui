@@ -10,7 +10,7 @@ import {
   inspectComponentDocumentation,
   isCallbackProperty,
   readDefaultValue,
-} from "./check-component-documentation.mjs";
+} from "./validate-component-documentation.mjs";
 
 /**
  * Verifies component documentation coverage against the repository showcase.

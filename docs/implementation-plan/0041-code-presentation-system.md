@@ -207,7 +207,7 @@ aligned with public component contracts.
   border/background and inline code rules; it must be updated for the new
   header/body code surface.
 - `src/tokens/semantic.css` defines light/dark semantic color roles and is
-  validated by `src/scripts/check-theme-tokens.mjs`; no syntax tokens exist.
+  validated by `src/scripts/design/validate-theme-tokens.mjs`; no syntax tokens exist.
 - `docs/architecture/DEPENDENCY_RULES.md`, `docs/engineering/DEPENDENCY_REGISTRY.md`
   and `dependency-cruiser.cjs` currently allow third-party UI libraries only in
   `src/adapters/icon-adapter.tsx` and `src/adapters/floating-ui-adapter.tsx`.

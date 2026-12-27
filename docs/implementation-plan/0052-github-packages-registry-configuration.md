@@ -72,7 +72,7 @@ package contract.
   exports, React peer dependencies, dependencies, and CSS side-effect metadata.
 - Confirm no conflicting npmjs.com publishing configuration remains and avoid
   changing repository ownership or creating duplicate packages.
-- Extend `scripts/check-governance.mjs` and its tests to validate the complete
+- Extend `scripts/governance/validate-repository-governance.mjs` and its tests to validate the complete
   metadata/registry contract.
 - Update README and distribution documentation, leaving the existing release
   workflow unchanged and without implementing new release automation.
@@ -132,7 +132,7 @@ package contract.
   dependencies, but lacks homepage, author, license, and public access.
 - `.npmrc` maps `@gabrielalmeidaflores:registry` to GitHub Packages and sets
   `save-exact=true`; no token is present.
-- `scripts/check-governance.mjs` validates package name, publishability,
+- `scripts/governance/validate-repository-governance.mjs` validates package name, publishability,
   repository URL, registry URL, absence of a publish script, and quality steps,
   but not homepage, bugs, description, keywords, author, license, or public
   access.
@@ -151,7 +151,7 @@ package contract.
 ## 10. Impact Analysis
 
 - Package manifest metadata and publish configuration; no runtime code changes.
-- Governance validator `scripts/check-governance.mjs`, its tests, and README.
+- Governance validator `scripts/governance/validate-repository-governance.mjs`, its tests, and README.
 - Distribution documentation and possibly architecture/distribution notes.
 - No changes to exports, declarations, CSS, dependencies, lockfile, workflows,
   or consumer integration.
@@ -229,7 +229,7 @@ Existing verified package name, description, keywords, repository, bugs,
 exports, files allowlist, sideEffects, peerDependencies, dependencies, and
 scripts were preserved.
 
-Extended `scripts/check-governance.mjs` to validate the complete package
+Extended `scripts/governance/validate-repository-governance.mjs` to validate the complete package
 manifest contract: verified owner scope and repository, publishability,
 non-empty description/keywords, homepage/bugs/author metadata, unassigned
 license metadata, GitHub Packages registry, public access, and absence of
@@ -245,7 +245,7 @@ the existing lint contract while preserving its assertions.
 - `package.json` — package metadata and publish configuration.
 - `.npmrc` — confirmed scope registry; changed only if required to remove a
   conflicting configuration.
-- `scripts/check-governance.mjs` and `scripts/check-governance.test.mjs` —
+- `scripts/governance/validate-repository-governance.mjs` and `scripts/check-governance.test.mjs` —
   metadata/registry validation and tests.
 - `README.md`, `docs/distribution/RELEASE_PROCESS.md`,
   `docs/distribution/LOCAL_DEVELOPMENT.md`, and related distribution docs.

@@ -80,11 +80,11 @@ Base groups NU01–NU17 from IMP-0089, then NU18–NU24 in the delta section. Ex
 
 ## 16. Detailed Implementation
 
-See IMP-0089 delta section for exact NU18–NU24 files, commands, messages and CHANGELOG entry IDs. Blockers fixed: `tests/readme.test.ts` allows the verified Pages URL; `scripts/verify-package.mjs` expects the Pages homepage; `tests/padding-standards.test.ts` verifies the new flexible multi-select layout; prior plans formatted with Prettier.
+See IMP-0089 delta section for exact NU18–NU24 files, commands, messages and CHANGELOG entry IDs. Blockers fixed: `tests/readme.test.ts` allows the verified Pages URL; `scripts/package/validate-package-distribution.mjs` expects the Pages homepage; `tests/padding-standards.test.ts` verifies the new flexible multi-select layout; prior plans formatted with Prettier.
 
 ## 17. Affected Files and Modules
 
-`tests/readme.test.ts`; `scripts/verify-package.mjs`, `scripts/verify-package.test.mjs`; `tests/padding-standards.test.ts`; `docs/implementation-plan/0094-*.md`, `0095-*.md`; `docs/implementation-plan/0089-*.md` (delta); this record; `CHANGELOG.md`.
+`tests/readme.test.ts`; `scripts/package/validate-package-distribution.mjs`, `scripts/verify-package.test.mjs`; `tests/padding-standards.test.ts`; `docs/implementation-plan/0094-*.md`, `0095-*.md`; `docs/implementation-plan/0089-*.md` (delta); this record; `CHANGELOG.md`.
 
 ## 18. Public API and Contract Changes
 
@@ -164,7 +164,7 @@ Only validation blockers and recovery documentation were modified; no product fe
 
 ## 37. Related Resources
 
-IMP-0089 recovery base plan; NSV IMP-0092; IMP-0090–0095; `tests/readme.test.ts`, `scripts/verify-package.mjs`, `tests/padding-standards.test.ts`.
+IMP-0089 recovery base plan; NSV IMP-0092; IMP-0090–0095; `tests/readme.test.ts`, `scripts/package/validate-package-distribution.mjs`, `tests/padding-standards.test.ts`.
 
 ## 38. Final Outcome
 

@@ -7,7 +7,7 @@ import {
   validateDocumentationFiles,
   validateExportMap,
   validatePackageMetadata,
-} from "./verify-package.mjs";
+} from "./validate-package-distribution.mjs";
 
 const requiredPackedFiles = [
   "package/LICENSE",
@@ -48,7 +48,7 @@ describe("package tarball allowlist", () => {
       "package/dist/types/test/example.d.ts",
       "package/dist/source.ts",
       "package/.env",
-      "package/scripts/verify-package.mjs",
+      "package/scripts/package/validate-package-distribution.mjs",
       "package/docs/implementation-plan/0056-example.md",
     ]).join("\n");
 
@@ -69,7 +69,7 @@ describe("package tarball allowlist", () => {
       "Forbidden environment file in package tarball: package/.env",
     );
     expect(findings).toContain(
-      "Forbidden development artifact in package tarball: package/scripts/verify-package.mjs",
+      "Forbidden development artifact in package tarball: package/scripts/package/validate-package-distribution.mjs",
     );
     expect(findings).toContain(
       "Forbidden development artifact in package tarball: package/docs/implementation-plan/0056-example.md",

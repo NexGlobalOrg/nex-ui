@@ -102,8 +102,8 @@ Active Nex UI references requiring review after transfer:
   remain `@gabrielalmeidaflores/nex-ui`.
 - `package.json`: repository/homepage/bugs URLs use `GabrielAlmeidaFlores/nex-ui`;
   author URL `https://github.com/GabrielAlmeidaFlores` must remain personal.
-- `scripts/check-governance.mjs`, `scripts/verify-package.mjs`,
-  `scripts/release-orchestrator.mjs`: repository/homepage/bugs defaults and
+- `scripts/governance/validate-repository-governance.mjs`, `scripts/package/validate-package-distribution.mjs`,
+  `scripts/release/orchestrate-release.mjs`: repository/homepage/bugs defaults and
   tests reference the personal owner path; author URL is personal.
 - `docs/distribution/RELEASE_PROCESS.md` and `LOCAL_DEVELOPMENT.md`:
   repository/consumer links (`GabrielAlmeidaFlores/nex-ui`,
@@ -166,8 +166,8 @@ are unavailable. This record and changelog entry are the only Nex UI changes.
 ## 17. Affected Files and Modules
 
 Future affected: local Git remote; README.md; package.json;
-scripts/check-governance.mjs and tests; scripts/verify-package.mjs and tests;
-scripts/release-orchestrator.mjs and release tests; docs/distribution/*
+scripts/governance/validate-repository-governance.mjs and tests; scripts/package/validate-package-distribution.mjs and tests;
+scripts/release/orchestrate-release.mjs and release tests; docs/distribution/*
 references; possibly package release skill/examples where repository URLs are
 active. Historical implementation records are excluded from rewriting.
 

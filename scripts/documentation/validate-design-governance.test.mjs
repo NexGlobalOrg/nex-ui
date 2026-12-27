@@ -7,7 +7,7 @@ import {
   requiredDocumentationDesignSections,
   requiredVisualIdentitySections,
   runCheck,
-} from "./check-design-governance.mjs";
+} from "./validate-design-governance.mjs";
 
 /**
  * Builds a complete document map that satisfies every design governance rule.

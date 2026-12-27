@@ -131,9 +131,9 @@ the old namespace.
 - `.github/workflows/release.yml`: `setup-node` `scope:
 "@gabrielalmeidaflores"`; publish uses `GITHUB_TOKEN` and
   `pnpm release:publish`.
-- `scripts/release-orchestrator.mjs`: default repository personal,
+- `scripts/release/orchestrate-release.mjs`: default repository personal,
   `PACKAGE_NAME` personal, registry metadata URL personal-encoded.
-- `scripts/verify-package.mjs`, `scripts/check-governance.mjs`, README/package
+- `scripts/package/validate-package-distribution.mjs`, `scripts/governance/validate-repository-governance.mjs`, README/package
   tests: expected package name/repository URLs/scopes personal.
 - README/distribution docs: personal scope/auth install commands, badges,
   repository/consumer URLs, package examples.
@@ -209,8 +209,8 @@ because organization/package prerequisites are missing.
 ## 17. Affected Files and Modules
 
 Nex UI: `package.json`, `release-please-config.json`, `.release-please-manifest.json`,
-`.github/workflows/release.yml`, `scripts/release-orchestrator.mjs`,
-`scripts/verify-package.mjs`/tests, `scripts/check-governance.mjs`/tests,
+`.github/workflows/release.yml`, `scripts/release/orchestrate-release.mjs`,
+`scripts/package/validate-package-distribution.mjs`/tests, `scripts/governance/validate-repository-governance.mjs`/tests,
 `tests/readme.test.ts`, README/distribution docs, package release skill, and
 active showcase/package examples. NexSignVault: `frontend/package.json`,
 `frontend/pnpm-lock.yaml`, source/script imports, semantic-color Stylelint

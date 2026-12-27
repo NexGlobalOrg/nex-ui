@@ -175,7 +175,7 @@ named switch input.
 
 The change touches `src/components/inputs/switch.*`,
 `src/components/inputs/text-input.component.tsx`, `src/index.ts`,
-`src/showcase/stories.tsx`, `scripts/verify-consumer.mjs`, the Nex UI controls
+`src/showcase/stories.tsx`, `scripts/package/verify-isolated-package-consumer.mjs`, the Nex UI controls
 ESLint plugin and its tests, component/API/package documentation, agent
 instructions, and the NexSignVault motion and compliance audits.
 

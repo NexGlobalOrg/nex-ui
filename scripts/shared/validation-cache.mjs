@@ -37,7 +37,7 @@ const cacheDefinitions = {
     directory: false,
     extension: "eslintcache",
     patterns: [
-      "scripts/validation-cache.mjs",
+      "scripts/shared/validation-cache.mjs",
       "eslint.config.mjs",
       "package.json",
       "pnpm-lock.yaml",
@@ -55,7 +55,7 @@ const cacheDefinitions = {
     directory: false,
     extension: "stylelintcache",
     patterns: [
-      "scripts/validation-cache.mjs",
+      "scripts/shared/validation-cache.mjs",
       "stylelint.config.mjs",
       "package.json",
       "pnpm-lock.yaml",
@@ -67,7 +67,7 @@ const cacheDefinitions = {
     directory: false,
     extension: "prettiercache",
     patterns: [
-      "scripts/validation-cache.mjs",
+      "scripts/shared/validation-cache.mjs",
       ".prettierignore",
       "prettier.config.*",
       "package.json",
@@ -79,7 +79,7 @@ const cacheDefinitions = {
     directory: true,
     extension: "",
     patterns: [
-      "scripts/validation-cache.mjs",
+      "scripts/shared/validation-cache.mjs",
       "vitest.config.ts",
       "vite.config.ts",
       "tests/setup.ts",
@@ -188,7 +188,9 @@ export function resolveValidationCachePath(
 function runCli() {
   const cacheName = process.argv[2];
   if (cacheName === undefined || cacheName === "") {
-    console.error("Usage: node scripts/validation-cache.mjs <cache-name>");
+    console.error(
+      "Usage: node scripts/shared/validation-cache.mjs <cache-name>",
+    );
     process.exitCode = 1;
     return;
   }

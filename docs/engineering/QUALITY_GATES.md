@@ -5,12 +5,12 @@ Every change follows the [mandatory implementation workflow](./IMPLEMENTATION_WO
 ## Canonical commands
 
 - `pnpm lint` — governance validation plus full ESLint with the loaded custom plugin.
-- `pnpm lint:affected` — graph-backed affected lint via `scripts/affected-validation.mjs lint`.
+- `pnpm lint:affected` — graph-backed affected lint via `scripts/shared/affected-module-validation.mjs lint`.
 - `pnpm test` — full unit test suite with the module cache.
-- `pnpm test:affected` — affected unit tests via `scripts/affected-validation.mjs test`.
+- `pnpm test:affected` — affected unit tests via `scripts/shared/affected-module-validation.mjs test`.
 - `pnpm typecheck` — incremental strict TypeScript checking.
 - `pnpm quality` — comprehensive validation sequence below; mandatory before closure, merge, or release.
-- `pnpm quality:affected` — affected lint, typecheck, tests, and architecture via `scripts/affected-validation.mjs quality`.
+- `pnpm quality:affected` — affected lint, typecheck, tests, and architecture via `scripts/shared/affected-module-validation.mjs quality`.
 
 `pnpm validate:affected` and the `*:incremental` scripts remain compatibility helpers and reuse the same validation cache and affected script. Comprehensive `pnpm quality` is the canonical package validation sequence:
 

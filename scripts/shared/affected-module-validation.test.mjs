@@ -13,7 +13,7 @@ import {
   getRequestedMode,
   parseDependencyCruiserGraph,
   resolveBaseline,
-} from "./affected-validation.mjs";
+} from "./affected-module-validation.mjs";
 
 /**
  * Temporary git fixtures created by affected-validation tests.

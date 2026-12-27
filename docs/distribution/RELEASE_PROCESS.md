@@ -57,7 +57,7 @@ Semantic Versioning with Conventional Commits types:
 - The plan job passes the accepted baseline to the publish and finalize jobs.
   A proposed version that is invalid or not greater than the baseline fails the
   workflow before publication, so automation cannot downgrade the package.
-- Raising the accepted baseline in `scripts/check-release-metadata.mjs` is part
+- Raising the accepted baseline in `scripts/release/validate-release-metadata.mjs` is part
   of accepting a higher released version.
 
 Release Please uses `skip-changelog: true`. Release notes live in the GitHub

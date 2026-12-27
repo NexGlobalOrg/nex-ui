@@ -36,7 +36,7 @@ application-independent composition patterns. `docs/design/README.md` indexes
 design authority; `COMPOSITION_PATTERNS.md` holds reusable archetypes and
 composition rules; `RESPONSIVE_COMPONENTS.md` and `ASYNC_FEEDBACK.md` hold
 responsive and loading contracts; `.github/skills/accessibility-visual-quality`
-operationalizes them. `scripts/check-governance.mjs` validates required
+operationalizes them. `scripts/governance/validate-repository-governance.mjs` validates required
 documentation, instruction boundaries, skills, and testing policy.
 
 ## 3. Problem Statement
@@ -105,7 +105,7 @@ discoverable without pretending static analysis can judge visual quality.
 Inspected `docs/design/README.md`, `COMPOSITION_PATTERNS.md`,
 `RESPONSIVE_COMPONENTS.md`, `ASYNC_FEEDBACK.md`, `COMPONENT_INVENTORY.md`,
 `docs/design/DESIGN_TOKENS.md`, `.github/skills/accessibility-visual-quality`,
-`.github/skills/component-development`, `AGENTS.md`, `scripts/check-governance.mjs`,
+`.github/skills/component-development`, `AGENTS.md`, `scripts/governance/validate-repository-governance.mjs`,
 and `docs/engineering/QUALITY_GATES.md`. The composition patterns cover
 archetypes and state behavior but omit concrete quality requirements and
 explicit acceptable/unacceptable pairs, and no validator checks their presence.
@@ -114,7 +114,7 @@ explicit acceptable/unacceptable pairs, and no validator checks their presence.
 
 Affected: `docs/design/*`, `.github/skills/accessibility-visual-quality/SKILL.md`,
 `AGENTS.md`, `CHANGELOG.md`, `package.json`, a new
-`scripts/check-design-governance.mjs` with unit tests, and
+`scripts/documentation/validate-design-governance.mjs` with unit tests, and
 `docs/engineering/QUALITY_GATES.md`. No component source, public API, tokens,
 or theme behavior changes.
 
@@ -167,7 +167,7 @@ Replace this section with verified outcomes as work proceeds.
 - `.github/skills/accessibility-visual-quality/SKILL.md` — pattern inspection and
   self-review steps.
 - `AGENTS.md` — concise requirement and self-review pointer.
-- `scripts/check-design-governance.mjs` — design-governance validator.
+- `scripts/documentation/validate-design-governance.mjs` — design-governance validator.
 - `scripts/check-design-governance.test.mjs` — positive and negative tests.
 - `package.json` — `design:check` script and `docs:check` wiring.
 - `docs/engineering/QUALITY_GATES.md` — command documentation.

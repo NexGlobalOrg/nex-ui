@@ -4,7 +4,7 @@ import {
   acceptedReleaseBaseline,
   changelogVersionHeadings,
   validateReleaseMetadata,
-} from "./check-release-metadata.mjs";
+} from "./validate-release-metadata.mjs";
 
 /**
  * Builds consistent release metadata fixtures for one version.

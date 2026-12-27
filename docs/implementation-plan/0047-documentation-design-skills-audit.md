@@ -50,7 +50,7 @@ component UI is redesigned in this task.
 - Design governance currently has `docs/design/README.md`, `VISUAL_IDENTITY.md`,
   `COMPOSITION_PATTERNS.md`, `DESIGN_TOKENS.md`, responsive/motion/async docs, and
   `.github/skills/accessibility-visual-quality/SKILL.md`, validated by
-  `scripts/check-design-governance.mjs`.
+  `scripts/documentation/validate-design-governance.mjs`.
 - Documentation architecture now includes route-based docs (`routing.ts`,
   `showcase.tsx`), persistent sidebar/search/mobile drawer, contextual On this
   page outline (`on-this-page.tsx`), shared component template
@@ -59,7 +59,7 @@ component UI is redesigned in this task.
   (`api-property-table.tsx`), runtime search index
   (`documentation-search-index.ts`), shared section titles
   (`documentation-sections.ts`), and component coverage/reference freshness
-  validation (`scripts/check-component-documentation.mjs`).
+  validation (`scripts/documentation/validate-component-documentation.mjs`).
 - Existing skills cover general visual quality, component development, design
   tokens, and frontend architecture, but do not state a single mandatory
   documentation design standard or map documentation-specific measurable
@@ -118,10 +118,10 @@ record evidence and explicit limitations.
     `docs/design/README.md` canonical reference to point to the new document.
   - Keep every skill at or below 200 physical lines and preserve required skill
     sections and catalog links.
-- Extend `scripts/check-design-governance.mjs` to require the new documentation
+- Extend `scripts/documentation/validate-design-governance.mjs` to require the new documentation
   design document, its required headings/reference phrases, and required
   documentation-design references in the updated skills; update its tests.
-- Add `scripts/check-documentation-design.mjs` (wired into `pnpm design:check`)
+- Add `scripts/documentation/validate-documentation-design.mjs` (wired into `pnpm design:check`)
   that inspects actual showcase source/CSS/package config and fails on
   measurable documentation-design regressions:
   - route-based routing/resolution/selected-only component rendering;
@@ -210,9 +210,9 @@ record evidence and explicit limitations.
   `frontend-architecture` skills state the mandatory documentation design
   expectations and reference the canonical doc; `SKILL_ACTIVATION.md`,
   `README.md`, and `docs/design/README.md` reflect the update.
-- `scripts/check-design-governance.mjs` validates the new document and skill
+- `scripts/documentation/validate-design-governance.mjs` validates the new document and skill
   references; its tests pass including negative cases.
-- `scripts/check-documentation-design.mjs` exists, is wired into
+- `scripts/documentation/validate-documentation-design.mjs` exists, is wired into
   `pnpm design:check`, passes on the current repository, and has positive/
   negative tests covering route, navigation/outline, typography/spacing,
   separation, completeness, theme, responsive, alignment/padding, and
@@ -229,12 +229,12 @@ record evidence and explicit limitations.
 - `docs/design/README.md` indexes visual identity, composition patterns,
   inventory, tokens, brand/theme, responsive/audit, motion, async feedback; no
   documentation design standard exists.
-- `scripts/check-design-governance.mjs` checks canonical design docs, required
+- `scripts/documentation/validate-design-governance.mjs` checks canonical design docs, required
   sections, and phrase references for design index, visual identity, composition
   patterns, responsive components, async feedback, visual-quality skill, and
   root AGENTS. Its tests create a valid snapshot and mutate it for negative
   cases.
-- `scripts/check-governance.mjs` validates required documentation files, skill
+- `scripts/governance/validate-repository-governance.mjs` validates required documentation files, skill
   frontmatter/sections/limits, catalog activation, catalog references, and root
   agent policy.
 - Existing skills: `accessibility-visual-quality` (169 lines; general visual
@@ -259,9 +259,9 @@ Affected:
 - `.github/skills/design-system/SKILL.md`
 - `.github/skills/frontend-architecture/SKILL.md`
 - `.github/skills/SKILL_ACTIVATION.md`, `.github/skills/README.md`
-- `scripts/check-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
-- `scripts/check-documentation-design.mjs` (new), `scripts/check-documentation-design.test.mjs` (new)
-- `scripts/check-governance.mjs` required documentation list
+- `scripts/documentation/validate-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
+- `scripts/documentation/validate-documentation-design.mjs` (new), `scripts/check-documentation-design.test.mjs` (new)
+- `scripts/governance/validate-repository-governance.mjs` required documentation list
 - `package.json` `design:check` script (run both validators)
 - `docs/engineering/QUALITY_GATES.md` (mention documentation design validation)
 - `docs/implementation-plan/0047-documentation-design-skills-audit.md`, `CHANGELOG.md`
@@ -288,7 +288,7 @@ dependency changes.
   `requiredDocumentationDesignSections`, and required phrase entries for the new
   doc and updated skills. Existing `designGovernancePaths` count/message remains
   meaningful; tests fixture updated with valid new documents and negative cases.
-- New `scripts/check-documentation-design.mjs`:
+- New `scripts/documentation/validate-documentation-design.mjs`:
   - Pure `inspectDocumentationDesign(files)` accepts repository-relative source
     contents map; validates measurable structural/style constraints with
     actionable findings. `runCheck(rootDirectory?)` reads required files and
@@ -356,11 +356,11 @@ dependency changes.
 3. Update existing skills (`accessibility-visual-quality`,
    `component-development`, `design-system`, `frontend-architecture`),
    activation matrix, and README; keep line limits/sections valid.
-4. Extend `scripts/check-design-governance.mjs` with new doc/skill paths,
+4. Extend `scripts/documentation/validate-design-governance.mjs` with new doc/skill paths,
    required headings/phrases; update its tests/fixtures.
-5. Implement `scripts/check-documentation-design.mjs` with grouped measurable
+5. Implement `scripts/documentation/validate-documentation-design.mjs` with grouped measurable
    source/CSS/package checks; wire into `package.json` `design:check`; require
-   new doc in `scripts/check-governance.mjs`; update quality docs.
+   new doc in `scripts/governance/validate-repository-governance.mjs`; update quality docs.
 6. Add `scripts/check-documentation-design.test.mjs` positive/negative tests
    (real snapshot passes; mutations trigger each category's findings).
 7. Run focused checks (`pnpm design:check`, validator tests), then `pnpm lint`,
@@ -402,13 +402,13 @@ showcase documentation and the shared template. Updated
 `SKILL_ACTIVATION.md`/`README.md` activation descriptions. All skills remain
 within the 200-line limit and retain required sections/catalog activation.
 
-Extended `scripts/check-design-governance.mjs` with the documentation design
+Extended `scripts/documentation/validate-design-governance.mjs` with the documentation design
 document path, required documentation-design headings, reference phrases for the
 new document, and required documentation-design references in the updated
 skills; updated `scripts/check-design-governance.test.mjs` fixtures and added
 negative cases for missing doc sections/references and skill references.
 
-Added `scripts/check-documentation-design.mjs` (pure `inspectDocumentationDesign`
+Added `scripts/documentation/validate-documentation-design.mjs` (pure `inspectDocumentationDesign`
 plus CLI `runCheck`) that validates 19 repository source files against
 measurable documentation-design invariants: route-based routing/selected-only
 rendering, persistent sidebar/outline/search and sticky/hidden responsive CSS,
@@ -418,7 +418,7 @@ completeness gates and shared metadata sources, theme-token/raw-color policy,
 responsive breakpoints/scroll containment, shared API table alignment/padding/
 wrapping, minimalist CSS prohibitions, and manual-review boundary references.
 Wired it into `package.json` `design:check`, required the new document in
-`scripts/check-governance.mjs`, updated `docs/engineering/QUALITY_GATES.md`,
+`scripts/governance/validate-repository-governance.mjs`, updated `docs/engineering/QUALITY_GATES.md`,
 and added `scripts/check-documentation-design.test.mjs` with positive current
 snapshot and negative mutations for each category plus CLI process tests.
 
@@ -431,9 +431,9 @@ snapshot and negative mutations for each category plus CLI process tests.
 - `.github/skills/design-system/SKILL.md`
 - `.github/skills/frontend-architecture/SKILL.md`
 - `.github/skills/SKILL_ACTIVATION.md`, `.github/skills/README.md`
-- `scripts/check-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
-- `scripts/check-documentation-design.mjs` (new), `scripts/check-documentation-design.test.mjs` (new)
-- `scripts/check-governance.mjs`
+- `scripts/documentation/validate-design-governance.mjs`, `scripts/check-design-governance.test.mjs`
+- `scripts/documentation/validate-documentation-design.mjs` (new), `scripts/check-documentation-design.test.mjs` (new)
+- `scripts/governance/validate-repository-governance.mjs`
 - `package.json`, `docs/engineering/QUALITY_GATES.md`
 - `docs/implementation-plan/0047-documentation-design-skills-audit.md`, `CHANGELOG.md`
 
@@ -621,8 +621,8 @@ application page was changed.
 - [Visual identity](../../docs/design/VISUAL_IDENTITY.md)
 - [Composition patterns](../../docs/design/COMPOSITION_PATTERNS.md)
 - [Design tokens](../../docs/design/DESIGN_TOKENS.md)
-- [Design governance validator](../../scripts/check-design-governance.mjs)
-- [Component documentation coverage script](../../scripts/check-component-documentation.mjs)
+- [Design governance validator](../../scripts/documentation/validate-design-governance.mjs)
+- [Component documentation coverage script](../../scripts/documentation/validate-component-documentation.mjs)
 - [IMP-0042 component documentation template](./0042-standardized-component-documentation-template.md)
 - [IMP-0046 API reference tables](./0046-api-reference-tables.md)
 

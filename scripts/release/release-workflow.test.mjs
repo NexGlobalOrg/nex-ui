@@ -4,7 +4,7 @@ import { Errors } from "release-please";
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 
-import { getAutomatedReleaseVersion } from "./implementation-governance.mjs";
+import { getAutomatedReleaseVersion } from "../governance/validate-implementation-records.mjs";
 import {
   assertReleaseAdvancesBaseline,
   finalizeRelease,
@@ -13,7 +13,7 @@ import {
   publishRelease,
   resolveReleaseBaseline,
   verifyReleaseVersion,
-} from "./release-orchestrator.mjs";
+} from "./orchestrate-release.mjs";
 
 /**
  * Reads and parses a repository JSON file.
@@ -221,7 +221,7 @@ describe("release configuration and policy", () => {
     );
     expect(packageJson.devDependencies["release-please"]).toBe("17.13.1");
     expect(packageJson.scripts["release:dry-run"]).toBe(
-      "node scripts/release-orchestrator.mjs plan --dry-run",
+      "node scripts/release/orchestrate-release.mjs plan --dry-run",
     );
   });
 

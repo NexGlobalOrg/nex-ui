@@ -450,7 +450,7 @@ async function runCli() {
   }
 
   throw new Error(
-    "Usage: release-orchestrator.mjs <plan|verify-version|publish|finalize> [--dry-run]",
+    "Usage: orchestrate-release.mjs <plan|verify-version|publish|finalize> [--dry-run]",
   );
 }
 

@@ -3,7 +3,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import ts from "typescript";
 import { fileURLToPath } from "node:url";
 
-const packageRoot = fileURLToPath(new URL("../", import.meta.url));
+const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const declarationsRoot = join(packageRoot, "dist", "types");
 
 await rewriteDeclarations(declarationsRoot);

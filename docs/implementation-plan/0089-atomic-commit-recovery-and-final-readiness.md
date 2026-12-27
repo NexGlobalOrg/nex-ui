@@ -139,10 +139,10 @@ package.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
 release-please-config.json
-scripts/release-orchestrator.mjs
+scripts/release/orchestrate-release.mjs
 scripts/release-workflow.test.mjs
-scripts/verify-consumer.mjs
-scripts/verify-package.mjs
+scripts/package/verify-isolated-package-consumer.mjs
+scripts/package/validate-package-distribution.mjs
 scripts/verify-package.test.mjs
 ```
 
@@ -175,10 +175,10 @@ git add -A -- \
     pnpm-lock.yaml \
     pnpm-workspace.yaml \
     release-please-config.json \
-    scripts/release-orchestrator.mjs \
+    scripts/release/orchestrate-release.mjs \
     scripts/release-workflow.test.mjs \
-    scripts/verify-consumer.mjs \
-    scripts/verify-package.mjs \
+    scripts/package/verify-isolated-package-consumer.mjs \
+    scripts/package/validate-package-distribution.mjs \
     scripts/verify-package.test.mjs
 # Stage only the CHANGELOG hunks for: IMP-0052, IMP-0053, IMP-0054, IMP-0055, IMP-0056, IMP-0057, IMP-0058, IMP-0059, IMP-0061, IMP-0062, IMP-0063, IMP-0064, IMP-0065, IMP-0072
 git add -p -- CHANGELOG.md
@@ -245,9 +245,9 @@ docs/implementation-plan/0075-automated-engineering-standards-enforcement.md
 docs/implementation-plan/README.md
 docs/implementation-plan/TEMPLATE.md
 scripts/AGENTS.md
-scripts/check-governance.mjs
+scripts/governance/validate-repository-governance.mjs
 scripts/check-governance.test.mjs
-scripts/implementation-governance.mjs
+scripts/governance/validate-implementation-records.mjs
 scripts/implementation-governance.test.mjs
 src/components/AGENTS.md
 ```
@@ -270,9 +270,9 @@ git add -A -- \
     docs/implementation-plan/README.md \
     docs/implementation-plan/TEMPLATE.md \
     scripts/AGENTS.md \
-    scripts/check-governance.mjs \
+    scripts/governance/validate-repository-governance.mjs \
     scripts/check-governance.test.mjs \
-    scripts/implementation-governance.mjs \
+    scripts/governance/validate-implementation-records.mjs \
     scripts/implementation-governance.test.mjs \
     src/components/AGENTS.md
 # Stage only the CHANGELOG hunks for: IMP-0001, IMP-0002, IMP-0024, IMP-0069, IMP-0070, IMP-0075
@@ -425,11 +425,11 @@ docs/implementation-plan/0033-decorative-styling-restraint.md
 docs/implementation-plan/0035-mandatory-visual-quality-gate.md
 docs/implementation-plan/0036-component-internal-padding-contract.md
 docs/implementation-plan/0047-documentation-design-skills-audit.md
-scripts/check-component-documentation.mjs
+scripts/documentation/validate-component-documentation.mjs
 scripts/check-component-documentation.test.mjs
-scripts/check-design-governance.mjs
+scripts/documentation/validate-design-governance.mjs
 scripts/check-design-governance.test.mjs
-scripts/check-documentation-design.mjs
+scripts/documentation/validate-documentation-design.mjs
 scripts/check-documentation-design.test.mjs
 ```
 
@@ -457,11 +457,11 @@ git add -A -- \
     docs/implementation-plan/0035-mandatory-visual-quality-gate.md \
     docs/implementation-plan/0036-component-internal-padding-contract.md \
     docs/implementation-plan/0047-documentation-design-skills-audit.md \
-    scripts/check-component-documentation.mjs \
+    scripts/documentation/validate-component-documentation.mjs \
     scripts/check-component-documentation.test.mjs \
-    scripts/check-design-governance.mjs \
+    scripts/documentation/validate-design-governance.mjs \
     scripts/check-design-governance.test.mjs \
-    scripts/check-documentation-design.mjs \
+    scripts/documentation/validate-documentation-design.mjs \
     scripts/check-documentation-design.test.mjs
 # Stage only the CHANGELOG hunks for: IMP-0018, IMP-0023, IMP-0027, IMP-0028, IMP-0029, IMP-0031, IMP-0032, IMP-0033, IMP-0035, IMP-0036, IMP-0047
 git add -p -- CHANGELOG.md
@@ -1273,7 +1273,7 @@ git commit \
 - Exact files:
 
 ```text
-scripts/validation-cache.mjs
+scripts/shared/validation-cache.mjs
 scripts/validation-cache.test.mjs
 docs/implementation-plan/0091-incremental-validation-and-cache-optimization.md
 ```
@@ -1282,7 +1282,7 @@ Staging and commit command (run from repository root):
 
 ```sh
 git add -A -- \
-  scripts/validation-cache.mjs \
+  scripts/shared/validation-cache.mjs \
   scripts/validation-cache.test.mjs \
   docs/implementation-plan/0091-incremental-validation-and-cache-optimization.md
 git add -p -- CHANGELOG.md
@@ -1299,7 +1299,7 @@ git commit \
 - Exact files:
 
 ```text
-scripts/affected-validation.mjs
+scripts/shared/affected-module-validation.mjs
 scripts/affected-validation.test.mjs
 docs/implementation-plan/0092-affected-module-validation.md
 ```
@@ -1308,7 +1308,7 @@ Staging and commit command (run from repository root):
 
 ```sh
 git add -A -- \
-  scripts/affected-validation.mjs \
+  scripts/shared/affected-module-validation.mjs \
   scripts/affected-validation.test.mjs \
   docs/implementation-plan/0092-affected-module-validation.md
 git add -p -- CHANGELOG.md

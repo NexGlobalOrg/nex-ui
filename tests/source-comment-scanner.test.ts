@@ -13,7 +13,7 @@ vi.mock("node:fs/promises", () => ({
   readFile: async (path: string) => filesystem.get(path),
 }));
 
-import { inspectSourceComments } from "@scripts/check-source-comments.mjs";
+import { inspectSourceComments } from "@scripts/documentation/validate-source-comments.mjs";
 
 const root = "/source-comments";
 

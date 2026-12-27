@@ -147,7 +147,7 @@ performance and page semantics.
   `vite.storybook.config.ts` configures Vite root/alias with no router.
 - `src/showcase/showcase.test.tsx` assumes all docs render at once and queries
   multiple component sections in a single render; no routing tests exist.
-- `scripts/check-component-documentation.mjs` validates docs registry entries
+- `scripts/documentation/validate-component-documentation.mjs` validates docs registry entries
   and generated component reference; it does not require single-page rendering.
 - `showcaseCategories` includes a `composition-patterns` category with guide
   content and no component docs.
@@ -397,7 +397,7 @@ unique-slug alias. Manual browser verification remains outstanding.
 ## 37. Related Resources
 
 - [Showcase component documentation registry](../../showcase/src/documentation/registry.ts)
-- [Component documentation coverage script](../../scripts/check-component-documentation.mjs)
+- [Component documentation coverage script](../../scripts/documentation/validate-component-documentation.mjs)
 - [Component development skill](../../.github/skills/component-development/SKILL.md)
 - [Visual quality skill](../../.github/skills/accessibility-visual-quality/SKILL.md)
 

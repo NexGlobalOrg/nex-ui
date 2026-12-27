@@ -83,7 +83,7 @@ duplicate release.
 ## 10. Impact Analysis
 
 `.github/workflows/quality.yml`, `.github/workflows/release.yml`,
-`scripts/verify-consumer.mjs`, its tests, `package.json` scripts,
+`scripts/package/verify-isolated-package-consumer.mjs`, its tests, `package.json` scripts,
 `docs/distribution/RELEASE_PROCESS.md`,
 `.github/skills/package-release-validation/SKILL.md`, `AGENTS.md`,
 `CHANGELOG.md`, and this record.
@@ -226,7 +226,7 @@ recorded base commit is absent. Registry publication evidence pending.
 
 ## 37. Related Resources
 
-`.github/workflows/release.yml`, `scripts/verify-consumer.mjs`,
+`.github/workflows/release.yml`, `scripts/package/verify-isolated-package-consumer.mjs`,
 `docs/distribution/RELEASE_PROCESS.md`, IMP-0055, IMP-0102.
 
 ## 38. Final Outcome

@@ -62,7 +62,7 @@ Use the existing showcase and Vite configuration; expose `pnpm build:showcase`; 
 
 ## 10. Impact Analysis
 
-Affected: `showcase/vite.config.ts`, `showcase/index.html`, `showcase/src/routing.ts`, `showcase/src/showcase.tsx`, routing/showcase tests, `package.json`, `.github/workflows/pages.yml`, `scripts/check-governance.mjs` and tests, README, engineering/distribution docs, skills/AGENTS references, plan and changelog. No library public API or package export changes.
+Affected: `showcase/vite.config.ts`, `showcase/index.html`, `showcase/src/routing.ts`, `showcase/src/showcase.tsx`, routing/showcase tests, `package.json`, `.github/workflows/pages.yml`, `scripts/governance/validate-repository-governance.mjs` and tests, README, engineering/distribution docs, skills/AGENTS references, plan and changelog. No library public API or package export changes.
 
 ## 11. Architecture and Design
 
@@ -90,7 +90,7 @@ Implement routing base helpers and use them for hrefs, pathname parsing, and bra
 
 ## 17. Affected Files and Modules
 
-`showcase/vite.config.ts` (base, fallback), `showcase/index.html` (if favicon base handling requires), `showcase/src/routing.ts` (base helpers), `showcase/src/showcase.tsx` (asset URLs), routing/showcase tests, `package.json`, `.github/workflows/pages.yml`, `scripts/check-governance.mjs`, `scripts/check-governance.test.mjs`, README, `docs/distribution/SHOWCASE_DEPLOYMENT.md`, `docs/engineering/QUALITY_GATES.md`, `docs/engineering/IMPLEMENTATION_WORKFLOW.md` if command references, `AGENTS.md`/skill references if needed, plan/changelog.
+`showcase/vite.config.ts` (base, fallback), `showcase/index.html` (if favicon base handling requires), `showcase/src/routing.ts` (base helpers), `showcase/src/showcase.tsx` (asset URLs), routing/showcase tests, `package.json`, `.github/workflows/pages.yml`, `scripts/governance/validate-repository-governance.mjs`, `scripts/check-governance.test.mjs`, README, `docs/distribution/SHOWCASE_DEPLOYMENT.md`, `docs/engineering/QUALITY_GATES.md`, `docs/engineering/IMPLEMENTATION_WORKFLOW.md` if command references, `AGENTS.md`/skill references if needed, plan/changelog.
 
 ## 18. Public API and Contract Changes
 
@@ -170,7 +170,7 @@ None yet; record deviations during implementation.
 
 ## 37. Related Resources
 
-`showcase/vite.config.ts`, `showcase/src/routing.ts`, `showcase/src/showcase.tsx`, `docs/engineering/QUALITY_GATES.md`, `docs/distribution/RELEASE_PROCESS.md`, `.github/workflows/release.yml`, `scripts/check-governance.mjs`.
+`showcase/vite.config.ts`, `showcase/src/routing.ts`, `showcase/src/showcase.tsx`, `docs/engineering/QUALITY_GATES.md`, `docs/distribution/RELEASE_PROCESS.md`, `.github/workflows/release.yml`, `scripts/governance/validate-repository-governance.mjs`.
 
 ## 38. Final Outcome
 

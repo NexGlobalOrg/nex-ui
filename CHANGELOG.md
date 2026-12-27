@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- [IMP-0111 — Scripts organization and naming](docs/implementation-plan/0111-scripts-organization-and-naming.md): In progress: reorganize the flat `scripts/` directory into responsibility subdirectories with action-oriented kebab-case names and migrate every reference without changing behaviour.
+
 ### Fixed
 
 - [IMP-0102 — Release version baseline and SemVer enforcement](docs/implementation-plan/0102-release-version-baseline-and-semver-enforcement.md): In progress: reconcile the Release Please baseline with the declared 0.13.0 package version, reject invalid or downgraded release versions, and enforce consistent release metadata in lint, hooks, and the release workflow.

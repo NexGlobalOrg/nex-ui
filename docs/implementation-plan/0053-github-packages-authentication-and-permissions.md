@@ -483,7 +483,7 @@ During implementation verify:
 
 Commands:
 `pnpm implementation:validate`, `pnpm exec prettier --check` on changed files,
-`node scripts/check-governance.mjs`, `pnpm lint`, `pnpm typecheck`, `pnpm
+`node scripts/governance/validate-repository-governance.mjs`, `pnpm lint`, `pnpm typecheck`, `pnpm
 docs:check`, `pnpm package:verify`, and `pnpm quality`; authenticated read-only
 checks via `gh auth status`, `gh api repos/GabrielAlmeidaFlores/nex-ui`,
 `gh api repos/GabrielAlmeidaFlores/nex-ui/actions/permissions`,
