@@ -10,6 +10,7 @@
   --nex-font-size-lg: 1.125rem;
   --nex-font-size-xl: 1.25rem;
   --nex-font-size-2xl: 1.5rem;
+  --nex-font-size-3xl: 1.875rem;
   --nex-font-weight-normal: 400;
   --nex-font-weight-medium: 500;
   --nex-font-weight-semibold: 600;
@@ -19,6 +20,8 @@
   --nex-line-height-relaxed: 1.65;
   --nex-letter-spacing-tight: -0.025em;
   --nex-letter-spacing-normal: 0;
+  --nex-letter-spacing-wide: 0.04em;
+  --nex-line-height-none: 1;
   --nex-space-1: 0.25rem;
   --nex-space-2: 0.5rem;
   --nex-space-3: 0.75rem;
@@ -28,6 +31,64 @@
   --nex-space-8: 2rem;
   --nex-space-10: 2.5rem;
   --nex-space-12: 3rem;
+  --nex-density-scale-comfortable: 1;
+  --nex-density-scale-compact: 0.875;
+  --nex-density-scale: var(--nex-density-scale-comfortable);
+  --nex-spacing-compact: calc(var(--nex-space-2) * var(--nex-density-scale));
+  --nex-spacing-comfortable: calc(
+    var(--nex-space-3) * var(--nex-density-scale)
+  );
+  --nex-spacing-icon-text: var(--nex-space-2);
+  --nex-layout-page-max-width: 77rem;
+  --nex-layout-page-padding-inline-sm: var(--nex-space-4);
+  --nex-layout-page-padding-inline-md: var(--nex-space-6);
+  --nex-layout-page-padding-inline-lg: var(--nex-space-10);
+  --nex-layout-section-gap: var(--nex-space-6);
+  --nex-layout-grid-gap: var(--nex-space-4);
+  --nex-documentation-topbar-height: calc(
+    var(--nex-interactive-target-min-size) + (var(--nex-space-3) * 2) +
+      var(--nex-border-width)
+  );
+  --nex-documentation-layout-gap: var(--nex-space-4);
+  --nex-documentation-sticky-offset: calc(
+    var(--nex-documentation-topbar-height) + var(--nex-documentation-layout-gap)
+  );
+  --nex-interactive-target-min-size: 2.75rem;
+  --nex-dialog-width-sm: 24rem;
+  --nex-dialog-width-md: 32rem;
+  --nex-dialog-width-lg: 44rem;
+  --nex-popover-max-height: min(90dvh, 60rem);
+  --nex-listbox-max-height: min(24rem, calc(100dvh - 2rem));
+  --nex-menu-min-width: 12rem;
+  --nex-command-search-width: min(36rem, calc(100vw - 1rem));
+  --nex-command-search-max-width: 40rem;
+  --nex-command-search-empty-min-height: 4.5rem;
+  --nex-filter-popover-width: min(28rem, calc(100vw - 1rem));
+  --nex-filter-popover-max-height: min(84dvh, 42rem);
+  --nex-theme-control-width: min(9rem, 100%);
+  --nex-pagination-page-size-width: 7rem;
+  --nex-splash-content-width: min(100%, 20rem);
+  --nex-splash-logo-size: 3rem;
+  --nex-empty-state-max-width: 34rem;
+  --nex-badge-min-height: 1.375rem;
+  --nex-control-indicator-size: 1.125rem;
+  --nex-control-mark-size: 0.55rem;
+  --nex-control-mark-height: 0.3rem;
+  --nex-control-stroke-width: 0.12rem;
+  --nex-control-mark-offset-y: -0.04rem;
+  --nex-control-spinner-size: 0.65rem;
+  --nex-switch-track-width: 2.5rem;
+  --nex-switch-track-height: 1.375rem;
+  --nex-switch-thumb-size: 0.875rem;
+  --nex-switch-thumb-travel: 1.125rem;
+  --nex-button-content-gap: var(--nex-spacing-icon-text);
+  --nex-button-radius: var(--nex-radius-md);
+  --nex-button-padding-inline-sm: var(--nex-space-3);
+  --nex-button-padding-inline-md: var(--nex-space-4);
+  --nex-button-padding-inline-lg: var(--nex-space-5);
+  --nex-button-font-size-sm: var(--nex-font-size-sm);
+  --nex-button-font-size-md: var(--nex-font-size-sm);
+  --nex-button-font-size-lg: var(--nex-font-size-md);
   --nex-radius-sm: 0.375rem;
   --nex-radius-md: 0.5rem;
   --nex-radius-lg: 0.75rem;
@@ -36,20 +97,42 @@
   --nex-border-width: 1px;
   --nex-focus-width: 2px;
   --nex-focus-offset: 2px;
+  --nex-motion-instant: 0ms;
   --nex-motion-fast: 120ms;
   --nex-motion-normal: 180ms;
+  --nex-motion-moderate: 240ms;
+  --nex-motion-slow: 320ms;
+  --nex-motion-extended: 400ms;
+  --nex-motion-enter-duration: var(--nex-motion-normal);
+  --nex-motion-exit-duration: var(--nex-motion-normal);
   --nex-motion-loading: 1400ms;
-  --nex-motion-ease: cubic-bezier(0.2, 0, 0, 1);
-  --nex-shadow-sm: 0 1px 2px var(--nex-color-shadow);
-  --nex-shadow-md: 0 8px 24px var(--nex-color-shadow);
+  --nex-motion-translate-sm: 0.375rem;
+  --nex-motion-translate-sm-negative: -0.375rem;
+  --nex-motion-translate-md: 1rem;
+  --nex-motion-translate-hover: -1px;
+  --nex-motion-scale-enter: 0.98;
+  --nex-motion-stagger: 40ms;
+  --nex-motion-delay-short: var(--nex-motion-stagger);
+  --nex-motion-delay-long: 100ms;
+  --nex-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --nex-motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --nex-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nex-motion-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nex-motion-ease-linear: linear;
+  --nex-motion-ease: var(--nex-motion-ease-standard);
+  --nex-elevation-sm: 0 1px 2px var(--nex-color-shadow);
+  --nex-elevation-md: 0 8px 24px var(--nex-color-shadow);
+  --nex-shadow-sm: var(--nex-elevation-sm);
+  --nex-shadow-md: var(--nex-elevation-md);
+  --nex-z-local: 1;
   --nex-z-popover: 40;
   --nex-z-dialog: 50;
+  --nex-z-popover-in-dialog: 60;
   --nex-control-height-sm: 2rem;
   --nex-control-height-md: 2.375rem;
   --nex-control-height-lg: 2.75rem;
-  --nex-density-scale: 1;
 }
 
 [data-nex-density="compact"] {
-  --nex-density-scale: 0.875;
+  --nex-density-scale: var(--nex-density-scale-compact);
 }

@@ -7,3 +7,6 @@
 - Emit actionable paths and exit nonzero on any finding. Never swallow errors.
 - Build cleanup may remove only the package's generated `dist/` output.
 - Add positive and negative tests for custom validators.
+- Documentation validation checks README structure, local Markdown links,
+  assets, anchors, screenshots, and source-of-truth commands without network
+  access; update its positive and negative tests when rules change.

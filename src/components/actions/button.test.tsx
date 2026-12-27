@@ -1,7 +1,9 @@
+import { createRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { Button } from "@/components/actions/button.component.js";
+import { Icon } from "@/components/actions/icon.js";
 
 describe("Button", () => {
   it("defaults to a non-submitting button and invokes its action", () => {
@@ -27,6 +29,23 @@ describe("Button", () => {
     expect(button.className).toContain("_lg_");
   });
 
+  it("forwards its ref and preserves compound children in caller-owned layout", () => {
+    const buttonRef = createRef<HTMLButtonElement>();
+
+    render(
+      <Button contentLayout="custom" ref={buttonRef}>
+        <span data-compound-content="">Save changes</span>
+      </Button>,
+    );
+
+    const button = screen.getByRole("button", { name: "Save changes" });
+
+    expect(buttonRef.current).toBe(button);
+    expect(button.querySelector("[data-compound-content]")?.parentElement).toBe(
+      button,
+    );
+  });
+
   it("prevents activation and announces a pending operation while loading", () => {
     const handleClick = vi.fn();
 
@@ -39,8 +58,47 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Saving" });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
+    expect(
+      button.querySelector("[data-loading-indicator]"),
+    ).toBeInTheDocument();
     fireEvent.click(button);
     expect(handleClick).not.toHaveBeenCalled();
+  });
+
+  it("keeps leading and trailing icons with the centered loading label", () => {
+    render(
+      <Button loading variant="destructive">
+        <Icon name="check" />
+        Saving
+        <Icon name="arrow-right" />
+      </Button>,
+    );
+
+    const button = screen.getByRole("button", { name: "Saving" });
+
+    expect(button.querySelectorAll("svg")).toHaveLength(2);
+    expect(
+      button.querySelector("[data-loading-indicator]"),
+    ).toBeInTheDocument();
+    expect(button).toHaveAttribute("data-loading", "true");
+  });
+
+  it("preserves direct custom-layout text and the accessible name while loading", () => {
+    const { rerender } = render(<Button contentLayout="custom">Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+
+    rerender(
+      <Button contentLayout="custom" loading>
+        Save
+      </Button>,
+    );
+
+    expect(screen.getByRole("button", { name: "Save" })).toBe(button);
+    expect(button).toHaveAttribute("data-loading", "true");
+    expect(button).toHaveTextContent("Save");
+    expect(
+      button.querySelector("[data-loading-indicator]"),
+    ).toBeInTheDocument();
   });
 
   it("preserves the button name and caller description while announcing loading", () => {

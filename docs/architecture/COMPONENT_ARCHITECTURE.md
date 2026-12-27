@@ -1,5 +1,15 @@
 # Component architecture
 
+## Stable field and overlay geometry
+
+Single-line controls should retain their outer dimensions as their internal
+state changes. Reserve action slots, allow text regions to shrink and truncate,
+and keep decorative icons at the trailing edge without shrinking. Selection
+overlays use the shared positioning adapter's anchor-width option; generic
+popovers may size independently. Motion uses the shared tokens and must not
+change layout geometry. Unit tests cover structure and behavior; real rendered
+dimensions require manual browser inspection.
+
 Components are grouped by responsibility under `src/components/`: actions,
 inputs, data display, feedback, overlays, and theme controls. Accessibility
 mechanisms live under `src/accessibility/`; theme contracts and token
@@ -16,4 +26,4 @@ responsibility. Every implemented public component requires a story, focused
 behavior tests, and theme/accessibility coverage appropriate to its behavior.
 
 See the [component inventory](../design/COMPONENT_INVENTORY.md) and
-[reuse-first skill](../../skills/component-development/SKILL.md).
+[reuse-first skill](../../.github/skills/component-development/SKILL.md).

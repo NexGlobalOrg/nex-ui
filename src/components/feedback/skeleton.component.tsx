@@ -11,13 +11,13 @@ export type SkeletonShape = "text" | "rectangular" | "circular";
  * Properties for a decorative, theme-aware content placeholder.
  */
 export interface SkeletonProps {
-  /** Optional width expressed as a CSS width value. */
+  /** CSS width that reserves the same horizontal space as the pending content. */
   readonly width?: CSSProperties["width"];
-  /** Optional height expressed as a CSS height value. */
+  /** CSS height that preserves the pending content's expected vertical size. */
   readonly height?: CSSProperties["height"];
-  /** Placeholder geometry; defaults to `rectangular`. */
+  /** Geometry suited to text, rectangular content, or circular avatars and icons. */
   readonly shape?: SkeletonShape;
-  /** Optional class for layout composition. */
+  /** Additional class used to align the placeholder with its consumer-owned layout. */
   readonly className?: string;
 }
 
@@ -45,6 +45,11 @@ export function Skeleton({
   const style = { height, width };
 
   return (
-    <span aria-hidden="true" className={skeletonClassName} style={style} />
+    <span
+      aria-hidden="true"
+      className={skeletonClassName}
+      data-nex-motion-loading=""
+      style={style}
+    />
   );
 }

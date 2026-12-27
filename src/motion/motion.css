@@ -1,0 +1,176 @@
+[data-nex-motion-scope] {
+  display: contents;
+}
+
+.nexMotionReveal {
+  animation: nex-motion-reveal var(--nex-motion-enter-duration)
+    var(--nex-motion-ease-enter);
+}
+
+@keyframes nex-motion-reveal {
+  from {
+    opacity: 0.6;
+  }
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="reduced"] {
+  --nex-motion-instant: 0ms;
+  --nex-motion-fast: 1ms;
+  --nex-motion-normal: 1ms;
+  --nex-motion-moderate: 1ms;
+  --nex-motion-slow: 1ms;
+  --nex-motion-extended: 1ms;
+  --nex-motion-enter-duration: 1ms;
+  --nex-motion-exit-duration: 1ms;
+  --nex-motion-loading: 1ms;
+  --nex-motion-translate-sm: 0;
+  --nex-motion-translate-sm-negative: 0;
+  --nex-motion-translate-md: 0;
+  --nex-motion-translate-hover: 0;
+  --nex-motion-scale-enter: 1;
+  --nex-motion-ease: var(--nex-motion-ease-linear);
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="none"] {
+  --nex-motion-instant: 0ms;
+  --nex-motion-fast: 0ms;
+  --nex-motion-normal: 0ms;
+  --nex-motion-moderate: 0ms;
+  --nex-motion-slow: 0ms;
+  --nex-motion-extended: 0ms;
+  --nex-motion-enter-duration: 0ms;
+  --nex-motion-exit-duration: 0ms;
+  --nex-motion-loading: 0ms;
+  --nex-motion-translate-sm: 0;
+  --nex-motion-translate-sm-negative: 0;
+  --nex-motion-translate-md: 0;
+  --nex-motion-translate-hover: 0;
+  --nex-motion-scale-enter: 1;
+  --nex-motion-ease: var(--nex-motion-ease-linear);
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="reduced"]
+  [data-nex-motion-loading],
+[data-nex-motion-provider][data-nex-motion-preference="none"]
+  [data-nex-motion-loading] {
+  animation: none;
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="reduced"]
+  [data-nex-motion-reveal],
+[data-nex-motion-provider][data-nex-motion-preference="none"]
+  [data-nex-motion-reveal],
+[data-nex-motion-provider][data-nex-motion-preference="reduced"]
+  .nexMotionReveal,
+[data-nex-motion-provider][data-nex-motion-preference="none"] .nexMotionReveal {
+  animation: none;
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="reduced"]
+  [data-nex-motion-progress],
+[data-nex-motion-provider][data-nex-motion-preference="none"]
+  [data-nex-motion-progress] {
+  transition-duration: 0ms;
+}
+
+[data-nex-motion-provider][data-nex-motion-preference="reduced"]
+  [data-nex-motion-indeterminate="true"]::before,
+[data-nex-motion-provider][data-nex-motion-preference="none"]
+  [data-nex-motion-indeterminate="true"]::before {
+  animation: none;
+}
+
+[data-nex-motion-presence] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--nex-motion-normal) var(--nex-motion-ease),
+    transform var(--nex-motion-normal) var(--nex-motion-ease);
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="entering"] {
+  transition-duration: var(--nex-motion-enter-duration);
+  transition-timing-function: var(--nex-motion-ease-enter);
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="exiting"] {
+  transition-duration: var(--nex-motion-exit-duration);
+  transition-timing-function: var(--nex-motion-ease-exit);
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="entering"],
+[data-nex-motion-presence][data-nex-motion-phase="exiting"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="entering"][data-nex-motion-preset="fade-up"],
+[data-nex-motion-presence][data-nex-motion-phase="exiting"][data-nex-motion-preset="fade-up"] {
+  transform: translateY(var(--nex-motion-translate-sm));
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="entering"][data-nex-motion-preset="scale"],
+[data-nex-motion-presence][data-nex-motion-phase="exiting"][data-nex-motion-preset="scale"] {
+  transform: scale(var(--nex-motion-scale-enter));
+}
+
+[data-nex-motion-presence][data-nex-motion-phase="entering"][data-nex-motion-preset="slide-up"],
+[data-nex-motion-presence][data-nex-motion-phase="exiting"][data-nex-motion-preset="slide-up"] {
+  transform: translateY(var(--nex-motion-translate-md));
+}
+
+[data-nex-motion-presence][data-nex-motion-blocking="true"][data-nex-motion-phase="exiting"] {
+  pointer-events: auto;
+}
+
+[data-nex-motion-presence][data-nex-motion-blocking="true"] {
+  position: fixed;
+  z-index: var(--nex-z-dialog);
+  inset: 0;
+}
+
+[data-nex-motion-presence][data-nex-motion-blocking="true"][data-nex-motion-phase="exiting"]
+  > * {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nex-motion-instant: 0ms;
+    --nex-motion-fast: 1ms;
+    --nex-motion-normal: 1ms;
+    --nex-motion-moderate: 1ms;
+    --nex-motion-slow: 1ms;
+    --nex-motion-extended: 1ms;
+    --nex-motion-enter-duration: 1ms;
+    --nex-motion-exit-duration: 1ms;
+    --nex-motion-loading: 1ms;
+    --nex-motion-translate-sm: 0;
+    --nex-motion-translate-sm-negative: 0;
+    --nex-motion-translate-md: 0;
+    --nex-motion-translate-hover: 0;
+    --nex-motion-scale-enter: 1;
+    --nex-motion-ease: var(--nex-motion-ease-linear);
+  }
+
+  [data-nex-motion-loading] {
+    animation: none;
+  }
+
+  [data-nex-motion-reveal],
+  .nexMotionReveal {
+    animation: none;
+  }
+
+  [data-nex-motion-progress] {
+    transition-duration: 0ms;
+  }
+
+  [data-nex-motion-indeterminate="true"]::before {
+    animation: none;
+  }
+
+  [data-nex-motion-presence] {
+    transition-duration: 1ms;
+  }
+}

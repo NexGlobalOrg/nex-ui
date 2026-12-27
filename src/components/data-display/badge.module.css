@@ -1,6 +1,6 @@
 .badge {
   display: inline-flex;
-  min-height: 1.375rem;
+  min-height: var(--nex-badge-min-height);
   align-items: center;
   gap: var(--nex-space-1);
   padding: 0 var(--nex-space-2);

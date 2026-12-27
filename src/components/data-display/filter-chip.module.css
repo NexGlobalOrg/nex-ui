@@ -1,0 +1,47 @@
+.count {
+  display: inline-grid;
+  min-width: var(--nex-space-5);
+  height: var(--nex-space-5);
+  place-items: center;
+  padding: 0 var(--nex-space-1);
+  border-radius: var(--nex-radius-sm);
+  color: var(--nex-color-text-secondary);
+  background: var(--nex-color-surface-muted);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-medium);
+  line-height: var(--nex-line-height-none);
+}
+
+.group {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nex-space-2);
+}
+
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: var(--nex-control-height-sm);
+  align-items: center;
+  gap: var(--nex-space-1);
+  padding: 0 var(--nex-space-1) 0 var(--nex-space-3);
+  border: var(--nex-border-width) solid var(--nex-color-border);
+  border-radius: var(--nex-radius-full);
+  color: var(--nex-color-text-secondary);
+  background: var(--nex-color-surface);
+  font-size: var(--nex-font-size-xs);
+}
+
+.chipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.removeButton {
+  width: var(--nex-control-height-sm);
+  min-width: var(--nex-control-height-sm);
+  flex: 0 0 auto;
+}

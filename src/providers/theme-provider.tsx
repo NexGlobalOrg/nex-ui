@@ -88,11 +88,17 @@ export function getSystemTheme(): ResolvedTheme {
  */
 export function applyInitialTheme(
   options: {
+    /** Explicit preference taking precedence over storage and defaults. */
     readonly preference?: ThemePreference;
+    /** Fallback preference used when no explicit or stored value exists. */
     readonly defaultMode?: ThemePreference;
+    /** Preference adapter, or null to avoid reading persisted settings. */
     readonly storage?: ThemePreferenceStorage | null;
+    /** Validated branding overrides applied with the resolved preference. */
     readonly theme?: ThemeConfiguration;
+    /** Element that receives theme attributes and custom properties. */
     readonly scope?: HTMLElement;
+    /** Receives errors raised while reading preference storage. */
     readonly onStorageError?: (error: unknown) => void;
   } = {},
 ): ResolvedTheme {
@@ -183,6 +189,12 @@ export function ThemeProvider({
     }
 
     const mediaQuery = browserWindow.matchMedia("(prefers-color-scheme: dark)");
+    /**
+     * Updates React state after the operating-system theme changes.
+     *
+     * @param event - Updated operating-system color-scheme query.
+     * @returns No value; synchronizes the resolved system theme.
+     */
     const handleSystemThemeChange = (event: MediaQueryListEvent) => {
       setSystemTheme(event.matches ? "dark" : "light");
     };
@@ -316,6 +328,14 @@ export function ThemeScope({
   );
 }
 
+/**
+ * Restores a prior attribute value or removes the attribute when absent.
+ *
+ * @param element - Element whose attribute is restored.
+ * @param name - Attribute name to restore.
+ * @param value - Previous value, or null when the attribute was absent.
+ * @returns No value; restores the attribute state.
+ */
 function restoreAttribute(
   element: HTMLElement,
   name: string,
@@ -328,6 +348,12 @@ function restoreAttribute(
   }
 }
 
+/**
+ * Reports an error raised while accessing theme preference storage.
+ *
+ * @param error - Storage failure provided by the browser or adapter.
+ * @returns No value; writes the failure to the console.
+ */
 function reportStorageError(error: unknown): void {
   console.error("Nex UI could not access theme preference storage.", error);
 }

@@ -8,6 +8,12 @@ const declarationsRoot = join(packageRoot, "dist", "types");
 
 await rewriteDeclarations(declarationsRoot);
 
+/**
+ * Rewrites package declaration files to use public relative specifiers.
+ *
+ * @param directory - Declaration directory traversed recursively.
+ * @returns Resolves after every declaration in the directory is rewritten.
+ */
 async function rewriteDeclarations(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
 
@@ -31,8 +37,21 @@ async function rewriteDeclarations(directory) {
       true,
     );
     const transformed = ts.transform(sourceFile, [
-      (context) => (node) =>
-        transformDeclaration(context, node, fileName, declarationsRoot),
+      /**
+       * Creates a visitor for rewriting imports and exports.
+       *
+       * @param context - TypeScript context for the source transformation.
+       * @returns A node visitor for this declaration source.
+       */
+      (context) =>
+        /**
+         * Rewrites a declaration node and its public module specifiers.
+         *
+         * @param node - Current TypeScript declaration node.
+         * @returns Updated node, or undefined for a removed side-effect import.
+         */
+        (node) =>
+          transformDeclaration(context, node, fileName, declarationsRoot),
     ]);
 
     try {
@@ -49,9 +68,24 @@ async function rewriteDeclarations(directory) {
   }
 }
 
+/**
+ * Visits a declaration file and replaces private aliases with public paths.
+ *
+ * @param context - TypeScript transformation context.
+ * @param sourceFile - Parsed declaration source to visit.
+ * @param fileName - Current declaration file path.
+ * @param typesRoot - Root containing emitted declaration files.
+ * @returns The transformed source file.
+ */
 function transformDeclaration(context, sourceFile, fileName, typesRoot) {
   const typescriptFactory = context.factory;
 
+  /**
+   * Rewrites private aliases in imports and exports while visiting children.
+   *
+   * @param node - Declaration node currently being visited.
+   * @returns Rewritten node, or undefined for a removed side-effect import.
+   */
   function visit(node) {
     if (
       ts.isImportDeclaration(node) &&
@@ -107,6 +141,14 @@ function transformDeclaration(context, sourceFile, fileName, typesRoot) {
   return ts.visitNode(sourceFile, visit);
 }
 
+/**
+ * Resolves a declaration module specifier to its public package path.
+ *
+ * @param specifier - Original import or export module specifier.
+ * @param fileName - Declaration file containing the specifier.
+ * @param typesRoot - Root containing emitted declaration files.
+ * @returns Rewritten relative path, unchanged external path, or null if omitted.
+ */
 function resolvePublicSpecifier(specifier, fileName, typesRoot) {
   if (!specifier.startsWith("@/")) {
     return specifier;

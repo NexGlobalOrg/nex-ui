@@ -1,34 +1,89 @@
 name: Release
 
 on:
-  release:
-    types:
-      - published
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Evaluate release plan without publishing, tagging, or creating a release"
+        required: false
+        default: true
+        type: boolean
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  verify:
+  quality:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: macos-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
         with:
           version: 12.18.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.18.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Validate implementation records and commit range
+        env:
+          BASE_SHA: ${{ github.event.before || github.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: pnpm lint:commits -- "$BASE_SHA" "$HEAD_SHA"
       - run: pnpm audit --registry=https://registry.npmjs.org
-      - run: pnpm exec playwright install chromium
-      - run: pnpm quality
-      - name: Verify release tag matches package version
-        run: node -e "if ('v' + require('./package.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"
+      - name: Complete quality pipeline
+        run: pnpm quality
+
+  plan:
+    needs: quality
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      has_release: ${{ steps.plan.outputs.has_release }}
+      version: ${{ steps.plan.outputs.version }}
+      tag_name: ${{ steps.plan.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Determine next semantic version
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          RELEASE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+        run: pnpm release:plan
 
   publish:
-    needs: verify
+    needs: [quality, plan]
+    if: >-
+      ${{
+        github.ref == 'refs/heads/main' &&
+        needs.plan.outputs.has_release == 'true' &&
+        !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)
+      }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -36,14 +91,62 @@ jobs:
     env:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
         with:
           version: 12.18.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.18.0
+          cache: pnpm
           registry-url: https://npm.pkg.github.com
-          scope: "@gabrielalmeidaflores"
+          scope: "@nexglobalorg"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm publish --no-git-checks --access public
+      - name: Verify release package version
+        env:
+          RELEASE_VERSION: ${{ needs.plan.outputs.version }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag_name }}
+        run: pnpm release:verify-version
+      - name: Build distributable package
+        run: pnpm build
+      - name: Validate distributable package
+        run: pnpm package:verify
+      - name: Verify package exports and consumer compatibility
+        run: pnpm verify:consumer
+      - name: Publish package to GitHub Packages
+        env:
+          RELEASE_VERSION: ${{ needs.plan.outputs.version }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag_name }}
+        run: pnpm release:publish
+
+  finalize:
+    needs: [plan, publish]
+    if: >-
+      ${{
+        github.ref == 'refs/heads/main' &&
+        needs.plan.outputs.has_release == 'true' &&
+        !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)
+      }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create Git tag and GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          RELEASE_VERSION: ${{ needs.plan.outputs.version }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag_name }}
+        run: pnpm release:finalize

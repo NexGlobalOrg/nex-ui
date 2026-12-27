@@ -1,0 +1,125 @@
+.region {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+
+.srOnly {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.region:focus-visible {
+  border-radius: var(--nex-radius-sm);
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-space-1);
+}
+
+.table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  color: var(--nex-color-text-primary);
+  text-align: start;
+}
+
+.table th {
+  height: var(--nex-interactive-target-min-size);
+  padding: var(--nex-space-3);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border);
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-medium);
+  line-height: var(--nex-line-height-normal);
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table th.sortableCell {
+  padding: 0;
+}
+
+.table td {
+  padding: var(--nex-space-3);
+  font-size: var(--nex-font-size-sm);
+  line-height: var(--nex-line-height-normal);
+  border-bottom: var(--nex-border-width) solid var(--nex-color-border-subtle);
+}
+
+.table th[data-alignment="left"],
+.table td[data-alignment="left"] {
+  text-align: left;
+}
+
+.table th[data-alignment="center"],
+.table td[data-alignment="center"] {
+  text-align: center;
+}
+
+.table th[data-alignment="right"],
+.table td[data-alignment="right"] {
+  text-align: right;
+}
+
+.cellContent {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.cellContent[data-alignment="center"] {
+  justify-content: center;
+}
+
+.cellContent[data-alignment="right"] {
+  justify-content: flex-end;
+}
+
+.table .sortButton {
+  width: 100%;
+  min-height: var(--nex-interactive-target-min-size);
+  justify-content: flex-start;
+  gap: var(--nex-space-2);
+  padding: var(--nex-space-3);
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+.table th[data-alignment="center"] .sortButton {
+  justify-content: center;
+}
+
+.table th[data-alignment="right"] .sortButton {
+  justify-content: flex-end;
+}
+
+.table .sortButton:active:not(:disabled) {
+  transform: none;
+}
+
+.sortIndicator {
+  display: inline-flex;
+  width: var(--nex-font-size-md);
+  flex: 0 0 auto;
+  justify-content: center;
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table .sortButton {
+    scroll-behavior: auto;
+  }
+}

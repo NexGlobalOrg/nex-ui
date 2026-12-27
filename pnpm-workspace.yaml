@@ -1,5 +1,7 @@
 packages: []
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - sugar-high@2.8.2
 overrides:
   rollup: 4.59.0

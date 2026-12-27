@@ -1,0 +1,96 @@
+.root {
+  display: grid;
+  min-height: calc(
+    var(--nex-interactive-target-min-size) + (var(--nex-space-4) * 2)
+  );
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--nex-space-4);
+  padding: var(--nex-space-4) var(--nex-space-3);
+}
+
+.range {
+  min-width: 0;
+  color: var(--nex-color-text-muted);
+  font-size: var(--nex-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.pages {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--nex-space-2);
+}
+
+.desktopPages,
+.tabletPages,
+.mobilePages {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--nex-space-2);
+}
+
+.mobileIndicator {
+  min-width: 0;
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-xs);
+  font-weight: var(--nex-font-weight-medium);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.pages :where(button) {
+  min-width: var(--nex-interactive-target-min-size);
+  min-height: var(--nex-interactive-target-min-size);
+}
+
+.root :where(button):active:not(:disabled) {
+  transform: none;
+}
+
+.currentPage {
+  border: var(--nex-border-width) solid var(--nex-color-border);
+  color: var(--nex-color-primary);
+  font-weight: var(--nex-font-weight-medium);
+}
+
+.ellipsis {
+  padding: 0 var(--nex-space-1);
+  color: var(--nex-color-text-muted);
+}
+
+.pageSize {
+  width: var(--nex-pagination-page-size-width);
+  min-width: var(--nex-pagination-page-size-width);
+}
+
+.root[data-layout="tablet"],
+.root[data-layout="mobile"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.root[data-layout="tablet"] .pages,
+.root[data-layout="mobile"] .pages {
+  width: 100%;
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.root[data-layout="mobile"] .mobilePages {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.root[data-narrow="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.root[data-narrow="true"] .pages {
+  grid-column: auto;
+}

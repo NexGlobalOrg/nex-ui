@@ -44,25 +44,68 @@ const docs = [
   "docs/architecture/PUBLIC_API.md",
   "docs/design/COMPONENT_INVENTORY.md",
   "docs/design/DESIGN_TOKENS.md",
+  "docs/design/DOCUMENTATION_DESIGN.md",
   "docs/design/THEME_ARCHITECTURE.md",
   "docs/design/THEME_CUSTOMIZATION.md",
   "docs/engineering/CODE_QUALITY_POLICY.md",
   "docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md",
   "docs/engineering/DEPENDENCY_REGISTRY.md",
   "docs/engineering/QUALITY_GATES.md",
+  "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
+  "docs/engineering/REPOSITORY_HYGIENE.md",
   "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
+  "docs/engineering/AGENT_ECOSYSTEM.md",
   "docs/distribution/PACKAGE_BUILD.md",
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
+  "docs/distribution/SHOWCASE_DEPLOYMENT.md",
 ];
+/**
+ * Creates the valid baseline governance registry used by the tests.
+ *
+ * @returns A fresh registry with the required test boundary.
+ */
 const config = () => ({
   maxLines: 200,
   specialized: {
+    ".github":
+      "Native Copilot agent and skill definitions are maintained with repository governance.",
     src: "Package source has distinct dependency and API responsibilities.",
   },
   moduleRoots: [],
+  agentSystem: {
+    harness: "vscode-copilot",
+    agentsDirectory: ".github/agents",
+    skillsDirectory: ".github/skills",
+    inventory: "docs/engineering/AGENT_ECOSYSTEM.md",
+    maxDefinitionLines: 200,
+    requiredSections: [
+      "## Purpose and scope",
+      "## Activation, inputs, and outputs",
+      "## Skills and canonical sources",
+      "## Permissions and boundaries",
+      "## Procedure and validation",
+      "## Completion, escalation, and handoff",
+    ],
+    allowedTools: ["read", "search", "edit", "execute", "agent", "web", "todo"],
+    readOnlyAgents: ["governance-agent"],
+    agents: ["governance-agent"],
+    capabilities: [
+      {
+        id: "governance-validation",
+        owner: "governance-agent",
+        status: "implemented",
+      },
+    ],
+  },
 });
 
+/**
+ * Adds a directory and its ancestors to the in-memory filesystem.
+ *
+ * @param path - Relative directory path to create.
+ * @returns No value; updates the shared virtual filesystem.
+ */
 function directory(path) {
   const absolute = join(root, path);
   let current = absolute;
@@ -73,15 +116,34 @@ function directory(path) {
   }
 }
 
+/**
+ * Writes a virtual file and creates its parent directories.
+ *
+ * @param path - Relative path of the virtual file.
+ * @param content - File contents stored in the test filesystem.
+ * @returns No value; updates the shared virtual filesystem.
+ */
 function write(path, content) {
   directory(dirname(path));
   filesystem.files.set(join(root, path), content);
 }
 
+/**
+ * Serializes a governance registry into the virtual project.
+ *
+ * @param value - Registry object written to the project configuration.
+ * @returns No value; stores the serialized registry.
+ */
 function configure(value) {
   write("agents.config.json", JSON.stringify(value));
 }
 
+/**
+ * Asserts that governance inspection reports the requested finding.
+ *
+ * @param text - Finding text expected in the inspection output.
+ * @returns Resolves after the expected finding is asserted.
+ */
 async function expectFinding(text) {
   const findings = await inspectGovernance(root);
   expect(findings.join("\n")).toContain(text);
@@ -92,29 +154,92 @@ beforeEach(() => {
   filesystem.directories.clear();
   directory(".");
   for (const doc of docs) write(doc, "Documentation.\n");
+  write(
+    "docs/implementation-plan/TEMPLATE.md",
+    "## 39. Validation Plan\n## 40. Mandatory Implementation Workflow\n1. Read applicable AGENTS.md files and skills.\n12. Create atomic Conventional Commits.\n",
+  );
+  write(
+    "docs/engineering/AGENT_ECOSYSTEM.md",
+    "governance-agent governance-validation\n",
+  );
   write("AGENTS.md", "Retain noInlineConfig and zero tolerated warnings.\n");
+  write(
+    ".gitignore",
+    [
+      "node_modules/",
+      "/dist/",
+      "*.tsbuildinfo",
+      "/storybook-static/",
+      "/coverage/",
+      "/test-results/",
+      "/*.tgz",
+      "/*.log",
+      ".env",
+      ".env.*",
+      "*.key",
+      "*.pem",
+      ".DS_Store",
+      "/graphify-out/cache/",
+      "/graphify-out/.graphify_build_state.json",
+      "/graphify-out/.graphify_partition_cache.json",
+      "/graphify-out/.graphify_labels.pending.json",
+    ].join("\n"),
+  );
+  write(".github/AGENTS.md", "Native agent and skill ownership.\n");
   write("src/AGENTS.md", "Source instructions.\n");
   write("src/components/actions/Button.tsx", "export {};\n");
   write(
-    "skills/sample/SKILL.md",
+    ".github/skills/sample/SKILL.md",
     "---\nname: sample\ndescription: Sample skill.\n---\n## Activation\n## Implementation\n## Validation\n## Remediation\n## Definition of done\n",
   );
-  write("skills/README.md", "./sample/SKILL.md");
-  write("skills/SKILL_ACTIVATION.md", "./sample/SKILL.md");
+  write(".github/skills/README.md", "./sample/SKILL.md");
+  write(".github/skills/SKILL_ACTIVATION.md", "./sample/SKILL.md");
+  write(
+    ".github/agents/governance-agent.agent.md",
+    [
+      "---",
+      "name: Governance agent",
+      "description: Reviews governance requirements and validates repository boundaries.",
+      "target: github-copilot",
+      "tools: ['read', 'search']",
+      "skills: ['sample']",
+      "---",
+      "",
+      "## Purpose and scope",
+      "## Activation, inputs, and outputs",
+      "## Skills and canonical sources",
+      "## Permissions and boundaries",
+      "## Procedure and validation",
+      "## Completion, escalation, and handoff",
+      "",
+    ].join("\n"),
+  );
   write(
     "package.json",
     JSON.stringify({
-      name: "@gabrielalmeidaflores/nex-ui",
+      name: "@nexglobalorg/nex-ui",
+      description: "Accessible React components with semantic design tokens.",
+      keywords: ["react", "ui-components"],
+      homepage: "https://nexglobalorg.github.io/nex-ui/",
       repository: {
         type: "git",
-        url: "https://github.com/GabrielAlmeidaFlores/nex-ui.git",
+        url: "https://github.com/NexGlobalOrg/nex-ui.git",
       },
+      bugs: {
+        url: "https://github.com/NexGlobalOrg/nex-ui/issues",
+      },
+      author: {
+        name: "NexGlobal",
+        url: "https://github.com/NexGlobalOrg",
+      },
+      license: "UNLICENSED",
       publishConfig: {
         registry: "https://npm.pkg.github.com",
+        access: "public",
       },
       scripts: {
         quality:
-          "check:source-comments lint typecheck lint:styles check:theme lint:architecture test test:e2e docs:check format:check build package:verify verify:consumer",
+          "pnpm check:source-comments && pnpm lint && pnpm typecheck && pnpm lint:styles && pnpm check:theme && pnpm lint:architecture && pnpm test:coverage && pnpm docs:check && pnpm format:check && pnpm build && pnpm package:verify && pnpm verify:consumer",
       },
     }),
   );
@@ -122,6 +247,101 @@ beforeEach(() => {
 });
 
 describe("instruction governance", () => {
+  it("requires sensitive and generated-artifact ignore patterns", async () => {
+    write(".gitignore", "node_modules/\n");
+
+    expect(await inspectGovernance(root)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining(
+          "Root .gitignore must retain required hygiene pattern: .env",
+        ),
+        expect.stringContaining(
+          "Root .gitignore must retain required hygiene pattern: /graphify-out/cache/",
+        ),
+      ]),
+    );
+  });
+
+  it("rejects broad ignore rules that hide intentional assets", async () => {
+    const ignorePath = join(root, ".gitignore");
+    filesystem.files.set(
+      ignorePath,
+      `${filesystem.files.get(ignorePath)}\ngraphify-out/\n`,
+    );
+
+    expect(await inspectGovernance(root)).toContain(
+      "Root .gitignore must not apply broad exclusion that hides intentional assets: graphify-out/",
+    );
+  });
+  it("rejects browser automation dependencies and scripts", async () => {
+    const packagePath = join(root, "package.json");
+    const packageJson = JSON.parse(filesystem.files.get(packagePath));
+    packageJson.devDependencies ??= {};
+    packageJson.devDependencies["playwright"] = "1.66.1";
+    packageJson.scripts["test:e2e"] = "playwright test";
+    filesystem.files.set(packagePath, JSON.stringify(packageJson));
+
+    expect(await inspectGovernance(root)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("Unit-only policy forbids testing dependency"),
+        expect.stringContaining("Unit-only policy forbids testing script"),
+      ]),
+    );
+  });
+
+  it("finds prohibited test paths while allowing unrelated names", async () => {
+    directory("tests/e2e");
+    directory("e2e");
+    directory("src/__integration__");
+    directory("test-results");
+    write("src/widget.integration.test.ts", "export {};\n");
+    write("cypress.config.ts", "export {};\n");
+    write("docs/integration-guide.md", "Integration guidance.\n");
+    write("dist/generated.integration.test.ts", "export {};\n");
+
+    const findings = await inspectGovernance(root);
+    for (const path of [
+      "tests/e2e",
+      "e2e",
+      "src/__integration__",
+      "test-results",
+      "src/widget.integration.test.ts",
+      "cypress.config.ts",
+    ]) {
+      expect(findings).toContain(
+        `Unit-only policy forbids testing-exclusive infrastructure: ${path}.`,
+      );
+    }
+    expect(findings.join("\n")).not.toContain("integration-guide.md");
+    expect(findings.join("\n")).not.toContain("generated.integration.test.ts");
+  });
+
+  it("requires exact lint and coverage commands in the quality pipeline", async () => {
+    const packagePath = join(root, "package.json");
+    const packageJson = JSON.parse(filesystem.files.get(packagePath));
+    packageJson.scripts.quality = packageJson.scripts.quality
+      .replace("pnpm lint && ", "")
+      .replace("pnpm test:coverage", "pnpm test:watch");
+    write("package.json", JSON.stringify(packageJson));
+
+    const findings = await inspectGovernance(root);
+    expect(findings).toContain("Canonical quality command omits lint.");
+    expect(findings).toContain(
+      "Canonical quality command omits test:coverage.",
+    );
+  });
+
+  it("rejects skill files outside the native skill directory", async () => {
+    write(
+      "other/sample/SKILL.md",
+      filesystem.files.get(join(root, ".github/skills/sample/SKILL.md")),
+    );
+
+    await expectFinding(
+      "other/sample/SKILL.md: skills must be under .github/skills.",
+    );
+  });
+
   it("accepts inherited instructions and a justified boundary", async () => {
     expect(await inspectGovernance(root)).toEqual([]);
   });
@@ -145,6 +365,46 @@ describe("instruction governance", () => {
       "Package repository must link to the verified Nex UI repository.",
     );
     expect(findings).toContain("Package registry must be GitHub Packages.");
+  });
+
+  it("requires complete GitHub Packages metadata and public access", async () => {
+    const packagePath = join(root, "package.json");
+    const packageJson = JSON.parse(filesystem.files.get(packagePath));
+    packageJson.description = " ";
+    packageJson.keywords = [];
+    packageJson.homepage = "https://github.com/unverified/nex-ui#readme";
+    packageJson.repository.type = "svn";
+    packageJson.bugs.url = "https://github.com/unverified/nex-ui/issues";
+    packageJson.author = { name: "Unknown", url: "https://example.test" };
+    packageJson.license = "MIT";
+    packageJson.publishConfig.access = "restricted";
+    packageJson.publishConfig["//registry.npmjs.org/:_authToken"] = "conflict";
+    write("package.json", JSON.stringify(packageJson));
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "Package description must be a non-empty string.",
+    );
+    expect(findings).toContain(
+      "Package keywords must be a non-empty list of strings.",
+    );
+    expect(findings).toContain(
+      "Package homepage must link to the verified Nex UI documentation site.",
+    );
+    expect(findings).toContain(
+      "Package bugs URL must link to the verified Nex UI issues.",
+    );
+    expect(findings).toContain(
+      "Package author must identify the verified Nex UI owner.",
+    );
+    expect(findings).toContain(
+      "Package license must remain UNLICENSED until the owner chooses one.",
+    );
+    expect(findings).toContain(
+      "Package publishConfig must declare public access.",
+    );
+    expect(findings).toContain(
+      "Conflicting npmjs.com publishing configuration is not allowed.",
+    );
   });
 
   it("requires the root and newly discovered package or application boundaries", async () => {
@@ -198,26 +458,133 @@ describe("instruction governance", () => {
     );
     write("src/AGENTS.md", "line\n".repeat(201));
     await expectFinding("201 physical lines");
-    write("skills/sample/SKILL.md", "line\n".repeat(201));
-    await expectFinding("skills/sample/SKILL.md has 201 physical lines");
+    write(".github/skills/sample/SKILL.md", "line\n".repeat(201));
+    await expectFinding(
+      ".github/skills/sample/SKILL.md has 201 physical lines",
+    );
   });
 
   it("checks documentation and skill references", async () => {
     write(
       "src/AGENTS.md",
-      "[Missing](../docs/missing.md) and `skills/missing/SKILL.md`.\n",
+      "[Missing](../docs/missing.md) and `.github/skills/missing/SKILL.md`.\n",
     );
     await expectFinding(
       "broken documentation or skill reference ../docs/missing.md",
     );
     await expectFinding(
-      "broken documentation or skill reference skills/missing/SKILL.md",
+      "broken documentation or skill reference .github/skills/missing/SKILL.md",
     );
     write(
       "src/AGENTS.md",
-      "[Valid](../README.md) and `skills/sample/SKILL.md`.\n",
+      "[Valid](../README.md) and `.github/skills/sample/SKILL.md`.\n",
     );
     expect(await inspectGovernance(root)).toEqual([]);
+  });
+
+  it("rejects orphaned agent profiles and capabilities without registered owners", async () => {
+    write(
+      ".github/agents/orphan.agent.md",
+      "A profile absent from the capability registry.\n",
+    );
+    configure({
+      ...config(),
+      agentSystem: {
+        ...config().agentSystem,
+        capabilities: [
+          {
+            id: "governance-validation",
+            owner: "missing-agent",
+            status: "implemented",
+          },
+        ],
+      },
+    });
+
+    await expectFinding(
+      ".github/agents/orphan.agent.md is not registered in agentSystem.agents.",
+    );
+    await expectFinding(
+      "Capability governance-validation has no registered agent owner.",
+    );
+    await expectFinding("Agent governance-agent has no owned capability.");
+  });
+
+  it("validates agent tools, skill references, and mandatory sections", async () => {
+    write(
+      ".github/agents/governance-agent.agent.md",
+      [
+        "---",
+        "name: Governance agent",
+        "description: Reviews governance requirements.",
+        "target: github-copilot",
+        "tools: ['read', 'unknown-tool']",
+        "skills: ['missing-skill']",
+        "---",
+        "## Purpose and scope",
+      ].join("\n"),
+    );
+
+    await expectFinding(
+      ".github/agents/governance-agent.agent.md must use tools from agentSystem.allowedTools.",
+    );
+    await expectFinding(
+      ".github/agents/governance-agent.agent.md must reference existing skills.",
+    );
+    await expectFinding(
+      ".github/agents/governance-agent.agent.md is missing ## Procedure and validation.",
+    );
+  });
+
+  it("rejects malformed agent frontmatter", async () => {
+    write(
+      ".github/agents/governance-agent.agent.md",
+      "---\nname: [not valid\n---\n",
+    );
+
+    await expectFinding(
+      ".github/agents/governance-agent.agent.md has invalid YAML frontmatter:",
+    );
+  });
+
+  it("allows documented credential placeholders but rejects literal credentials and secret files", async () => {
+    const literalToken = ["literal-token-value-", "123456"].join("");
+    const githubToken = ["ghp_", "abcdefghijklmnopqrstuvwxyz123456"].join("");
+    const privateKey = ["-----BEGIN ", "RSA PRIVATE KEY-----"].join("");
+    write(
+      ".npmrc",
+      [
+        "@nexglobalorg:registry=https://npm.pkg.github.com",
+        "//npm.pkg.github.com/:_authToken=${GH_PACKAGES_READ_TOKEN}",
+      ].join("\n"),
+    );
+    expect(await inspectGovernance(root)).toEqual([]);
+
+    write(
+      ".npmrc",
+      ["//npm.pkg.github.com/:_authToken=", literalToken].join(""),
+    );
+    let findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      ".npmrc:1: possible committed literal npm auth token",
+    );
+    expect(findings).not.toContain(literalToken);
+
+    write(".npmrc", "@nexglobalorg:registry=https://npm.pkg.github.com");
+    write("docs/github-token.md", ["token: ", githubToken].join(""));
+    write("docs/private.md", privateKey);
+    write("secrets/private.pem", "placeholder");
+    write(".env", "TOKEN=value");
+    findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "docs/github-token.md:1: possible committed GitHub token",
+    );
+    expect(findings).not.toContain(githubToken);
+    expect(findings).toContain(
+      "docs/private.md:1: possible committed private key",
+    );
+    expect(findings).toContain("secrets/private.pem: credential-bearing file");
+    expect(findings).toContain(".env: credential-bearing file");
   });
 
   it("reports generated instructions but leaves external dependencies alone", async () => {
@@ -232,5 +599,49 @@ describe("instruction governance", () => {
     expect(findings).toContain("graphify-out/cache/agents.md");
     expect(findings).not.toContain("node_modules");
     expect(findings).not.toContain("vendor");
+  });
+  it("requires dependency registry rows to match direct package dependencies", async () => {
+    const packagePath = join(root, "package.json");
+    const packageJson = JSON.parse(filesystem.files.get(packagePath));
+    packageJson.dependencies = { "@floating-ui/react": "0.27.20" };
+    write("package.json", JSON.stringify(packageJson));
+    write("docs/engineering/DEPENDENCY_REGISTRY.md", "Documentation.\n");
+
+    let findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "Dependency @floating-ui/react must be documented in docs/engineering/DEPENDENCY_REGISTRY.md.",
+    );
+
+    const validRow =
+      "| `@floating-ui/react` | `0.27.20` | Anchored overlay positioning | MIT; only `src/adapters/floating-ui-adapter.tsx` |";
+    write(
+      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      `| Package | Version | Responsibility | License / import boundary |\n| --- | --- | --- | --- |\n${validRow}\n`,
+    );
+    expect(await inspectGovernance(root)).toEqual([]);
+
+    write(
+      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      `| Package | Version | Responsibility | License / import boundary |\n| --- | --- | --- | --- |\n${validRow.replace("0.27.20", "0.27.19")}\n`,
+    );
+    findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "Dependency registry version for @floating-ui/react must match package.json (0.27.20).",
+    );
+
+    write(
+      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      [
+        "| Package | Version | Responsibility | License / import boundary |",
+        "| --- | --- | --- | --- |",
+        validRow,
+        "| `stale-package` | `1.0.0` | Stale dependency | MIT; none |",
+        "",
+      ].join("\n"),
+    );
+    findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "Dependency registry lists stale-package, which is not a direct package.json dependency.",
+    );
   });
 });

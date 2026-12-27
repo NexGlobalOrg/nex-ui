@@ -2,7 +2,7 @@
   display: block;
   min-width: 0;
   border-radius: var(--nex-radius-sm);
-  background-color: var(--nex-color-surface-muted);
+  background-color: var(--nex-color-skeleton);
   animation: skeleton-pulse var(--nex-motion-loading) var(--nex-motion-ease)
     infinite;
 }
@@ -28,6 +28,6 @@
 
 @keyframes skeleton-pulse {
   50% {
-    opacity: 0.55;
+    opacity: 0.8;
   }
 }

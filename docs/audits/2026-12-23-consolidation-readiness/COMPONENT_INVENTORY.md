@@ -9,24 +9,32 @@ existing scope.
 
 ## Current public catalog
 
-| Capability       | Current evidence                                           | Audit status |
-| ---------------- | ---------------------------------------------------------- | ------------ |
-| Button           | `src/index.ts`; loading contract and tests                 | IMPLEMENTED  |
-| IconButton       | `src/index.ts`; loading contract and tests                 | IMPLEMENTED  |
-| Icon             | `src/index.ts`; vendor-independent icon-name API           | IMPLEMENTED  |
-| TextInput        | `src/index.ts`; native input/invalid/ref contract          | IMPLEMENTED  |
-| Badge            | `src/index.ts`; semantic status variants                   | IMPLEMENTED  |
-| Card             | `src/index.ts`; composable surface                         | IMPLEMENTED  |
-| EmptyState       | `src/index.ts`; consumer-owned copy/action                 | IMPLEMENTED  |
-| Spinner          | `src/index.ts`; accessible/reduced-motion behavior         | IMPLEMENTED  |
-| Skeleton         | `src/index.ts`; decorative/reduced-motion behavior         | IMPLEMENTED  |
-| LoadingState     | `src/index.ts`; localized caller-owned status              | IMPLEMENTED  |
-| ProgressBar      | `src/index.ts`; native determinate/indeterminate semantics | IMPLEMENTED  |
-| CircularProgress | `src/index.ts`; clamped determinate progress               | IMPLEMENTED  |
-| Popover          | `src/index.ts`; scoped dialog/focus behavior               | IMPLEMENTED  |
-| ThemeProvider    | Public export; preference and system resolution            | IMPLEMENTED  |
-| ThemeScope       | Public export; scoped theme overrides                      | IMPLEMENTED  |
-| ThemeSwitcher    | `src/index.ts`; light/dark/system selection                | IMPLEMENTED  |
+| Capability       | Current evidence                                             | Audit status |
+| ---------------- | ------------------------------------------------------------ | ------------ |
+| Button           | `src/index.ts`; loading contract and tests                   | IMPLEMENTED  |
+| IconButton       | `src/index.ts`; loading contract and tests                   | IMPLEMENTED  |
+| Icon             | `src/index.ts`; vendor-independent icon-name API             | IMPLEMENTED  |
+| TextInput        | `src/index.ts`; native input/invalid/ref contract            | IMPLEMENTED  |
+| Select           | `src/index.ts`; typed select-only combobox and listbox       | IMPLEMENTED  |
+| Checkbox         | `src/index.ts`; custom visual with native semantics          | IMPLEMENTED  |
+| CheckboxGroup    | `src/index.ts`; composes Checkbox and shares form name       | IMPLEMENTED  |
+| RadioGroup       | `src/index.ts`; typed native radio group                     | IMPLEMENTED  |
+| Switch           | `src/index.ts`; native checkbox semantics with owned visuals | IMPLEMENTED  |
+| Badge            | `src/index.ts`; semantic status variants                     | IMPLEMENTED  |
+| Card             | `src/index.ts`; composable surface                           | IMPLEMENTED  |
+| EmptyState       | `src/index.ts`; consumer-owned copy/action                   | IMPLEMENTED  |
+| Spinner          | `src/index.ts`; accessible/reduced-motion behavior           | IMPLEMENTED  |
+| Skeleton         | `src/index.ts`; decorative/reduced-motion behavior           | IMPLEMENTED  |
+| LoadingState     | `src/index.ts`; localized caller-owned status                | IMPLEMENTED  |
+| ProgressBar      | `src/index.ts`; native determinate/indeterminate semantics   | IMPLEMENTED  |
+| CircularProgress | `src/index.ts`; clamped determinate progress                 | IMPLEMENTED  |
+| MotionPresence   | `src/index.ts`; interruptible accessible content presence    | IMPLEMENTED  |
+| Popover          | `src/index.ts`; anchored, collision-aware non-modal surface  | IMPLEMENTED  |
+| CommandSearch    | `src/index.ts`; grouped keyboard-navigable search surface    | IMPLEMENTED  |
+| MotionProvider   | `src/index.ts`; system and reduced-motion preference scope   | IMPLEMENTED  |
+| ThemeProvider    | Public export; preference and system resolution              | IMPLEMENTED  |
+| ThemeScope       | Public export; scoped theme overrides                        | IMPLEMENTED  |
+| ThemeSwitcher    | `src/index.ts`; light/dark/system selection                  | IMPLEMENTED  |
 
 ## Required capabilities not supplied as public generic APIs
 
@@ -39,11 +47,11 @@ reusable Nex UI component unless it provides the required public capability.
 | Foundations           | Icon                                                                       | Typography, Text, Heading, Label, Caption, VisuallyHidden, Separator, Spacer, Portal                                                                                                                                       |
 | Actions               | Button, IconButton                                                         | ButtonGroup, ToggleButton, ToggleButtonGroup, SplitButton, Link, CopyButton, FloatingActionButton                                                                                                                          |
 | Inputs                | TextInput                                                                  | TextArea, NumberInput, PasswordInput, SearchInput, MaskedInput, PinInput, InputGroup, EditableText                                                                                                                         |
-| Selection             | —                                                                          | Select, MultiSelect, Combobox, Autocomplete, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, RangeSlider, SegmentedControl, ColorPicker, RatingInput                                                                  |
+| Selection             | Select, Checkbox, CheckboxGroup, RadioGroup, Switch                        | MultiSelect, Combobox, Autocomplete, Slider, RangeSlider, SegmentedControl, ColorPicker, RatingInput                                                                                                                       |
 | Forms                 | —                                                                          | FormField, FormLabel, FieldDescription, FieldError, FieldGroup, FormSection, FormActions, RequiredIndicator                                                                                                                |
 | Date and time         | —                                                                          | Calendar, DatePicker, DateRangePicker, TimePicker, DateTimePicker, MonthPicker, YearPicker                                                                                                                                 |
 | Files and media       | —                                                                          | FileUploader, FileDropzone, FileList, FilePreview, ImageViewer, Image, Avatar, AvatarGroup                                                                                                                                 |
-| Overlays              | Popover                                                                    | Dialog, AlertDialog, ConfirmationDialog, Drawer, Sheet, Tooltip, HoverCard, DropdownMenu, ContextMenu, CommandPalette                                                                                                      |
+| Overlays              | Popover, CommandSearch                                                     | Dialog, AlertDialog, ConfirmationDialog, Drawer, Sheet, Tooltip, HoverCard, DropdownMenu, ContextMenu, CommandPalette                                                                                                      |
 | Data presentation     | Badge, Card                                                                | Table, DataTable, Pagination, FilterBar, SelectionToolbar, ColumnVisibilityControl, StatusIndicator, Tag, StatCard, Accordion, Collapsible, Timeline, TreeView, DescriptionList, KeyValueList, List, ListItem, VirtualList |
 | Feedback              | EmptyState, LoadingState, Spinner, Skeleton, ProgressBar, CircularProgress | Alert, Banner, Toast, NotificationCenter, ErrorState, InlineLoadingIndicator, LoadingOverlay                                                                                                                               |
 | Navigation            | —                                                                          | Tabs, Breadcrumb, Sidebar, NavigationMenu, Menubar, Stepper, BottomNavigation                                                                                                                                              |
@@ -51,20 +59,22 @@ reusable Nex UI component unless it provides the required public capability.
 | Application patterns  | —                                                                          | AppShell, Header, Footer, Toolbar, PageHeader, PageLayout, PageContent, PageSection, SidebarLayout, DashboardLayout, SettingsLayout, ResponsiveNavigationLayout                                                            |
 | Charts                | —                                                                          | LineChart, BarChart, AreaChart, PieChart, DonutChart, ScatterChart, Sparkline, ChartLegend, ChartTooltip                                                                                                                   |
 | Advanced interactions | —                                                                          | KanbanBoard, DragAndDropList, SortableList, TransferList, InfiniteScroll, Carousel, SearchCommand, CodeBlock, JsonViewer                                                                                                   |
-| Theme/configuration   | ThemeProvider, ThemeSwitcher, ThemeScope                                   | LocaleProvider, DirectionProvider, IconProvider, OverlayProvider                                                                                                                                                           |
+| Theme/configuration   | ThemeProvider, ThemeSwitcher, ThemeScope, MotionProvider                   | LocaleProvider, DirectionProvider, IconProvider, OverlayProvider                                                                                                                                                           |
 
 `Spinner` can be composed inline, but there is no separate
 `InlineLoadingIndicator` public contract. The library has no generic `Dialog`
 or `DataTable`; NexSignVault's product dialogs/table do not satisfy those
-library requirements. `ThemeScope` is implemented without portal inheritance;
-portal behavior remains absent.
+library requirements. `Popover` portals into the nearest theme scope and tracks anchor movement.
+Consumers with a nested clipping scope can supply an explicit `portalRoot`.
 
 ## Readiness and verification gaps
 
-- The current 16 public capabilities have implementation, tests, and
-  documentation; Nex UI package stories/gallery cover the existing scope.
-- The prior `pnpm quality` run passed 52 unit tests, four browser tests,
-  package verification, and isolated-consumer verification. Coverage was
+- The public API includes 21 reusable visual/interaction components, plus
+  theme and motion providers/utilities. Their implementation and examples do
+  not satisfy the missing enterprise component families listed above.
+- The prior isolated unit-test run passed 52 unit tests and package and
+  isolated-consumer verification were available then; browser automation was
+  not unit-only policy compliant. Coverage was
   96.33% lines, 89.75% branches, 98.14% functions, and 96.33% statements.
 - No Storybook production-build script was identified. A full Storybook build
   is therefore not reported as passing.

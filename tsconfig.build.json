@@ -8,5 +8,5 @@
     "outDir": "dist/types",
     "types": ["vite/client"]
   },
-  "include": ["src/index.ts"]
+  "include": ["src/index.ts", "src/themes/theme-tokens.ts"]
 }

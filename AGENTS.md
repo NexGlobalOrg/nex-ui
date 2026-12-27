@@ -7,59 +7,138 @@
 - Keep generic components, themes, tokens, accessibility behavior, and reusable
   UI hooks here. Keep product workflows, business state, translations, and
   domain-specific mappings in consuming applications.
-- Expose intentional APIs only from `src/index.ts`; do not import private
-  component paths from consumers.
-- Source modules use `@/` aliases. External generic UI libraries are isolated
-  in an approved adapter; currently only `src/adapters/icon-adapter.tsx`
-  imports Lucide React.
-- Use semantic theme variables for component colors. The token checker enforces
-  light/dark completeness, references, cycles, and component color usage.
+- Expose intentional APIs only from `src/index.ts`; consumers must not import
+  private component paths.
+- Source modules use `@/` aliases. External generic UI libraries are isolated in
+  an approved adapter; currently only `src/adapters/icon-adapter.tsx` imports
+  Lucide React.
+- Use semantic theme variables for component colors. The theme checker enforces
+  light/dark completeness, references, cycles, primary-derived interaction
+  roles, and neutral component color usage.
 - Keep visual styles in CSS Modules unless a token stylesheet requires a
-  namespaced custom property.
+  namespaced custom property. Visual identity, density, typography, radius,
+  spacing, and component decoration are owned by
+  [design governance](./docs/design/README.md),
+  [visual identity](./docs/design/VISUAL_IDENTITY.md),
+  [composition patterns](./docs/design/COMPOSITION_PATTERNS.md), and
+  [design tokens](./docs/design/DESIGN_TOKENS.md). Do not duplicate their
+  numeric rules here.
+- Follow [documentation standards](./docs/engineering/DOCUMENTATION_STANDARDS.md)
+  for README, repository Markdown, screenshots, writing, and maintenance.
+  Update README and affected docs in the same change when public functionality,
+  commands, configuration, architecture, or visual examples change; keep
+  screenshots and the screenshot guide synchronized; run `pnpm docs:check`.
+
+## Design and visual quality
+
+- Before any visible UI/style change, read and apply
+  [accessibility and visual quality](./.github/skills/accessibility-visual-quality/SKILL.md),
+  the [visual identity](./docs/design/VISUAL_IDENTITY.md), the measurable
+  visual standards, AI-generated UI anti-patterns, and measurable acceptance
+  criteria in [composition patterns](./docs/design/COMPOSITION_PATTERNS.md),
+  the token table in [design tokens](./docs/design/DESIGN_TOKENS.md), and the
+  responsive rules in [responsive components](./docs/design/RESPONSIVE_COMPONENTS.md).
+- Reuse existing public components, stories, and patterns before composing a
+  new surface. Nex UI owns generic controls and application-independent
+  compositions; consumers own product workflows, business rules, and
+  route-specific UX.
+- The visual quality gate and visual self-review are mandatory before declaring
+  UI work complete. Inspect the rendered interface for typography, spacing,
+  alignment, proportions, hierarchy, color, responsiveness, states, loading,
+  and themes. When browser inspection is available, capture before-and-after
+  screenshots and compare rendered components against approved Storybook
+  examples. Passing lint, type-checking, or unit tests alone is not evidence of
+  visual quality. If inspection is unavailable, report the result as visually
+  unverified and list uninspected states.
+- Keep interfaces focused, keyboard accessible, localized by the consumer, and
+  independent of vendor-specific types. Preserve native semantics inside
+  narrowly owned Nex UI primitives; never expose browser-default control
+  visuals.
+- Preserve control dimensions across internal states, reserved action slots,
+  constrained long values, trailing chevrons, and shared overlay positioning.
+  Verify rendered geometry manually; static checks and jsdom cannot prove it.
 
 ## Implementation and documentation
 
 - Reuse an existing public component before creating a new one. Check the
-  inventory, gallery, and Graphify when available.
-- Keep interfaces focused, keyboard accessible, localized by the consumer,
-  and independent of vendor-specific types.
+  [component inventory](./docs/design/COMPONENT_INVENTORY.md), gallery, and
+  Graphify when available.
+- Every implemented public component needs behavior tests and a comprehensive
+  showcase documentation entry with live examples, interactive property
+  controls, copyable source, and TypeScript-derived properties;
+  `pnpm docs:components` enforces coverage and contract synchronization. The
+  documentation design and component entry requirements are owned by
+  [documentation design](./docs/design/DOCUMENTATION_DESIGN.md).
+- Gallery examples use real public APIs and production styles, explicit
+  localized labels, responsive/theme/state examples, and manual preview.
+  Browser automation is prohibited.
+- Use structured skeleton compositions for predictable pending content and
+  `LoadingState` for unstructured work. Loading, async feedback, and URL state
+  are owned by [asynchronous feedback](./docs/design/ASYNC_FEEDBACK.md); follow
+  that policy instead of duplicating its complete requirements here.
 - Document exported declarations and public interface properties with
-  meaningful English JSDoc/TSDoc. The public-documentation ESLint rule enforces
-  this contract.
-- Use JSDoc/TSDoc only for source comments. Standalone line, block, CSS, HTML,
-  and shell comments are prohibited; `pnpm check:source-comments` parses actual
-  comments across ESLint-excluded files.
+  meaningful English JSDoc/TSDoc. Centralized JSDoc ESLint rules and the custom
+  Nex UI rule detect structural violations; reviewers verify semantic accuracy.
+  JSDoc/TSDoc is only for source comments; `pnpm check:source-comments` checks
+  CSS, HTML, and shell comments. Follow
+  [source documentation](./docs/engineering/SOURCE_CODE_DOCUMENTATION.md).
 - Preserve strict TypeScript, semantic condition names, explicit errors, and
   accessible native semantics. Do not introduce unsafe `any` or unchecked
   assertions.
 
 ## Validation and governance
 
-- Run the smallest relevant test during implementation, then run `pnpm quality`.
-- Before work, read this file and every `AGENTS.md` on the path from the
-  repository root to the target; tool discovery differs, so do not assume
-  automatic inheritance. Local rules extend, never weaken, ancestors.
-- New directories inherit by default. Evaluate ownership and distinct rules
-  before adding a boundary; follow
-  [instruction governance](./docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md).
-- Every implemented public component needs gallery coverage and behavior tests.
-- Keep `AGENTS.md` and `SKILL.md` files at or below 200 physical lines.
-- Activate applicable workflows from `skills/SKILL_ACTIVATION.md` and
-  `skills/README.md`; update both when the skill system changes.
+- Every implementation, bug fix, refactor, documentation change, dependency
+  change, and configuration change follows the
+  [mandatory implementation workflow](./docs/engineering/IMPLEMENTATION_WORKFLOW.md).
+  Read applicable instructions and skills, create and validate the numbered
+  plan and linked changelog entry before edits, implement with unit tests,
+  execute applicable skills and lint, run affected unit/integration-free tests,
+  type checks, build/architecture checks, correct every finding, record actual
+  results, and create atomic Conventional Commits.
+- Follow
+  [implementation traceability](./docs/engineering/IMPLEMENTATION_TRACEABILITY.md)
+  for record lifecycle, commit trailers, staged validation, and CI ranges.
+- Every implementation record must include a concrete Validation Plan section
+  before implementation starts. Follow that plan, record actual test and
+  quality-gate outcomes, and confirm each acceptance criterion before marking
+  work complete.
+- Commit completed, coherent units of work atomically as each feature, fix, or
+  documentation change is finished. Keep commits scoped, independently valid,
+  and tied to their implementation record; do not batch unrelated work. If the
+  runtime prohibits Git mutation, leave changes unstaged and report the atomic
+  commit boundary for the user.
+- Use `pnpm lint:affected`, `pnpm test:affected`, or `pnpm quality:affected` for graph-backed local affected validation (`pnpm validate:affected` remains a compatibility alias), then run comprehensive `pnpm quality` before final closure. Run the smallest relevant test during implementation.
+- Read this file and every `AGENTS.md` on the path from the repository root to
+  the target; discovery differs, so do not assume automatic inheritance. Local
+  rules extend, never weaken, ancestors. New directories inherit by default;
+  follow [instruction governance](./docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md)
+  before adding a boundary.
+- Keep `AGENTS.md` and `SKILL.md` files at or below 200 physical lines. Activate
+  applicable workflows from [the skill catalog](./.github/skills/README.md) and
+  [activation matrix](./.github/skills/SKILL_ACTIVATION.md); update both when
+  the skill system changes.
 - Maintain the package architecture, component inventory, dependency registry,
-  tests, and Graphify when ownership or relationships change.
-- Follow `docs/engineering/REPOSITORY_HYGIENE.md` for ignore ownership,
-  generated-artifact tracking, secret handling, and package distribution.
-- Gallery examples use real public APIs and production styles, explicit
-  localized labels and responsive, theme and state examples; update browser
-  accessibility and visual coverage.
-- CI installs from the frozen lockfile and runs `pnpm quality` with Playwright.
-  Hooks must propagate failures; pre-push runs the full suite. Do not publish
-  or deploy without authorization.
+  tests, and Graphify when ownership or relationships change. Follow
+  [repository hygiene](./docs/engineering/REPOSITORY_HYGIENE.md) for ignore
+  ownership, generated artifacts, secrets, and package distribution.
+- CI installs from the frozen lockfile and runs unit-only `pnpm quality`. Hooks
+  must propagate failures; pre-push runs the full suite. Do not publish or
+  deploy without authorization. For package artifacts, GitHub Packages,
+  authentication, or consumer compatibility, follow
+  [package release governance](./.github/skills/package-release-validation/SKILL.md)
+  and its canonical distribution contracts.
+- Custom rules belong only in `packages/eslint-plugin-nex-ui`; evaluate
+  maintained rules first, register and enable each rule as an error, document
+  and test it, and keep it directly loadable by editor ESLint. Do not create
+  redundant standalone source validators.
+- The unit-test-only policy and canonical quality gates are owned by
+  [quality gates](./docs/engineering/QUALITY_GATES.md) and
+  [quality-gate integrity](./.github/skills/quality-gate-integrity/SKILL.md).
 
 ### Zero validation suppression policy
 
-- Never suppress, ignore, hide, bypass or weaken mandatory validation findings.
+- Never suppress, ignore, hide, bypass, or weaken mandatory validation findings.
 - This prohibition applies to ESLint, TypeScript, dependency-cruiser, tests,
   coverage, Stylelint, formatting, package verification, documentation, skills,
   source comments, and all other quality gates.
@@ -69,11 +148,4 @@
 - Flat ESLint config must retain `noInlineConfig: true`, zero tolerated
   warnings, and unused inline configuration errors.
 - Fix the underlying cause while preserving behavior. Report a genuine blocker
-  instead of weakening a gate.
-- Local instructions must never weaken this policy.
-
-Canonical procedures: [quality gates](./docs/engineering/QUALITY_GATES.md),
-[source documentation](./docs/engineering/SOURCE_CODE_DOCUMENTATION.md), and
-[quality-gate-integrity](./skills/quality-gate-integrity/SKILL.md). Loading
-primitive ownership and semantics are documented in
-[asynchronous feedback](./docs/design/ASYNC_FEEDBACK.md).
+  instead of weakening a gate. Local instructions must never weaken this policy.

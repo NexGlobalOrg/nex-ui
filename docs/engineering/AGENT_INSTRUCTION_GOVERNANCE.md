@@ -11,8 +11,9 @@ weaken its ancestors. Activate applicable workflows via the skill matrix.
 The repository root and every independently maintained package/application
 identified by a `package.json` require instructions. `src/modules`, if added,
 and registered business module roots have one instruction file per immediate
-module directory. The present repository has no such modules or nested packages. Other boundaries
-are registered in `agents.config.json` with an architectural justification.
+module directory. The present repository has no such business modules. Other
+boundaries are registered in `agents.config.json` with an architectural justification.
+The private ESLint plugin is a nested package and owns its own instructions.
 Directory creation alone does not establish a boundary.
 
 For example, `src/components/actions/Button.tsx` inherits root, `src`, and
