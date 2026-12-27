@@ -58,13 +58,29 @@ changes only `package.json` and `.release-please-manifest.json` with matching
 versions. Ordinary commits still require Commitlint and the implementation
 trailer and record rules.
 
-Creating a pull request with the repository `GITHUB_TOKEN` requires the owner
-to enable **Allow GitHub Actions to create and approve pull requests** in the
-repository Actions settings, which is currently disabled. Alternatively,
-configure an optional fine-grained `RELEASE_PLEASE_TOKEN` secret with
-`contents: write`, `pull-requests: write`, and `issues: write` for the
-repository; the workflow falls back to `github.token` when the secret is
-absent. Publish authentication always uses the native `GITHUB_TOKEN`.
+Creating a pull request with the repository `GITHUB_TOKEN` requires the
+organization and repository Actions workflow permission
+`can_approve_pull_request_reviews` to be enabled (**Allow GitHub Actions to
+create and approve pull requests**). The organization policy gates the
+repository setting: a repository update fails with HTTP 409 while the
+organization policy is off. Both are enabled, while
+`default_workflow_permissions` stays `read`, so every job still declares its
+own minimal `permissions`. Check both values with
+`gh api orgs/NexGlobalOrg/actions/permissions/workflow` and
+`gh api repos/NexGlobalOrg/nex-ui/actions/permissions/workflow` before
+diagnosing a release pull-request failure.
+
+The workflow keeps an optional narrow alternative: a fine-grained
+`RELEASE_PLEASE_TOKEN` secret (or a GitHub App installation token) with
+`contents: write`, `pull-requests: write`, and `issues: write` for this
+repository only. The plan and finalize jobs use
+`secrets.RELEASE_PLEASE_TOKEN || github.token`, so a narrower credential can be
+adopted without workflow changes. Publish authentication always uses the native
+`GITHUB_TOKEN`. No workflow approves pull requests, no long-lived personal
+access token is stored, and `main` protections are unchanged.
+
+A release candidate that is detected on `main` and a dry-run
+`workflow_dispatch` both avoid creating pull requests, tags, or publications.
 
 ## Ordered pipeline
 

@@ -5,6 +5,7 @@
 ### Fixed
 
 - [IMP-0110 — GitHub squash subject suffix allowance](docs/implementation-plan/0110-github-squash-subject-suffix.md): COMPLETED: accept the generated ` (#N)` GitHub squash subject suffix when the underlying Conventional header fits the 72-character limit, unblocking ranges that contain commit `6c26b1e`.
+- [IMP-0101 — Release workflow pull request authentication](docs/implementation-plan/0101-release-workflow-pull-request-authentication.md): In progress: enable the documented organization and repository Actions policy so the short-lived Release workflow token can create the Release Please pull request, with the requirement, alternatives, and workflow-contract checks recorded.
 
 ### Changed
 
