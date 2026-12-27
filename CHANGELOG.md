@@ -4,7 +4,7 @@
 
 ### Changed
 
-- [IMP-0099 — GitHub squash merge and commit traceability](docs/implementation-plan/0099-github-squash-merge-traceability.md): COMPLETED: squash commits now use the pull request title and body, pull request messages are validated before merge, GitHub multi-commit squash sections and several implementation references are supported, and every reference must exist, be changed by the same commit, and publish an Unreleased changelog entry.
+- [IMP-0099 — GitHub squash merge and commit traceability](docs/implementation-plan/0099-github-squash-merge-traceability.md): COMPLETED: squash commits now use the pull request title and body, pull request messages are validated before merge, GitHub multi-commit squash sections, the generated GitHub footer, and several implementation references are supported, and every reference must exist, be changed by the same commit, and publish an Unreleased changelog entry.
 
 ### Fixed
 
