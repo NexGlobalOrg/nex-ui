@@ -70,5 +70,6 @@ selection, date/time, file/media, overlay, data-display, navigation, feedback,
 application-pattern, and hook catalogs still require implementation and review.
 The Switch and MultiSelect tranches add two verified public selection controls;
 the remaining catalog gaps are open and are not verified capabilities.
-The current audit records every requested capability and its observed public
-status in [IMP-003](../implementation-plan/003-documentation-structure-standardization.md).
+The unresolved gap catalog from the removed dated audit snapshot is preserved in
+[IMP-003](../implementation-plan/003-documentation-structure-standardization.md);
+this inventory remains authoritative for current public components.
