@@ -1,0 +1,14 @@
+.switcher {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: var(--nex-space-2);
+  color: var(--nex-color-text-secondary);
+  font-size: var(--nex-font-size-sm);
+}
+
+.select {
+  width: var(--nex-theme-control-width);
+  min-width: 0;
+}

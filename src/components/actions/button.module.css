@@ -1,0 +1,202 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nex-button-content-gap);
+  border: var(--nex-border-width) solid transparent;
+  border-radius: var(--nex-button-radius);
+  font: inherit;
+  font-size: var(--nex-button-font-size-md);
+  font-weight: var(--nex-font-weight-medium);
+  line-height: var(--nex-line-height-normal);
+  max-width: 100%;
+  min-height: var(--nex-interactive-target-min-size);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+  transition:
+    color var(--nex-motion-fast) var(--nex-motion-ease),
+    background-color var(--nex-motion-fast) var(--nex-motion-ease),
+    border-color var(--nex-motion-fast) var(--nex-motion-ease),
+    transform var(--nex-motion-fast) var(--nex-motion-ease);
+}
+
+.buttonContent {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nex-button-content-gap);
+}
+
+.buttonLabel {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--nex-button-content-gap);
+}
+
+.loadingSpinner {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.button[data-loading="true"] .loadingSpinner {
+  position: absolute;
+  inset-block-start: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.button[data-loading="true"] .buttonLabel,
+.button[data-loading="true"][data-content-layout="custom"]
+  > :not(.loadingSpinner) {
+  opacity: 0;
+}
+
+.button[data-loading="true"][data-content-layout="custom"] {
+  -webkit-text-fill-color: transparent;
+}
+
+.button:focus-visible {
+  outline: var(--nex-focus-width) solid var(--nex-color-focus-ring);
+  outline-offset: var(--nex-focus-offset);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(var(--nex-motion-scale-enter));
+}
+
+.button:disabled:not([data-loading="true"]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button:disabled[data-loading="true"] {
+  cursor: wait;
+}
+
+.primary {
+  color: var(--nex-color-primary-foreground);
+  background-color: var(--nex-color-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--nex-color-primary-hover);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--nex-color-primary-active);
+}
+
+.secondary {
+  color: var(--nex-color-secondary-foreground);
+  background-color: var(--nex-color-secondary);
+}
+
+.outline {
+  color: var(--nex-color-text-primary);
+  border-color: var(--nex-color-border);
+  background-color: var(--nex-color-surface);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--nex-color-surface-muted);
+}
+
+.ghost {
+  color: var(--nex-color-text-secondary);
+  background-color: transparent;
+}
+
+.secondary:hover:not(:disabled),
+.ghost:hover:not(:disabled) {
+  background-color: var(--nex-color-accent);
+}
+
+.destructive {
+  color: var(--nex-color-danger);
+  border-color: var(--nex-color-danger-border);
+  background-color: var(--nex-color-danger-background);
+}
+
+.destructive:hover:not(:disabled) {
+  border-color: var(--nex-color-danger);
+}
+
+.sm {
+  min-height: max(
+    var(--nex-control-height-sm),
+    var(--nex-interactive-target-min-size)
+  );
+  padding-inline: var(--nex-button-padding-inline-sm);
+  font-size: var(--nex-button-font-size-sm);
+}
+
+.md {
+  min-height: max(
+    var(--nex-control-height-md),
+    var(--nex-interactive-target-min-size)
+  );
+  padding-inline: var(--nex-button-padding-inline-md);
+  font-size: var(--nex-button-font-size-md);
+}
+
+.lg {
+  min-height: max(
+    var(--nex-control-height-lg),
+    var(--nex-interactive-target-min-size)
+  );
+  padding-inline: var(--nex-button-padding-inline-lg);
+  font-size: var(--nex-button-font-size-lg);
+}
+
+.icon {
+  position: relative;
+  width: var(--nex-interactive-target-min-size);
+  height: var(--nex-interactive-target-min-size);
+  min-height: var(--nex-interactive-target-min-size);
+  padding: 0;
+}
+
+.iconButton {
+  position: relative;
+}
+
+.iconButton:where([aria-pressed="true"], [aria-expanded="true"]) {
+  color: var(--nex-color-accent-foreground);
+  background-color: var(--nex-color-accent);
+}
+
+.iconButton:where([aria-pressed="true"], [aria-expanded="true"]):hover:not(
+    :disabled
+  ) {
+  background-color: var(--nex-color-accent);
+}
+
+.loadingSpinner > span {
+  border-color: currentcolor;
+  border-right-color: transparent;
+}
+
+.loadingAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition-duration: var(--nex-motion-instant);
+  }
+}

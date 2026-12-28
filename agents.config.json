@@ -1,0 +1,240 @@
+{
+  "maxLines": 200,
+  "specialized": {
+    ".github": "Workspace custom agents and skills use native Copilot discovery and stay aligned with CI configuration.",
+    "docs": "Canonical architecture, engineering, design and distribution documentation have distinct accuracy requirements.",
+    "scripts": "Repository-wide validators and package verification require actionable diagnostics and focused tests.",
+    "src": "Package implementation owns dependency direction, theme contracts, accessibility and public exports.",
+    "src/components": "The shared component API has specific accessibility, interaction, token and testing invariants.",
+    "tests": "Tests own observable contracts, browser accessibility and visual baseline review.",
+    "docs/implementation-plan": "Numbered engineering records and their plan-specific authoring rules are an independent governance boundary."
+  },
+  "moduleRoots": [],
+  "agentSystem": {
+    "harness": "vscode-copilot",
+    "agentsDirectory": ".github/agents",
+    "skillsDirectory": ".github/skills",
+    "inventory": "docs/engineering/AGENT_ECOSYSTEM.md",
+    "maxDefinitionLines": 200,
+    "requiredSections": [
+      "## Purpose and scope",
+      "## Activation, inputs, and outputs",
+      "## Skills and canonical sources",
+      "## Permissions and boundaries",
+      "## Procedure and validation",
+      "## Completion, escalation, and handoff"
+    ],
+    "allowedTools": [
+      "read",
+      "search",
+      "edit",
+      "execute",
+      "agent",
+      "web",
+      "todo"
+    ],
+    "readOnlyAgents": [
+      "requirements-analyst",
+      "software-architect",
+      "dependency-reviewer",
+      "code-reviewer",
+      "security-reviewer",
+      "performance-reviewer",
+      "governance-reviewer",
+      "component-api-reviewer",
+      "ui-ux-specialist",
+      "native-control-reviewer",
+      "vendor-encapsulation-reviewer"
+    ],
+    "agents": [
+      "orchestrator",
+      "requirements-analyst",
+      "software-architect",
+      "typescript-specialist",
+      "eslint-specialist",
+      "unit-test-specialist",
+      "code-reviewer",
+      "security-reviewer",
+      "performance-reviewer",
+      "dependency-reviewer",
+      "documentation-specialist",
+      "governance-reviewer",
+      "quality-gate-validator",
+      "design-system-architect",
+      "component-implementer",
+      "component-api-reviewer",
+      "ui-ux-specialist",
+      "floating-overlay-specialist",
+      "native-control-reviewer",
+      "vendor-encapsulation-reviewer",
+      "package-distribution-specialist"
+    ],
+    "capabilities": [
+      {
+        "id": "orchestrator",
+        "owner": "orchestrator",
+        "status": "implemented"
+      },
+      {
+        "id": "requirements-analyst",
+        "owner": "requirements-analyst",
+        "status": "implemented"
+      },
+      {
+        "id": "implementation-planner",
+        "owner": "requirements-analyst",
+        "status": "implemented"
+      },
+      {
+        "id": "impact-analyst",
+        "owner": "requirements-analyst",
+        "status": "implemented"
+      },
+      {
+        "id": "software-architect",
+        "owner": "software-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "typescript-specialist",
+        "owner": "typescript-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "eslint-specialist",
+        "owner": "eslint-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "unit-test-specialist",
+        "owner": "unit-test-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "code-reviewer",
+        "owner": "code-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "security-reviewer",
+        "owner": "security-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "performance-reviewer",
+        "owner": "performance-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "dependency-reviewer",
+        "owner": "dependency-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "documentation-specialist",
+        "owner": "documentation-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "governance-reviewer",
+        "owner": "governance-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "git-release-specialist",
+        "owner": "governance-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "quality-gate-validator",
+        "owner": "quality-gate-validator",
+        "status": "implemented"
+      },
+      {
+        "id": "design-system-architect",
+        "owner": "design-system-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "component-implementer",
+        "owner": "component-implementer",
+        "status": "implemented"
+      },
+      {
+        "id": "component-reuse-reviewer",
+        "owner": "software-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "component-api-reviewer",
+        "owner": "component-api-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "ui-ux-specialist",
+        "owner": "ui-ux-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "design-token-specialist",
+        "owner": "design-system-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "theme-specialist",
+        "owner": "design-system-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "motion-design-specialist",
+        "owner": "design-system-architect",
+        "status": "implemented"
+      },
+      {
+        "id": "floating-overlay-specialist",
+        "owner": "floating-overlay-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "accessibility-specialist",
+        "owner": "ui-ux-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "responsive-design-specialist",
+        "owner": "ui-ux-specialist",
+        "status": "implemented"
+      },
+      {
+        "id": "native-control-reviewer",
+        "owner": "native-control-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "vendor-encapsulation-reviewer",
+        "owner": "vendor-encapsulation-reviewer",
+        "status": "implemented"
+      },
+      {
+        "id": "form-component-specialist",
+        "owner": "component-implementer",
+        "status": "implemented"
+      },
+      {
+        "id": "async-interaction-specialist",
+        "owner": "component-implementer",
+        "status": "implemented"
+      },
+      {
+        "id": "storybook-specialist",
+        "owner": "component-implementer",
+        "status": "implemented"
+      },
+      {
+        "id": "package-distribution-specialist",
+        "owner": "package-distribution-specialist",
+        "status": "implemented"
+      }
+    ]
+  }
+}

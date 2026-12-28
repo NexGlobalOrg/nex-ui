@@ -1,0 +1,76 @@
+.root {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--nex-space-2);
+  overflow: hidden;
+  border-radius: var(--nex-radius-full);
+  background-color: var(--nex-color-surface-muted);
+}
+
+.root[data-nex-motion-indeterminate="true"]::before {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 35%;
+  border-radius: inherit;
+  background-color: var(--nex-color-primary);
+  content: "";
+  animation: progress-indeterminate var(--nex-motion-loading)
+    var(--nex-motion-ease) infinite;
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  border: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  color: var(--nex-color-primary);
+}
+
+.progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background-color: transparent;
+}
+
+.progress::-webkit-progress-value {
+  border-radius: inherit;
+  background-color: currentcolor;
+  transition: width var(--nex-motion-normal) var(--nex-motion-ease);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: inherit;
+  background-color: currentcolor;
+  transition: width var(--nex-motion-normal) var(--nex-motion-ease);
+}
+
+.root[data-nex-motion-indeterminate="true"] .progress::-webkit-progress-value,
+.root[data-nex-motion-indeterminate="true"] .progress::-moz-progress-bar {
+  background-color: transparent;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::-webkit-progress-value,
+  .progress::-moz-progress-bar {
+    transition-duration: var(--nex-motion-instant);
+  }
+
+  .root[data-nex-motion-indeterminate="true"]::before {
+    animation: none;
+  }
+}
+
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}

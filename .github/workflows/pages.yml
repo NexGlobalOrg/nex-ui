@@ -1,0 +1,74 @@
+name: Deploy Showcase
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+      - name: Restore validation cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache
+          key: >-
+            validation-${{ runner.os }}-${{
+            hashFiles('pnpm-lock.yaml', 'eslint.config.mjs', 'stylelint.config.mjs',
+            'vitest.config.ts', 'tsconfig*.json') }}
+          restore-keys: |
+            validation-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - name: Validate implementation records and commit range
+        env:
+          BASE_SHA: ${{ github.event.before || github.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: pnpm lint:commits -- "$BASE_SHA" "$HEAD_SHA"
+      - run: pnpm audit --registry=https://registry.npmjs.org
+      - name: Complete quality pipeline
+        run: pnpm quality
+      - name: Build production showcase
+        run: pnpm build:showcase
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: showcase/dist
+
+  deploy:
+    needs: build
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

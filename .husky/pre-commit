@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+set -e
+pnpm implementation:validate -- --staged
+pnpm check:release
+pnpm lint:affected
+pnpm test:affected
