@@ -12,17 +12,17 @@ consumer/application boundary questions.
 
 ## Implementation
 
-1. Read `AGENTS.md`, `docs/architecture/PACKAGE_ARCHITECTURE.md`,
-   `COMPONENT_ARCHITECTURE.md`, and `DEPENDENCY_RULES.md`.
+1. Read `AGENTS.md`, `docs/architecture/package-architecture.md`,
+   `component-architecture.md`, and `dependency-rules.md`.
 2. Trace the relevant imports from `src/index.ts` to source modules and check
    the component inventory before creating abstractions.
 3. Keep generic UI, tokens, keyboard behavior, and adapter contracts in Nex UI.
    Keep domain models, records, product status mappings, API clients,
    translations, persistence, and workflows in the consuming application.
    Asynchronous state follows the
-   [loading feedback contract](../../../docs/design/ASYNC_FEEDBACK.md).
+   [loading feedback contract](../../../docs/design/async-feedback.md).
    Showcase documentation stays route-based with per-component pages and one
-   shared template per the [documentation design standards](../../../docs/design/DOCUMENTATION_DESIGN.md).
+   shared template per the [documentation design standards](../../../docs/design/documentation-design.md).
 4. Route consumers through public package exports. Use `@/` for source imports.
    Preserve one-way dependencies and isolate vendor imports in an approved
    adapter.

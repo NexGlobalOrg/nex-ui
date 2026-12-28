@@ -7,7 +7,7 @@
 - Keep public props owned by Nex UI; do not expose vendor types.
 - Use semantic tokens, visible keyboard focus, and appropriate disabled,
   loading, invalid, and selected states.
-- Follow [responsive component policy](../../docs/design/RESPONSIVE_COMPONENTS.md)
+- Follow [responsive component policy](../../docs/design/responsive-components.md)
   for spacing, narrow containers, overflow and manual visual verification.
 - Table columns require effective minimum widths and one authoritative column
   alignment (`left`, `center`, or `right`) shared by the header, body cells,

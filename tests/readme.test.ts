@@ -93,7 +93,7 @@ const packageJson = JSON.parse(
 const indexSource = readFileSync(join(rootDirectory, "src/index.ts"), "utf8");
 const screenshotGuidePath = join(
   rootDirectory,
-  "docs/engineering/SCREENSHOT_GENERATION.md",
+  "docs/engineering/screenshot-generation.md",
 );
 const screenshotRootDirectory = "docs/screenshots";
 const readmeScreenshotDirectory = "docs/screenshots/readme";
@@ -374,7 +374,7 @@ function validateScreenshotManifest(input: ScreenshotManifestInput): string[] {
     }
     if (!input.guideContent.includes(fileName)) {
       findings.push(
-        `README screenshot is not listed in docs/engineering/SCREENSHOT_GENERATION.md: ${fileName}.`,
+        `README screenshot is not listed in docs/engineering/screenshot-generation.md: ${fileName}.`,
       );
     }
   }
@@ -845,7 +845,7 @@ function validateReadme(content: string): string[] {
   }
   if (!existsSync(screenshotGuidePath)) {
     findings.push(
-      "README screenshot guide docs/engineering/SCREENSHOT_GENERATION.md is missing.",
+      "README screenshot guide docs/engineering/screenshot-generation.md is missing.",
     );
   }
   const screenshotDirectoryPath = join(
@@ -1009,9 +1009,9 @@ function validateReadme(content: string): string[] {
     "https://npm.pkg.github.com",
     "pnpm quality",
     "pnpm storybook",
-    "docs/design/COMPONENT_INVENTORY.md",
-    "docs/engineering/DOCUMENTATION_STANDARDS.md",
-    "docs/engineering/SCREENSHOT_GENERATION.md",
+    "docs/design/component-inventory.md",
+    "docs/engineering/documentation-standards.md",
+    "docs/engineering/screenshot-generation.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "No license has been assigned to this project",
@@ -1071,7 +1071,7 @@ describe("README", () => {
     expect(
       validateReadme(
         readme.replace(
-          "./docs/design/COMPONENT_INVENTORY.md",
+          "./docs/design/component-inventory.md",
           "./docs/design/MISSING.md",
         ),
       ).join("\n"),
@@ -1181,7 +1181,7 @@ describe("README screenshots", () => {
     expect(findings).toContain("only WebP screenshots");
     expect(findings).toContain("must be 1440x1000 for desktop");
     expect(findings).toContain(
-      "not listed in docs/engineering/SCREENSHOT_GENERATION.md",
+      "not listed in docs/engineering/screenshot-generation.md",
     );
     expect(findings).toContain(
       "alt text must describe the view and light theme",

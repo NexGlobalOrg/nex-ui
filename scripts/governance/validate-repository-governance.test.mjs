@@ -42,27 +42,28 @@ import {
 const root = "/governance";
 const docs = [
   "README.md",
-  "docs/architecture/PACKAGE_ARCHITECTURE.md",
-  "docs/architecture/COMPONENT_ARCHITECTURE.md",
-  "docs/architecture/DEPENDENCY_RULES.md",
-  "docs/architecture/PUBLIC_API.md",
-  "docs/design/COMPONENT_INVENTORY.md",
-  "docs/design/DESIGN_TOKENS.md",
-  "docs/design/DOCUMENTATION_DESIGN.md",
-  "docs/design/THEME_ARCHITECTURE.md",
-  "docs/design/THEME_CUSTOMIZATION.md",
-  "docs/engineering/CODE_QUALITY_POLICY.md",
-  "docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md",
-  "docs/engineering/DEPENDENCY_REGISTRY.md",
-  "docs/engineering/QUALITY_GATES.md",
-  "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
-  "docs/engineering/REPOSITORY_HYGIENE.md",
-  "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
-  "docs/engineering/AGENT_ECOSYSTEM.md",
-  "docs/distribution/PACKAGE_BUILD.md",
-  "docs/distribution/LOCAL_DEVELOPMENT.md",
-  "docs/distribution/RELEASE_PROCESS.md",
-  "docs/distribution/SHOWCASE_DEPLOYMENT.md",
+  "docs/architecture/package-architecture.md",
+  "docs/architecture/component-architecture.md",
+  "docs/architecture/dependency-rules.md",
+  "docs/architecture/public-api.md",
+  "docs/design/component-inventory.md",
+  "docs/design/design-tokens.md",
+  "docs/design/documentation-design.md",
+  "docs/design/theme-architecture.md",
+  "docs/design/theme-customization.md",
+  "docs/engineering/quality-gates.md",
+  "docs/engineering/agent-governance.md",
+  "docs/engineering/dependency-registry.md",
+  "docs/engineering/quality-gates.md",
+  "docs/engineering/implementation-workflow.md",
+  "docs/engineering/repository-hygiene.md",
+  "docs/engineering/source-code-documentation.md",
+  "docs/engineering/implementation-traceability.md",
+  "docs/engineering/agent-governance.md",
+  "docs/distribution/package-build.md",
+  "docs/distribution/local-development.md",
+  "docs/distribution/release-process.md",
+  "docs/distribution/showcase-deployment.md",
 ];
 /**
  * Creates the valid baseline governance registry used by the tests.
@@ -81,7 +82,7 @@ const config = () => ({
     harness: "vscode-copilot",
     agentsDirectory: ".github/agents",
     skillsDirectory: ".github/skills",
-    inventory: "docs/engineering/AGENT_ECOSYSTEM.md",
+    inventory: "docs/engineering/agent-governance.md",
     maxDefinitionLines: 200,
     requiredSections: [
       "## Purpose and scope",
@@ -163,7 +164,7 @@ beforeEach(() => {
     "## 39. Validation Plan\n## 40. Mandatory Implementation Workflow\n1. Read applicable AGENTS.md files and skills.\n12. Create atomic Conventional Commits.\n",
   );
   write(
-    "docs/engineering/AGENT_ECOSYSTEM.md",
+    "docs/engineering/agent-governance.md",
     "governance-agent governance-validation\n",
   );
   write("AGENTS.md", "Retain noInlineConfig and zero tolerated warnings.\n");
@@ -805,23 +806,23 @@ describe("instruction governance", () => {
     const packageJson = JSON.parse(filesystem.files.get(packagePath));
     packageJson.dependencies = { "@floating-ui/react": "0.27.20" };
     write("package.json", JSON.stringify(packageJson));
-    write("docs/engineering/DEPENDENCY_REGISTRY.md", "Documentation.\n");
+    write("docs/engineering/dependency-registry.md", "Documentation.\n");
 
     let findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
-      "Dependency @floating-ui/react must be documented in docs/engineering/DEPENDENCY_REGISTRY.md.",
+      "Dependency @floating-ui/react must be documented in docs/engineering/dependency-registry.md.",
     );
 
     const validRow =
       "| `@floating-ui/react` | `0.27.20` | Anchored overlay positioning | MIT; only `src/adapters/floating-ui-adapter.tsx` |";
     write(
-      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      "docs/engineering/dependency-registry.md",
       `| Package | Version | Responsibility | License / import boundary |\n| --- | --- | --- | --- |\n${validRow}\n`,
     );
     expect(await inspectGovernance(root)).toEqual([]);
 
     write(
-      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      "docs/engineering/dependency-registry.md",
       `| Package | Version | Responsibility | License / import boundary |\n| --- | --- | --- | --- |\n${validRow.replace("0.27.20", "0.27.19")}\n`,
     );
     findings = (await inspectGovernance(root)).join("\n");
@@ -830,7 +831,7 @@ describe("instruction governance", () => {
     );
 
     write(
-      "docs/engineering/DEPENDENCY_REGISTRY.md",
+      "docs/engineering/dependency-registry.md",
       [
         "| Package | Version | Responsibility | License / import boundary |",
         "| --- | --- | --- | --- |",
@@ -842,6 +843,56 @@ describe("instruction governance", () => {
     findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
       "Dependency registry lists stale-package, which is not a direct package.json dependency.",
+    );
+  });
+});
+
+describe("documentation structure policy", () => {
+  it("rejects dated audit snapshot paths and uppercase documentation filenames", async () => {
+    write(
+      "docs/audits/2026-12-23-consolidation-readiness/report.md",
+      "Snapshot.\n",
+    );
+    write("docs/engineering/UPPER_NAME.md", "Legacy.\n");
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      "documentation must use an enduring responsibility category",
+    );
+    expect(findings).toContain(
+      "dated, temporary, audit-snapshot, or milestone documentation paths are prohibited",
+    );
+    expect(findings).toContain(
+      "documentation filenames must use lowercase kebab-case",
+    );
+  });
+
+  it("rejects prohibited documentation categories, empty directories, and broken internal references", async () => {
+    write(
+      "docs/engineering/guide.md",
+      "See [missing](./missing-guide.md) and ![asset](../screenshots/readme/missing.webp).\n",
+    );
+    directory("docs/engineering/empty-folder");
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain("empty documentation directory is prohibited");
+    expect(findings).toContain(
+      "broken documentation or asset reference ./missing-guide.md",
+    );
+    expect(findings).toContain(
+      "broken documentation or asset reference ../screenshots/readme/missing.webp",
+    );
+    write("docs/engineering/guide.md", "Documentation.\n");
+  });
+
+  it("allows conventional names, numbered plans, lowercase kebab-case docs and preserved assets", async () => {
+    write("docs/engineering/kebab-case-guide.md", "Documentation.\n");
+    write("docs/implementation-plan/003-valid-plan.md", "Plan.\n");
+    write("docs/screenshots/readme/overview-light-desktop.webp", "asset");
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).not.toContain(
+      "documentation filenames must use lowercase kebab-case",
+    );
+    expect(findings).not.toContain(
+      "dated, temporary, audit-snapshot, or milestone documentation paths are prohibited",
     );
   });
 });

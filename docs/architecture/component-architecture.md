@@ -25,5 +25,5 @@ composition meets the requirement, and add an API only for a distinct reusable
 responsibility. Every implemented public component requires a story, focused
 behavior tests, and theme/accessibility coverage appropriate to its behavior.
 
-See the [component inventory](../design/COMPONENT_INVENTORY.md) and
+See the [component inventory](../design/component-inventory.md) and
 [reuse-first skill](../../.github/skills/component-development/SKILL.md).

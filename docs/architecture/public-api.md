@@ -167,7 +167,7 @@ Controlled state, boundary disabling and page-change callbacks are unchanged.
 
 Consumers must import the stylesheet and place components under a
 `ThemeProvider` when they need preference controls. See the [README](../../README.md)
-for minimal usage and [theme architecture](../design/THEME_ARCHITECTURE.md)
+for minimal usage and [theme architecture](../design/theme-architecture.md)
 for preference behavior.
 Every exported public UI component is documented in the standalone showcase
 (`showcase/src/documentation/`), which is the authoritative usage reference

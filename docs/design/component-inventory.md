@@ -60,7 +60,7 @@ included in the successful package quality and isolated-consumer checks. The
 exists.
 
 Motion tokens, preference handling, presence ownership, and accessibility
-guidance are documented in [the motion system](./MOTION_SYSTEM.md). The gallery
+guidance are documented in [the motion system](./motion-system.md). The gallery
 contains a Motion Presence example with selectable system, reduced, and no
 motion preferences.
 
@@ -71,4 +71,4 @@ application-pattern, and hook catalogs still require implementation and review.
 The Switch and MultiSelect tranches add two verified public selection controls;
 the remaining catalog gaps are open and are not verified capabilities.
 The current audit records every requested capability and its observed public
-status in [the consolidation capability inventory](../audits/2026-12-23-consolidation-readiness/COMPONENT_INVENTORY.md).
+status in [IMP-003](../implementation-plan/003-documentation-structure-standardization.md).

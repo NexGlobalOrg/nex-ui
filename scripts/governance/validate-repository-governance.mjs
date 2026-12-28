@@ -52,29 +52,28 @@ const generatedDirectories = new Set([
 ]);
 const requiredDocumentation = [
   "README.md",
-  "docs/architecture/PACKAGE_ARCHITECTURE.md",
-  "docs/architecture/COMPONENT_ARCHITECTURE.md",
-  "docs/architecture/DEPENDENCY_RULES.md",
-  "docs/architecture/PUBLIC_API.md",
-  "docs/design/COMPONENT_INVENTORY.md",
-  "docs/design/DESIGN_TOKENS.md",
-  "docs/design/DOCUMENTATION_DESIGN.md",
-  "docs/design/THEME_ARCHITECTURE.md",
-  "docs/design/THEME_CUSTOMIZATION.md",
-  "docs/engineering/CODE_QUALITY_POLICY.md",
-  "docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md",
-  "docs/engineering/DEPENDENCY_REGISTRY.md",
-  "docs/engineering/QUALITY_GATES.md",
-  "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
-  "docs/engineering/REPOSITORY_HYGIENE.md",
-  "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
-  "docs/distribution/PACKAGE_BUILD.md",
-  "docs/distribution/LOCAL_DEVELOPMENT.md",
-  "docs/distribution/RELEASE_PROCESS.md",
-  "docs/distribution/SHOWCASE_DEPLOYMENT.md",
+  "docs/architecture/package-architecture.md",
+  "docs/architecture/component-architecture.md",
+  "docs/architecture/dependency-rules.md",
+  "docs/architecture/public-api.md",
+  "docs/design/component-inventory.md",
+  "docs/design/design-tokens.md",
+  "docs/design/documentation-design.md",
+  "docs/design/theme-architecture.md",
+  "docs/design/theme-customization.md",
+  "docs/engineering/quality-gates.md",
+  "docs/engineering/agent-governance.md",
+  "docs/engineering/dependency-registry.md",
+  "docs/engineering/implementation-workflow.md",
+  "docs/engineering/repository-hygiene.md",
+  "docs/engineering/source-code-documentation.md",
+  "docs/engineering/implementation-traceability.md",
+  "docs/distribution/package-build.md",
+  "docs/distribution/local-development.md",
+  "docs/distribution/release-process.md",
+  "docs/distribution/showcase-deployment.md",
   ".github/skills/README.md",
   ".github/skills/SKILL_ACTIVATION.md",
-  "docs/engineering/AGENT_ECOSYSTEM.md",
   "docs/implementation-plan/TEMPLATE.md",
 ];
 const requiredWorkflowTemplateMarkers = [
@@ -599,7 +598,7 @@ export function validateDependencyRegistry(packageJson, registrySource) {
     const entry = entries.get(name);
     if (entry === undefined) {
       findings.push(
-        `Dependency ${name} must be documented in docs/engineering/DEPENDENCY_REGISTRY.md.`,
+        `Dependency ${name} must be documented in docs/engineering/dependency-registry.md.`,
       );
       continue;
     }
@@ -752,6 +751,10 @@ export async function inspectGovernance(rootDirectory) {
       findings.push(`Missing required documentation: ${requiredFile}.`);
     }
   }
+
+  findings.push(
+    ...(await validateDocumentationStructure(entries, rootDirectory)),
+  );
 
   for (const { path } of entries) {
     const relativePath = relative(rootDirectory, path);
@@ -994,7 +997,7 @@ export async function inspectGovernance(rootDirectory) {
 
   findings.push(...validatePackageManifest(packageJson));
   const dependencyRegistry = await readFile(
-    join(rootDirectory, "docs/engineering/DEPENDENCY_REGISTRY.md"),
+    join(rootDirectory, "docs/engineering/dependency-registry.md"),
     "utf8",
   ).catch(() => "");
   findings.push(...validateDependencyRegistry(packageJson, dependencyRegistry));
@@ -1116,6 +1119,142 @@ export async function inspectGovernance(rootDirectory) {
     }
   }
 
+  return findings;
+}
+
+/**
+ * Validates documentation directory ownership, naming, empty directories, and internal references.
+ *
+ * @param entries - Project entries discovered by the repository inventory.
+ * @param rootDirectory - Repository root used to resolve paths and references.
+ * @returns Actionable documentation-structure findings.
+ */
+async function validateDocumentationStructure(entries, rootDirectory) {
+  const findings = [];
+  const allowedCategories = new Set([
+    "architecture",
+    "design",
+    "distribution",
+    "engineering",
+    "implementation-plan",
+    "screenshots",
+  ]);
+  const conventionalNames = new Set(["AGENTS.md", "README.md", "TEMPLATE.md"]);
+  const docEntries = entries
+    .filter(({ generated, path }) => {
+      if (generated) return false;
+      const rel = relative(rootDirectory, path).split(sep).join("/");
+      return rel === "docs" || rel.startsWith("docs/");
+    })
+    .map(({ path }) => ({
+      path,
+      rel: relative(rootDirectory, path).split(sep).join("/"),
+    }));
+  const docFiles = docEntries.filter(({ rel }) => /\.[a-z0-9]+$/u.test(rel));
+  for (const { rel } of docEntries) {
+    if (rel === "docs") continue;
+    const segments = rel.split("/");
+    const category = segments[1];
+    const isDirectoryEntry = !docFiles.some((item) => item.rel === rel);
+    if (
+      isDirectoryEntry &&
+      segments.length >= 2 &&
+      category &&
+      !allowedCategories.has(category)
+    ) {
+      findings.push(
+        `${rel}: documentation must use an enduring responsibility category under docs/: ${[...allowedCategories].join(", ")}.`,
+      );
+    }
+    for (const segment of segments.slice(1)) {
+      const name = segment.replace(/\.[a-z0-9]+$/iu, "");
+      if (
+        /^(?:19|20)\d{2}-\d{2}-\d{2}/u.test(name) ||
+        /^\d{8}(?:[T_-]|$)/u.test(name) ||
+        /^(?:audits?|snapshots?|temp|tmp|draft|wip|consolidation|readiness|milestone|phase-\d+)$/iu.test(
+          name,
+        )
+      ) {
+        findings.push(
+          `${rel}: dated, temporary, audit-snapshot, or milestone documentation paths are prohibited.`,
+        );
+      }
+    }
+    const isDirectory = !docFiles.some((item) => item.rel === rel);
+    if (isDirectory) {
+      if (!docEntries.some((item) => item.rel.startsWith(`${rel}/`))) {
+        findings.push(`${rel}: empty documentation directory is prohibited.`);
+      }
+    }
+    if (!isDirectory) {
+      const fileName = segments.at(-1) ?? "";
+      const isPlan =
+        category === "implementation-plan" &&
+        /^\d{3}-[a-z0-9-]+\.md$/u.test(fileName);
+      const isConventional = conventionalNames.has(fileName);
+      const isKebab = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:md|webp|png|svg)$/u.test(
+        fileName,
+      );
+      if (!isConventional && !isPlan && !isKebab) {
+        findings.push(
+          `${rel}: documentation filenames must use lowercase kebab-case (conventional names, numbered plans, and assets are preserved).`,
+        );
+      }
+    }
+  }
+  for (const { path, rel } of docFiles) {
+    if (!rel.endsWith(".md")) continue;
+    let source;
+    try {
+      source = await readFile(path, "utf8");
+    } catch {
+      continue;
+    }
+    for (const match of source.matchAll(
+      /!?\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^)]*["'])?\)/gu,
+    )) {
+      const target = match[1];
+      if (
+        !target ||
+        /^(?:https?:|mailto:|#|skill:)/iu.test(target) ||
+        target.startsWith("<")
+      ) {
+        continue;
+      }
+      let cleanTarget;
+      try {
+        cleanTarget = decodeURI(target.split("#")[0]);
+      } catch {
+        findings.push(`${rel}: invalid documentation reference ${target}.`);
+        continue;
+      }
+      if (!cleanTarget) continue;
+      const candidates = cleanTarget.startsWith(".")
+        ? [resolve(rootDirectory, dirname(rel), cleanTarget)]
+        : [
+            resolve(rootDirectory, dirname(rel), cleanTarget),
+            resolve(rootDirectory, cleanTarget),
+          ];
+      const normalizedRoot = resolve(rootDirectory);
+      const internal = candidates.some(
+        (candidate) =>
+          candidate === normalizedRoot ||
+          candidate.startsWith(`${normalizedRoot}${sep}`),
+      );
+      if (!internal) continue;
+      const valid = await Promise.all(
+        candidates.map(
+          async (candidate) =>
+            (await fileExists(candidate)) || (await directoryExists(candidate)),
+        ),
+      );
+      if (!valid.some(Boolean)) {
+        findings.push(
+          `${rel}: broken documentation or asset reference ${target}.`,
+        );
+      }
+    }
+  }
   return findings;
 }
 

@@ -12,7 +12,7 @@ feedback, overlay motion, or reduced-motion handling.
 
 ## Implementation
 
-1. Read `docs/design/MOTION_SYSTEM.md`, `ASYNC_FEEDBACK.md`, the component
+1. Read `docs/design/motion-system.md`, `async-feedback.md`, the component
    inventory, and applicable component/provider instructions.
 2. Reuse the motion provider, semantic `--nex-motion-*` tokens, and
    `MotionPresence`; do not create a second animation system or arbitrary

@@ -24,7 +24,7 @@ export const documentationDesignPaths = {
   componentPlayground: "showcase/src/documentation/component-playground.tsx",
   codeBlock: "showcase/src/documentation/code-block.tsx",
   apiPropertyTable: "showcase/src/documentation/api-property-table.tsx",
-  documentationDesignDoc: "docs/design/DOCUMENTATION_DESIGN.md",
+  documentationDesignDoc: "docs/design/documentation-design.md",
   accessibilitySkill: ".github/skills/accessibility-visual-quality/SKILL.md",
   designGovernanceCheck: "scripts/documentation/validate-design-governance.mjs",
   componentDocsCheck:
@@ -836,7 +836,7 @@ function inspectManualReviewBoundary(files) {
     files.get(documentationDesignPaths.accessibilitySkill) ?? "",
     documentationDesignPaths.accessibilitySkill,
     category,
-    ["manual visual review", "DOCUMENTATION_DESIGN.md"],
+    ["manual visual review", "documentation-design.md"],
     findings,
   );
   requirePhrases(

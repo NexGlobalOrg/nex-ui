@@ -110,7 +110,7 @@ Historical records were removed from `docs/implementation-plan/`. The new baseli
 
 ## 17. Affected Files and Modules
 
-`docs/implementation-plan/`, `CHANGELOG.md`, `AGENTS.md`, `docs/engineering/IMPLEMENTATION_WORKFLOW.md`, `docs/engineering/IMPLEMENTATION_TRACEABILITY.md`, `.github/skills/`, `scripts/governance/validate-implementation-records.mjs`, its tests, and references to old implementation IDs.
+`docs/implementation-plan/`, `CHANGELOG.md`, `AGENTS.md`, `docs/engineering/implementation-workflow.md`, `docs/engineering/implementation-traceability.md`, `.github/skills/`, `scripts/governance/validate-implementation-records.mjs`, its tests, and references to old implementation IDs.
 
 ## 18. Public API and Contract Changes
 
@@ -167,7 +167,7 @@ Update validator tests for `IMP-###`, 3-digit filenames, prospective sequencing,
 ## 30. Quality Gate Results
 
 - `pnpm quality`: **exit 0** — lint, typecheck, coverage tests, documentation checks (README **11 tests passed**), Prettier, showcase build/artifact verification, package build/distribution verification (**58 production files / 80,915 compressed bytes**) and isolated package-consumer verification.
-- Registry/lint/format findings observed during final certification: Prettier formatting in `docs/engineering/DEPENDENCY_REGISTRY.md`, `docs/engineering/REPOSITORY_HYGIENE.md`, `pnpm-lock.yaml`, and `scripts/governance/validate-repository-governance.mjs` was corrected, then `pnpm quality` passed.
+- Registry/lint/format findings observed during final certification: Prettier formatting in `docs/engineering/dependency-registry.md`, `docs/engineering/repository-hygiene.md`, `pnpm-lock.yaml`, and `scripts/governance/validate-repository-governance.mjs` was corrected, then `pnpm quality` passed.
 - Final snapshot verification: no product-local `.flowgraph/` directory; no tracked-but-ignored files; no untracked non-ignored files; staged snapshot is **169 changed paths (3 added, 125 deleted, 41 modified)**; no credentials, secrets, caches, coverage, build output or unauthorized generated artifacts are staged.
 - Local implementation and validation are complete. Initial Git history/commit creation and remote delivery remain pending owner execution; no commit or remote delivery is claimed by this runtime.
 
@@ -197,7 +197,7 @@ None yet; any deviation from this plan will be recorded from observed work.
 
 ## 37. Related Resources
 
-[Repository hygiene](../engineering/REPOSITORY_HYGIENE.md), [implementation workflow](../engineering/IMPLEMENTATION_WORKFLOW.md), [traceability](../engineering/IMPLEMENTATION_TRACEABILITY.md), `AGENTS.md`.
+[Repository hygiene](../engineering/repository-hygiene.md), [implementation workflow](../engineering/implementation-workflow.md), [traceability](../engineering/implementation-traceability.md), `AGENTS.md`.
 
 ## 38. Final Outcome
 

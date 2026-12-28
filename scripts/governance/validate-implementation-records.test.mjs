@@ -174,6 +174,28 @@ describe("implementation document validation", () => {
     expect(validateImplementationDocuments(validSnapshot())).toEqual([]);
   });
 
+  it("enforces implementation record filename, repository ownership, and heading alignment", () => {
+    const snapshot = validSnapshot();
+    const misnamedPath = "docs/implementation-plan/002-wrong-prefix.md";
+    const content = snapshot
+      .get(recordPath)
+      .replace("repository: nex-ui", "repository: another-repository")
+      .replace(
+        "# IMP-001 — Traceability governance",
+        "# IMP-002 — Traceability governance",
+      );
+    snapshot.delete(recordPath);
+    snapshot.set(misnamedPath, content);
+    snapshot.set(
+      "CHANGELOG.md",
+      snapshot.get("CHANGELOG.md").replaceAll(recordPath, misnamedPath),
+    );
+    const findings = validateImplementationDocuments(snapshot).join("\n");
+    expect(findings).toContain("filename prefix must match IMP-001");
+    expect(findings).toContain("repository must be nex-ui");
+    expect(findings).toContain("first-level heading must match");
+  });
+
   it("requires a Validation Plan section in every record", () => {
     const snapshot = validSnapshot({ sections: 38 });
 

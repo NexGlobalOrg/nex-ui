@@ -24,7 +24,7 @@ reference/validation evidence.
 ## Skills and canonical sources
 
 Load `source-code-documentation` and `agent-graphify-maintenance`. Read
-`docs/engineering/SOURCE_CODE_DOCUMENTATION.md` and applicable instructions.
+`docs/engineering/source-code-documentation.md` and applicable instructions.
 
 ## Permissions and boundaries
 

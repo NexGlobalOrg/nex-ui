@@ -12,7 +12,7 @@ source-comment violation.
 
 ## Implementation
 
-1. Read `AGENTS.md` and `docs/engineering/SOURCE_CODE_DOCUMENTATION.md`; inspect
+1. Read `AGENTS.md` and `docs/engineering/source-code-documentation.md`; inspect
    the canonical ESLint plugin and the non-JavaScript comment scanner.
 2. Document exported functions, components, hooks, classes, interfaces, type
    aliases, meaningful constants, and public properties with accurate English
@@ -30,7 +30,7 @@ source-comment violation.
    TypeScript; the scanner owns CSS, HTML and shell. Keep documentation
    examples outside source comment nodes.
 6. Repository README, maintained Markdown, and screenshots follow
-   [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md);
+   [documentation standards](../../../docs/engineering/documentation-standards.md);
    update them with affected behavior, commands, architecture, or visual
    examples and keep local references/screenshots valid.
 

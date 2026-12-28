@@ -1,6 +1,6 @@
 # Quality gates
 
-Every change follows the [mandatory implementation workflow](./IMPLEMENTATION_WORKFLOW.md).
+Every change follows the [mandatory implementation workflow](./implementation-workflow.md).
 
 ## Canonical commands
 
@@ -59,11 +59,11 @@ required `quality` CI job fetches full history and validates incoming commit
 ranges before the quality pipeline. The `Deploy Showcase` workflow runs the same
 `pnpm quality` gate and `pnpm build:showcase` on validated `main` pushes before
 publishing `showcase/dist` to GitHub Pages; see
-[showcase deployment](../distribution/SHOWCASE_DEPLOYMENT.md). The release workflow validates the incoming
+[showcase deployment](../distribution/showcase-deployment.md). The release workflow validates the incoming
 commit range and the complete package quality pipeline before version planning,
 build, package verification, consumer verification, publication, and final
 tag/release creation. See
-[implementation traceability](./IMPLEMENTATION_TRACEABILITY.md) for the
+[implementation traceability](./implementation-traceability.md) for the
 canonical lifecycle and message policy.
 
 Future Nex JavaScript and TypeScript projects should use one directly
@@ -112,4 +112,25 @@ FlowGraph validation is centralized at the workspace/organization level using
 the pinned native CLI and canonical runtime parity checks. Nex UI has no local
 `.flowgraph` directory or FlowGraph dependency, so its quality gates do not
 require OpenCode, FlowGraph, or a sibling workspace. See
-[workflow automation](./WORKFLOW_AUTOMATION.md).
+[workflow automation](./implementation-traceability.md).
+
+## Code quality policy
+
+- Keep the strict TypeScript options in `tsconfig.json`; do not weaken compiler
+  requirements to accommodate an implementation or dependency.
+- Use absolute `@/` source imports and public package exports.
+- Use meaningful predicate names and braces for control flow.
+- Keep external UI libraries behind approved adapters.
+- Use semantic tokens for colors and document public contracts.
+- Preserve accessible names, keyboard behavior, reduced motion, and form
+  semantics.
+- Fix the underlying cause of every validation finding.
+
+## Zero suppressions
+
+Inline ESLint directives, inline configuration, TypeScript suppression
+directives, test skips, ignored dependencies, failure-swallowing commands, and
+reduced coverage thresholds are prohibited. Flat config keeps
+`noInlineConfig: true`, reports unused directives as errors, and runs ESLint
+with zero tolerated warnings. Independent comment and theme checks cover
+files and properties that ESLint cannot establish alone.

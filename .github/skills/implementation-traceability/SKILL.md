@@ -14,8 +14,8 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 ## Implementation
 
 1. Read
-   the [mandatory implementation workflow](../../../docs/engineering/IMPLEMENTATION_WORKFLOW.md),
-   [the canonical traceability policy](../../../docs/engineering/IMPLEMENTATION_TRACEABILITY.md),
+   the [mandatory implementation workflow](../../../docs/engineering/implementation-workflow.md),
+   [the canonical traceability policy](../../../docs/engineering/implementation-traceability.md),
    the record index, template, and applicable `AGENTS.md` instructions.
 2. Allocate the next unused repository-local `IMP-###` identifier. Create or
    update the record, including its concrete Validation Plan and mandatory

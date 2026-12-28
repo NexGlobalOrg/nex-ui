@@ -19,11 +19,11 @@
   namespaced custom property. Visual identity, density, typography, radius,
   spacing, and component decoration are owned by
   [design governance](./docs/design/README.md),
-  [visual identity](./docs/design/VISUAL_IDENTITY.md),
-  [composition patterns](./docs/design/COMPOSITION_PATTERNS.md), and
-  [design tokens](./docs/design/DESIGN_TOKENS.md). Do not duplicate their
+  [visual identity](./docs/design/visual-identity.md),
+  [composition patterns](./docs/design/composition-patterns.md), and
+  [design tokens](./docs/design/design-tokens.md). Do not duplicate their
   numeric rules here.
-- Follow [documentation standards](./docs/engineering/DOCUMENTATION_STANDARDS.md)
+- Follow [documentation standards](./docs/engineering/documentation-standards.md)
   for README, repository Markdown, screenshots, writing, and maintenance.
   Update README and affected docs in the same change when public functionality,
   commands, configuration, architecture, or visual examples change; keep
@@ -33,11 +33,11 @@
 
 - Before any visible UI/style change, read and apply
   [accessibility and visual quality](./.github/skills/accessibility-visual-quality/SKILL.md),
-  the [visual identity](./docs/design/VISUAL_IDENTITY.md), the measurable
+  the [visual identity](./docs/design/visual-identity.md), the measurable
   visual standards, AI-generated UI anti-patterns, and measurable acceptance
-  criteria in [composition patterns](./docs/design/COMPOSITION_PATTERNS.md),
-  the token table in [design tokens](./docs/design/DESIGN_TOKENS.md), and the
-  responsive rules in [responsive components](./docs/design/RESPONSIVE_COMPONENTS.md).
+  criteria in [composition patterns](./docs/design/composition-patterns.md),
+  the token table in [design tokens](./docs/design/design-tokens.md), and the
+  responsive rules in [responsive components](./docs/design/responsive-components.md).
 - Reuse existing public components, stories, and patterns before composing a
   new surface. Nex UI owns generic controls and application-independent
   compositions; consumers own product workflows, business rules, and
@@ -61,27 +61,27 @@
 ## Implementation and documentation
 
 - Reuse an existing public component before creating a new one. Check the
-  [component inventory](./docs/design/COMPONENT_INVENTORY.md), gallery, and
+  [component inventory](./docs/design/component-inventory.md), gallery, and
   Graphify when available.
 - Every implemented public component needs behavior tests and a comprehensive
   showcase documentation entry with live examples, interactive property
   controls, copyable source, and TypeScript-derived properties;
   `pnpm docs:components` enforces coverage and contract synchronization. The
   documentation design and component entry requirements are owned by
-  [documentation design](./docs/design/DOCUMENTATION_DESIGN.md).
+  [documentation design](./docs/design/documentation-design.md).
 - Gallery examples use real public APIs and production styles, explicit
   localized labels, responsive/theme/state examples, and manual preview.
   Browser automation is prohibited.
 - Use structured skeleton compositions for predictable pending content and
   `LoadingState` for unstructured work. Loading, async feedback, and URL state
-  are owned by [asynchronous feedback](./docs/design/ASYNC_FEEDBACK.md); follow
+  are owned by [asynchronous feedback](./docs/design/async-feedback.md); follow
   that policy instead of duplicating its complete requirements here.
 - Document exported declarations and public interface properties with
   meaningful English JSDoc/TSDoc. Centralized JSDoc ESLint rules and the custom
   Nex UI rule detect structural violations; reviewers verify semantic accuracy.
   JSDoc/TSDoc is only for source comments; `pnpm check:source-comments` checks
   CSS, HTML, and shell comments. Follow
-  [source documentation](./docs/engineering/SOURCE_CODE_DOCUMENTATION.md).
+  [source documentation](./docs/engineering/source-code-documentation.md).
 - Preserve strict TypeScript, semantic condition names, explicit errors, and
   accessible native semantics. Do not introduce unsafe `any` or unchecked
   assertions.
@@ -90,14 +90,14 @@
 
 - Every implementation, bug fix, refactor, documentation change, dependency
   change, and configuration change follows the
-  [mandatory implementation workflow](./docs/engineering/IMPLEMENTATION_WORKFLOW.md).
+  [mandatory implementation workflow](./docs/engineering/implementation-workflow.md).
   Read applicable instructions and skills, create and validate the numbered
   plan and linked changelog entry before edits, implement with unit tests,
   execute applicable skills and lint, run affected unit/integration-free tests,
   type checks, build/architecture checks, correct every finding, record actual
   results, and create atomic Conventional Commits.
 - Follow
-  [implementation traceability](./docs/engineering/IMPLEMENTATION_TRACEABILITY.md)
+  [implementation traceability](./docs/engineering/implementation-traceability.md)
   for record lifecycle, commit trailers, staged validation, and CI ranges.
 - Every implementation record must include a concrete Validation Plan section
   before implementation starts. Follow that plan, record actual test and
@@ -113,13 +113,13 @@
   Conventional Commit header, end its body with one
   `Implementation: IMP-###` trailer per changed record, and keep every body
   line within 100 characters.
-  [Implementation traceability](./docs/engineering/IMPLEMENTATION_TRACEABILITY.md)
+  [Implementation traceability](./docs/engineering/implementation-traceability.md)
   owns the squash-message rules; `pnpm implementation:pr` enforces them in CI.
 - Use `pnpm lint:affected`, `pnpm test:affected`, or `pnpm quality:affected` for graph-backed local affected validation (`pnpm validate:affected` remains a compatibility alias), then run comprehensive `pnpm quality` before final closure. Run the smallest relevant test during implementation.
 - Read this file and every `AGENTS.md` on the path from the repository root to
   the target; discovery differs, so do not assume automatic inheritance. Local
   rules extend, never weaken, ancestors. New directories inherit by default;
-  follow [instruction governance](./docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md)
+  follow [instruction governance](./docs/engineering/agent-governance.md)
   before adding a boundary.
 - Keep `AGENTS.md` and `SKILL.md` files at or below 200 physical lines. Activate
   applicable workflows from [the skill catalog](./.github/skills/README.md) and
@@ -129,7 +129,7 @@
 - Maintain architecture, component inventory, dependency registry, tests, and
   Graphify; root `graphify-out/` is canonical (`pnpm graphify` from root; never
   create nested graph outputs). Follow
-  [repository hygiene](./docs/engineering/REPOSITORY_HYGIENE.md) for ignore
+  [repository hygiene](./docs/engineering/repository-hygiene.md) for ignore
   ownership, generated artifacts, secrets, and package distribution.
 - CI installs from the frozen lockfile and runs unit-only `pnpm quality`. Hooks
   must propagate failures; pre-push runs the full suite. Do not publish or
@@ -153,7 +153,7 @@
   and test it, and keep it directly loadable by editor ESLint. Do not create
   redundant standalone source validators.
 - The unit-test-only policy and canonical quality gates are owned by
-  [quality gates](./docs/engineering/QUALITY_GATES.md) and
+  [quality gates](./docs/engineering/quality-gates.md) and
   [quality-gate integrity](./.github/skills/quality-gate-integrity/SKILL.md).
 
 ### Agent execution obligations
@@ -165,7 +165,7 @@
   restrictions or use `--no-verify` to hide a hook failure.
 - Never suppress, weaken, or raise thresholds, skip tests, or edit CI to avoid
   a finding.
-- Never report an unexecuted command, hook, or remote check as passing; verify the actual GitHub Actions result after pushing. Lifecycle states are PLANNED, IN_PROGRESS, LOCALLY_VALIDATED, AWAITING_DELIVERY, BLOCKED and COMPLETED; use docs/engineering/IMPLEMENTATION_WORKFLOW.md and record precise blockers/actions. Only the current IMP-### records participate; strict prospective sequencing and documented non-circular remediation govern active work.
+- Never report an unexecuted command, hook, or remote check as passing; verify the actual GitHub Actions result after pushing. Lifecycle states are PLANNED, IN_PROGRESS, LOCALLY_VALIDATED, AWAITING_DELIVERY, BLOCKED and COMPLETED; use docs/engineering/implementation-workflow.md and record precise blockers/actions. Only the current IMP-### records participate; strict prospective sequencing and documented non-circular remediation govern active work.
 
 ### Zero validation suppression policy
 
@@ -187,7 +187,7 @@
   `nex-workspace/.flowgraph` with a sanitized canonical copy in
   `organization/workflows/workspace`; Nex UI has no product-local `.flowgraph`
   directory or FlowGraph dependency. See
-  [workflow automation](./docs/engineering/WORKFLOW_AUTOMATION.md).
+  [workflow automation](./docs/engineering/implementation-traceability.md).
 - Workspace workflows orchestrate the canonical commands above; never add
   workflow-only quality logic or weaken a gate to satisfy a node. Each repository
   keeps its own branches, commits, PRs, reviews, CI, merge and post-merge

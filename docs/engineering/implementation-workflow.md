@@ -76,7 +76,7 @@ report an unexecuted command as passed.
 - Pull request CI runs `pnpm implementation:pr -- <base-sha> <head-sha>
 <message-file>` so the pull request title and body are validated as the
   squash commit message before the merge.
-- [Implementation traceability](./IMPLEMENTATION_TRACEABILITY.md) owns the
+- [Implementation traceability](./implementation-traceability.md) owns the
   squash-message contract and `.github/PULL_REQUEST_TEMPLATE.md` carries it
   into the pull request form.
 - CI installs from the frozen lockfile and runs the same unit-only quality
@@ -99,8 +99,8 @@ must exist before edits; its test and quality sections must contain commands
 actually run and observed outcomes; its changelog entry must describe verified
 delivery. Mark a record `COMPLETED` only after all mandatory acceptance
 criteria and applicable gates pass. See
-[quality gates](./QUALITY_GATES.md) and
-[implementation traceability](./IMPLEMENTATION_TRACEABILITY.md) for the
+[quality gates](./quality-gates.md) and
+[implementation traceability](./implementation-traceability.md) for the
 repository's canonical commands and lifecycle details.
 
 ## Lifecycle states and evidence

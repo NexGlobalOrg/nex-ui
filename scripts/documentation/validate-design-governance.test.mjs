@@ -18,10 +18,10 @@ function createValidDocuments() {
   return {
     [designGovernancePaths.designIndex]: [
       "# Design governance",
-      "COMPOSITION_PATTERNS.md",
-      "RESPONSIVE_COMPONENTS.md",
-      "ASYNC_FEEDBACK.md",
-      "VISUAL_IDENTITY.md",
+      "composition-patterns.md",
+      "responsive-components.md",
+      "async-feedback.md",
+      "visual-identity.md",
       "design quality requirements are canonical.",
       "Complete the visual self-review.",
     ].join("\n"),
@@ -38,13 +38,13 @@ function createValidDocuments() {
     ].join("\n"),
     [designGovernancePaths.responsiveComponents]: [
       "# Responsive components",
-      "COMPOSITION_PATTERNS.md#design-quality-requirements",
+      "composition-patterns.md#design-quality-requirements",
       "Complete the visual",
       "self-review.",
     ].join("\n"),
     [designGovernancePaths.asyncFeedback]: [
       "# Asynchronous feedback",
-      "COMPOSITION_PATTERNS.md#skeleton-to-content-structural-parity",
+      "composition-patterns.md#skeleton-to-content-structural-parity",
     ].join("\n"),
     [designGovernancePaths.documentationDesign]: [
       "# Documentation design standards",
@@ -58,27 +58,27 @@ function createValidDocuments() {
     [designGovernancePaths.visualQualitySkill]: [
       "# Accessibility and visual quality",
       "docs/design/README.md",
-      "docs/design/COMPOSITION_PATTERNS.md",
-      "docs/design/DOCUMENTATION_DESIGN.md",
+      "docs/design/composition-patterns.md",
+      "docs/design/documentation-design.md",
       "Inspect existing public components before composing.",
       "Record the visual self-review and documentation design manual visual review.",
-      "docs/design/VISUAL_IDENTITY.md",
+      "docs/design/visual-identity.md",
       "Apply route-based, persistent navigation, contextual table of contents, prose, code, previews, and property controls; apply measurable visual standards, AI-generated UI anti-patterns, and the visual quality gate; record browser inspection limitations.",
       "Capture before-and-after screenshots when available, compare Storybook examples, and mark visually unverified runs.",
     ].join("\n"),
     [designGovernancePaths.componentDevelopmentSkill]: [
-      "DOCUMENTATION_DESIGN.md route-based shared template playground architecture contract/completeness validation design:check docs:check",
+      "documentation-design.md route-based shared template playground architecture contract/completeness validation design:check docs:check",
     ].join("\n"),
     [designGovernancePaths.designSystemSkill]: [
-      "DOCUMENTATION_DESIGN.md typography/spacing light and dark themes design:check docs:check",
+      "documentation-design.md typography/spacing light and dark themes design:check docs:check",
     ].join("\n"),
     [designGovernancePaths.frontendArchitectureSkill]: [
-      "DOCUMENTATION_DESIGN.md route-based shared template design:check docs:check",
+      "documentation-design.md route-based shared template design:check docs:check",
     ].join("\n"),
     [designGovernancePaths.agents]: [
       "# Nex UI instructions",
-      "docs/design/COMPOSITION_PATTERNS.md",
-      "docs/design/VISUAL_IDENTITY.md",
+      "docs/design/composition-patterns.md",
+      "docs/design/visual-identity.md",
       "Inspect existing public components and complete a visual self-review.",
       "Use measurable visual standards, AI-generated UI anti-patterns, and the visual quality gate.",
       "before-and-after screenshots Storybook examples visually unverified",
@@ -96,7 +96,7 @@ describe("inspectDesignGovernance", () => {
   it("matches phrases wrapped across Markdown lines", () => {
     const documents = createValidDocuments();
     documents[designGovernancePaths.responsiveComponents] =
-      "COMPOSITION_PATTERNS.md#design-quality-requirements\nvisual\nself-review";
+      "composition-patterns.md#design-quality-requirements\nvisual\nself-review";
 
     expect(inspectDesignGovernance(documents)).toEqual([]);
   });
@@ -143,13 +143,13 @@ describe("inspectDesignGovernance", () => {
     documents[designGovernancePaths.visualQualitySkill] = documents[
       designGovernancePaths.visualQualitySkill
     ]
-      .replace("DOCUMENTATION_DESIGN.md", "")
+      .replace("documentation-design.md", "")
       .replace("manual visual review", "");
 
     const findings = inspectDesignGovernance(documents);
 
     expect(findings).toContain(
-      `${designGovernancePaths.componentDevelopmentSkill} is missing the required design governance reference "DOCUMENTATION_DESIGN.md".`,
+      `${designGovernancePaths.componentDevelopmentSkill} is missing the required design governance reference "documentation-design.md".`,
     );
     expect(findings).toContain(
       `${designGovernancePaths.visualQualitySkill} is missing the required design governance reference "manual visual review".`,
@@ -247,7 +247,7 @@ describe("inspectDesignGovernance", () => {
     documents[designGovernancePaths.visualQualitySkill] = [
       "# Accessibility and visual quality",
       "docs/design/README.md",
-      "docs/design/COMPOSITION_PATTERNS.md",
+      "docs/design/composition-patterns.md",
     ].join("\n");
 
     const findings = inspectDesignGovernance(documents);
@@ -264,7 +264,7 @@ describe("inspectDesignGovernance", () => {
     const documents = createValidDocuments();
     documents[designGovernancePaths.visualQualitySkill] = [
       "docs/design/README.md",
-      "docs/design/COMPOSITION_PATTERNS.md",
+      "docs/design/composition-patterns.md",
       "Inspect existing public components before composing.",
       "Record the visual self-review.",
     ].join("\n");
@@ -283,7 +283,7 @@ describe("inspectDesignGovernance", () => {
     const findings = inspectDesignGovernance(documents);
 
     expect(findings).toContain(
-      `${designGovernancePaths.agents} is missing the required design governance reference "docs/design/COMPOSITION_PATTERNS.md".`,
+      `${designGovernancePaths.agents} is missing the required design governance reference "docs/design/composition-patterns.md".`,
     );
     expect(findings).toContain(
       `${designGovernancePaths.agents} is missing the required design governance reference "visual self-review".`,

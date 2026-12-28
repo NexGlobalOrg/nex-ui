@@ -26,7 +26,7 @@ and skipped gates.
 
 Load `implementation-traceability`, `quality-gate-integrity`, and
 `component-testing`. Read
-`docs/engineering/QUALITY_GATES.md` and the package scripts.
+`docs/engineering/quality-gates.md` and the package scripts.
 
 ## Permissions and boundaries
 
