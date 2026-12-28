@@ -194,6 +194,7 @@ None yet; any deviation from this plan will be recorded from observed work.
 ## 36. Implementation Progress
 
 2026-12-28: Completed the fresh baseline reset, strict `IMP-###` prospective governance, centralized FlowGraph/OpenCode ownership, permanent repository artifact hygiene enforcement and final local validation. `pnpm lint`, `pnpm typecheck`, `pnpm test` (**77 files / 469 tests**), `pnpm test:coverage` (same counts; **94.84/88.33/97.89/94.89** coverage) and `pnpm quality` passed. The intended initial snapshot was verified: 169 staged paths, no untracked non-ignored files, no tracked ignored files, no product-local `.flowgraph`. Initial Git history/commit creation awaits owner execution; no commit, PR or remote delivery is claimed.
+2026-12-28: Reconciled stale section 38 wording about pending initial history and commit creation with the observed baseline root commit `5b4fd19a89bf24817ab81e3b6c374806fe320938` and post-reset CI runs 52345249177 and 52345249158; IMP-002 remediates the commit-range validation blocker. Status remains `AWAITING_DELIVERY`; baseline delivery actions remain pending.
 
 ## 37. Related Resources
 
@@ -201,7 +202,7 @@ None yet; any deviation from this plan will be recorded from observed work.
 
 ## 38. Final Outcome
 
-AWAITING_DELIVERY: local implementation, repository governance, hygiene enforcement, centralized configuration and full validation are complete and the intended initial snapshot is prepared. The owner must create the new local `main` history and one initial commit from the verified snapshot using the prepared commands; this runtime performed no commit, history rewrite, push, PR or remote delivery. Remote history replacement requires separate explicit authorization, and historical records remain preserved only in the verified external recovery backup.
+AWAITING_DELIVERY: local implementation, repository governance, hygiene enforcement, centralized configuration and full validation are complete. The baseline was subsequently committed by the owner as the root commit `5b4fd19a89bf24817ab81e3b6c374806fe320938` on `main`; the post-reset `quality` and `build` workflow runs 52345249177 and 52345249158 then failed in commit-range validation for a pre-reset base SHA, which IMP-002 remediates by centralizing commit-range resolution and aligning workflows, tests, skills, and documentation. This baseline record remains `AWAITING_DELIVERY`: its commit, pull request delivery, required CI checks, owner-controlled manual squash merge, and separate post-merge verification remain pending through the delivery lifecycle; no push, PR, merge, or post-merge verification is claimed here, and historical records remain preserved only in the verified external recovery backup.
 
 ## 39. Validation Plan
 
