@@ -138,8 +138,10 @@ non-cancelling concurrency group serializes release runs.
 Each run follows this order:
 
 1. The `quality` job sets up pinned Node/pnpm, installs from the frozen
-   lockfile, validates the incoming commit range, runs `pnpm audit`, and runs
-   the complete `pnpm quality` pipeline. Nothing publishes if any check fails.
+   lockfile, validates the incoming commit range through the centralized
+   governance resolver with raw `BASE_SHA`, `HEAD_SHA`, and `DEFAULT_BRANCH`
+   event values, runs `pnpm audit`, and runs the complete `pnpm quality`
+   pipeline. Nothing publishes if any check fails.
 2. The `plan` job runs `pnpm release:plan` with Release Please manifest state.
    It outputs the candidate version and tag for a merged release pull request,
    or creates/updates the release pull request for eligible unreleased commits.
@@ -226,8 +228,8 @@ finalize jobs.
 1. Confirm the release pull request contains only the versioned package manifest
    and Release Please manifest changes and preserves implementation records and
    their `[Unreleased]` changelog entries.
-2. Confirm quality, commit-range validation, audit, package verification, and
-   consumer verification pass before publication.
+2. Confirm quality, centralized commit-range validation, audit, package
+   verification, and consumer verification pass before publication.
 3. Confirm the published version and release tag both equal the planned
    Semantic Version, confirm the post-publication registry consumer
    verification passed, and confirm package visibility in GitHub Packages. The

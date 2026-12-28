@@ -190,7 +190,9 @@
   [workflow automation](./docs/engineering/WORKFLOW_AUTOMATION.md).
 - Workspace workflows orchestrate the canonical commands above; never add
   workflow-only quality logic or weaken a gate to satisfy a node. Each repository
-  keeps its own branches, commits, PRs, reviews, CI, merge and post-merge
-  evidence. Ralph agents remain unchanged.
+  keeps its own branches, commits, PRs, reviews, CI, owner-controlled manual
+  merge and separate post-merge verification evidence. Delivery workflows never
+  merge or auto-merge; records remain `AWAITING_DELIVERY` until verified
+  post-merge evidence. Ralph agents remain unchanged.
 - Shared OpenCode configuration is owned by the global/workspace configuration;
   product-local `opencode.jsonc` retains only repository-specific settings.

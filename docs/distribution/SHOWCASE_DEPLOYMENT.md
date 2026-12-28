@@ -61,8 +61,9 @@ and explicit `workflow_dispatch` runs. The `build` job:
 2. Restores the `.cache` validation cache keyed by the lockfile and validation
    configuration.
 3. Installs dependencies with `pnpm install --frozen-lockfile`.
-4. Validates the incoming commit range and runs `pnpm audit` against the public
-   npm registry.
+4. Validates the incoming commit range through the centralized governance
+   resolver, passing raw `BASE_SHA`, `HEAD_SHA`, and `DEFAULT_BRANCH` event
+   values, and runs `pnpm audit` against the public npm registry.
 5. Runs the complete canonical `pnpm quality` pipeline.
 6. Builds the showcase with `pnpm build:showcase`.
 7. Configures and uploads the `showcase/dist` artifact with the official

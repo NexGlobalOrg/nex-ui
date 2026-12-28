@@ -38,7 +38,9 @@ custom validators, scripts, hooks, CI, or coverage.
 8. For implementation records, changelog links, commit messages, hooks, CI
    ranges, or release checks, follow
    [implementation traceability](../implementation-traceability/SKILL.md) and
-   distinguish worktree, staged-index, and committed snapshots.
+   distinguish worktree, staged-index, and committed snapshots. Commit-range
+   resolution belongs to the governance validator; workflows pass raw event
+   values and the default branch and must not add shell fallback logic.
 
 ## Validation
 

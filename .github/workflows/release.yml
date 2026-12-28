@@ -41,6 +41,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.before || github.sha }}
           HEAD_SHA: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: pnpm lint:commits -- "$BASE_SHA" "$HEAD_SHA"
       - run: pnpm audit --registry=https://registry.npmjs.org
       - name: Complete quality pipeline

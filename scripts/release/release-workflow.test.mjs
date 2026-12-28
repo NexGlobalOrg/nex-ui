@@ -92,7 +92,40 @@ describe("release workflow pipeline", () => {
     const commitStep = quality.steps.find((step) => step.run === commitLint);
     expect(commitStep.env.BASE_SHA).toContain("github.event.before");
     expect(commitStep.env.HEAD_SHA).toBe("${{ github.sha }}");
+    expect(commitStep.env.DEFAULT_BRANCH).toBe(
+      "${{ github.event.repository.default_branch }}",
+    );
+    expect(JSON.stringify(commitStep)).not.toMatch(/merge-base|cat-file -e/u);
     expect(quality.permissions).toEqual({ contents: "read" });
+  });
+
+  it("passes raw event values and the default branch to the validator", async () => {
+    const commitLint = 'pnpm lint:commits -- "$BASE_SHA" "$HEAD_SHA"';
+    const defaultBranch = "${{ github.event.repository.default_branch }}";
+    const workflows = [
+      {
+        file: ".github/workflows/quality.yml",
+        base: "${{ github.event.pull_request.base.sha || github.event.before || '0000000000000000000000000000000000000000' }}",
+        head: "${{ github.event.pull_request.head.sha || github.sha }}",
+      },
+      {
+        file: ".github/workflows/pages.yml",
+        base: "${{ github.event.before || github.sha }}",
+        head: "${{ github.sha }}",
+      },
+    ];
+    for (const workflowConfig of workflows) {
+      const workflow = parse(await readFile(workflowConfig.file, "utf8"));
+      const steps = Object.values(workflow.jobs).flatMap(
+        (job) => job.steps ?? [],
+      );
+      const step = steps.find((candidate) => candidate.run === commitLint);
+      expect(step, workflowConfig.file).toBeDefined();
+      expect(step.env.BASE_SHA).toBe(workflowConfig.base);
+      expect(step.env.HEAD_SHA).toBe(workflowConfig.head);
+      expect(step.env.DEFAULT_BRANCH).toBe(defaultBranch);
+      expect(JSON.stringify(step)).not.toMatch(/merge-base|cat-file -e/u);
+    }
   });
 
   it("orders plan, build, verification, publish, then tag and release", async () => {
