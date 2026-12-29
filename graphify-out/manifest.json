@@ -1631,7 +1631,7 @@
     "ast_hash": "8f553946aebd6da2a506eea6a7b9f30b",
     "semantic_hash": ""
   },
-  ".github/AGENTS.md": {
+  ".agents/AGENTS.md": {
     "mtime": 1798339680.152737,
     "seen": 1798471900.4327848,
     "ast_hash": "d36ba0addeb0fd1ae1e7ad0081f8b5a3",
@@ -1643,217 +1643,217 @@
     "ast_hash": "4620a63b053761e85dea37dd53800c13",
     "semantic_hash": ""
   },
-  ".github/agents/code-reviewer.agent.md": {
+  ".agents/agents/code-reviewer.agent.md": {
     "mtime": 1798078104.7297795,
     "seen": 1798471900.432786,
     "ast_hash": "c6c62a98863669871742f970700e97cd",
     "semantic_hash": ""
   },
-  ".github/agents/component-api-reviewer.agent.md": {
+  ".agents/agents/component-api-reviewer.agent.md": {
     "mtime": 1798078104.7339797,
     "seen": 1798471900.432786,
     "ast_hash": "30b2da3cfce9b1571bdb234003dac0f8",
     "semantic_hash": ""
   },
-  ".github/agents/component-implementer.agent.md": {
+  ".agents/agents/component-implementer.agent.md": {
     "mtime": 1798078104.7374043,
     "seen": 1798471900.432787,
     "ast_hash": "4b8219ac3b7b8e9758302061e1937613",
     "semantic_hash": ""
   },
-  ".github/agents/dependency-reviewer.agent.md": {
+  ".agents/agents/dependency-reviewer.agent.md": {
     "mtime": 1798078104.7405417,
     "seen": 1798471900.432787,
     "ast_hash": "f0cf7b49b6cef39aa23b37a12729e550",
     "semantic_hash": ""
   },
-  ".github/agents/design-system-architect.agent.md": {
+  ".agents/agents/design-system-architect.agent.md": {
     "mtime": 1798078104.7441864,
     "seen": 1798471900.432788,
     "ast_hash": "ba84521d7c835177ee6b030f997a4883",
     "semantic_hash": ""
   },
-  ".github/agents/documentation-specialist.agent.md": {
+  ".agents/agents/documentation-specialist.agent.md": {
     "mtime": 1798078104.7480552,
     "seen": 1798471900.432788,
     "ast_hash": "12e55db6468c16b16cac8f2690c4e12f",
     "semantic_hash": ""
   },
-  ".github/agents/eslint-specialist.agent.md": {
+  ".agents/agents/eslint-specialist.agent.md": {
     "mtime": 1798078104.7511144,
     "seen": 1798471900.432788,
     "ast_hash": "b0ba2f2e48283d93c6d12776743bc9cb",
     "semantic_hash": ""
   },
-  ".github/agents/floating-overlay-specialist.agent.md": {
+  ".agents/agents/floating-overlay-specialist.agent.md": {
     "mtime": 1798078104.753871,
     "seen": 1798471900.432789,
     "ast_hash": "4abc4c3b255271d337ecfc94bf571b27",
     "semantic_hash": ""
   },
-  ".github/agents/governance-reviewer.agent.md": {
+  ".agents/agents/governance-reviewer.agent.md": {
     "mtime": 1798079806.4261022,
     "seen": 1798471900.432789,
     "ast_hash": "6ee6a585bd27c2aff757dcb8ea35c1a8",
     "semantic_hash": ""
   },
-  ".github/agents/native-control-reviewer.agent.md": {
+  ".agents/agents/native-control-reviewer.agent.md": {
     "mtime": 1798078104.760481,
     "seen": 1798471900.43279,
     "ast_hash": "40c00c48ac3e9a9748a3bb6263e7bc34",
     "semantic_hash": ""
   },
-  ".github/agents/orchestrator.agent.md": {
+  ".agents/agents/orchestrator.agent.md": {
     "mtime": 1798078104.7637458,
     "seen": 1798471900.43279,
     "ast_hash": "06f24613d33cc512f907de1486424470",
     "semantic_hash": ""
   },
-  ".github/agents/package-distribution-specialist.agent.md": {
+  ".agents/agents/package-distribution-specialist.agent.md": {
     "mtime": 1798078104.7662542,
     "seen": 1798471900.43279,
     "ast_hash": "75ff73aa111320c7d75c078f3fc1eaa3",
     "semantic_hash": ""
   },
-  ".github/agents/performance-reviewer.agent.md": {
+  ".agents/agents/performance-reviewer.agent.md": {
     "mtime": 1798078104.768537,
     "seen": 1798471900.432791,
     "ast_hash": "e31e2b560a9be0138c3f46da83ef43bb",
     "semantic_hash": ""
   },
-  ".github/agents/quality-gate-validator.agent.md": {
+  ".agents/agents/quality-gate-validator.agent.md": {
     "mtime": 1798081528.3824878,
     "seen": 1798471900.432791,
     "ast_hash": "ff5539a7aba2bc8d9771d14495d7b0a9",
     "semantic_hash": ""
   },
-  ".github/agents/requirements-analyst.agent.md": {
+  ".agents/agents/requirements-analyst.agent.md": {
     "mtime": 1798078104.7738228,
     "seen": 1798471900.432792,
     "ast_hash": "da408fce2dbd7a8abdb07da7d12ecbab",
     "semantic_hash": ""
   },
-  ".github/agents/security-reviewer.agent.md": {
+  ".agents/agents/security-reviewer.agent.md": {
     "mtime": 1798078104.7768764,
     "seen": 1798471900.432792,
     "ast_hash": "1bb0ed8fcf645bd7e3d4c497258a8d93",
     "semantic_hash": ""
   },
-  ".github/agents/software-architect.agent.md": {
+  ".agents/agents/software-architect.agent.md": {
     "mtime": 1798078104.7797365,
     "seen": 1798471900.432792,
     "ast_hash": "b2ed1534ab90196bc34cc49a12ae729d",
     "semantic_hash": ""
   },
-  ".github/agents/typescript-specialist.agent.md": {
+  ".agents/agents/typescript-specialist.agent.md": {
     "mtime": 1798078104.7828321,
     "seen": 1798471900.4327931,
     "ast_hash": "86bab3d7034d8dbfcd9a90a527a4f2b2",
     "semantic_hash": ""
   },
-  ".github/agents/ui-ux-specialist.agent.md": {
+  ".agents/agents/ui-ux-specialist.agent.md": {
     "mtime": 1798090462.9947577,
     "seen": 1798471900.4327931,
     "ast_hash": "9c607cbaf87b46e910fc655d0bd94395",
     "semantic_hash": ""
   },
-  ".github/agents/unit-test-specialist.agent.md": {
+  ".agents/agents/unit-test-specialist.agent.md": {
     "mtime": 1798078104.7874885,
     "seen": 1798471900.432794,
     "ast_hash": "fcd86df9362b5ed578ac772d81cefdb9",
     "semantic_hash": ""
   },
-  ".github/agents/vendor-encapsulation-reviewer.agent.md": {
+  ".agents/agents/vendor-encapsulation-reviewer.agent.md": {
     "mtime": 1798078104.7896225,
     "seen": 1798471900.432794,
     "ast_hash": "4f38c45269ac9ff95546f82bc44868e4",
     "semantic_hash": ""
   },
-  ".github/skills/README.md": {
+  ".agents/skills/README.md": {
     "mtime": 1798421108.2208393,
     "seen": 1798471900.432794,
     "ast_hash": "0dcb773f8eaa96be77a93f6b2d15c16e",
     "semantic_hash": ""
   },
-  ".github/skills/SKILL_ACTIVATION.md": {
+  ".agents/skills/SKILL_ACTIVATION.md": {
     "mtime": 1798421108.221062,
     "seen": 1798471900.4327948,
     "ast_hash": "d115aae14c9375976a7b151b43500112",
     "semantic_hash": ""
   },
-  ".github/skills/accessibility-visual-quality/SKILL.md": {
+  ".agents/skills/accessibility-visual-quality/SKILL.md": {
     "mtime": 1798303190.7914937,
     "seen": 1798471900.4327948,
     "ast_hash": "d9c4be3597b43d3621d6fe8b1eaea201",
     "semantic_hash": ""
   },
-  ".github/skills/agent-graphify-maintenance/SKILL.md": {
+  ".agents/skills/agent-graphify-maintenance/SKILL.md": {
     "mtime": 1798419456.7594798,
     "seen": 1798471900.432796,
     "ast_hash": "a78f2708362f86d0c0caffdc05553d4b",
     "semantic_hash": ""
   },
-  ".github/skills/component-development/SKILL.md": {
+  ".agents/skills/component-development/SKILL.md": {
     "mtime": 1798298253.8615792,
     "seen": 1798471900.432796,
     "ast_hash": "f4377a0f674136b90492dfd1e4137f1f",
     "semantic_hash": ""
   },
-  ".github/skills/component-testing/SKILL.md": {
+  ".agents/skills/component-testing/SKILL.md": {
     "mtime": 1798221931.988978,
     "seen": 1798471900.432796,
     "ast_hash": "028e02ba75d25f8793eed35504f2ab91",
     "semantic_hash": ""
   },
-  ".github/skills/design-system/SKILL.md": {
+  ".agents/skills/design-system/SKILL.md": {
     "mtime": 1798296865.2645237,
     "seen": 1798471900.432798,
     "ast_hash": "9620647d807f0bf3eebf8e7b4ef0ac6a",
     "semantic_hash": ""
   },
-  ".github/skills/external-library-integration/SKILL.md": {
+  ".agents/skills/external-library-integration/SKILL.md": {
     "mtime": 1798077407.4335246,
     "seen": 1798471900.432798,
     "ast_hash": "9c1da6aea6af47e40d14f4504b735554",
     "semantic_hash": ""
   },
-  ".github/skills/frontend-architecture/SKILL.md": {
+  ".agents/skills/frontend-architecture/SKILL.md": {
     "mtime": 1798296865.264786,
     "seen": 1798471900.432798,
     "ast_hash": "39fb99f0ac00ddc5b8aba3ace127d893",
     "semantic_hash": ""
   },
-  ".github/skills/implementation-traceability/SKILL.md": {
+  ".agents/skills/implementation-traceability/SKILL.md": {
     "mtime": 1798471020.5608928,
     "seen": 1798471900.4327989,
     "ast_hash": "24f2a81aff4e200392492353ab111598",
     "semantic_hash": ""
   },
-  ".github/skills/motion-system/SKILL.md": {
+  ".agents/skills/motion-system/SKILL.md": {
     "mtime": 1798087740.0765224,
     "seen": 1798471900.4327989,
     "ast_hash": "a5c90985dfd478a30a60a7328991a919",
     "semantic_hash": ""
   },
-  ".github/skills/package-release-validation/SKILL.md": {
+  ".agents/skills/package-release-validation/SKILL.md": {
     "mtime": 1798424862.243161,
     "seen": 1798471900.4328,
     "ast_hash": "6744e385a43c79e4049245ad279f701b",
     "semantic_hash": ""
   },
-  ".github/skills/project-compliance-audit/SKILL.md": {
+  ".agents/skills/project-compliance-audit/SKILL.md": {
     "mtime": 1798422229.9728982,
     "seen": 1798471900.4328,
     "ast_hash": "df194346c7cfd2baa11086e680c71eb0",
     "semantic_hash": ""
   },
-  ".github/skills/quality-gate-integrity/SKILL.md": {
+  ".agents/skills/quality-gate-integrity/SKILL.md": {
     "mtime": 1798424862.2428598,
     "seen": 1798471900.432801,
     "ast_hash": "3a410f5a292c0f22b1ecfbb63a1fce20",
     "semantic_hash": ""
   },
-  ".github/skills/source-code-documentation/SKILL.md": {
+  ".agents/skills/source-code-documentation/SKILL.md": {
     "mtime": 1798298253.861233,
     "seen": 1798471900.432801,
     "ast_hash": "8cfb3f09390821511a374a22d6345b19",

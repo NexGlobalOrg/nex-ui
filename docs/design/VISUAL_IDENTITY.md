@@ -224,8 +224,8 @@ values change:
   acceptance criteria: [shared composition patterns](./COMPOSITION_PATTERNS.md).
 - Logo, wordmark, and asset usage: [brand identity](./BRAND_IDENTITY.md).
 - Implementation and review workflow:
-  [accessibility-visual-quality skill](../../.github/skills/accessibility-visual-quality/SKILL.md)
-  and [component-development skill](../../.github/skills/component-development/SKILL.md).
+  [accessibility-visual-quality skill](../../.agents/skills/accessibility-visual-quality/SKILL.md)
+  and [component-development skill](../../.agents/skills/component-development/SKILL.md).
 
 This document defines principles only; component APIs and token values remain
 owned by their canonical files and must not be duplicated here.

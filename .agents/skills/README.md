@@ -1,9 +1,9 @@
 # Nex UI skill catalog
 
-These skills use the native `.github/skills/<name>/SKILL.md` discovery
-location supported by Copilot. OpenCode discovers the same canonical tree
-through root `opencode.jsonc` (`"skills": ["./.github/skills"]`); no duplicate
-skill tree is maintained. Use the activation matrix to select a workflow;
+These skills use the vendor-neutral `.agents/skills/<name>/SKILL.md`
+location. OpenCode discovers the canonical tree natively and through root
+`opencode.jsonc` (`"skills": ["./.agents/skills"]`); no duplicate skill tree is
+maintained. Use the activation matrix to select a workflow;
 canonical implementation contracts remain in `docs/`.
 
 | Skill                                                                       | Activate for                                                                                                           |

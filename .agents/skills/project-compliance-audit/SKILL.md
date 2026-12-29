@@ -59,5 +59,5 @@ from plans.
 Audit that Nex UI remains rooted at the repository root: only root `.github/`
 holds GitHub configuration, no nested `.github` or obsolete `skills/`,
 `frontend/` or `.opencode/skills` directories exist, skills live only under
-`.github/skills`, and dependencies/generated/fixture subtrees remain excluded
+`.agents/skills`, and dependencies/generated/fixture subtrees remain excluded
 from structural checks.

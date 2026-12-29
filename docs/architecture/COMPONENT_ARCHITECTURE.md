@@ -26,4 +26,4 @@ responsibility. Every implemented public component requires a story, focused
 behavior tests, and theme/accessibility coverage appropriate to its behavior.
 
 See the [component inventory](../design/COMPONENT_INVENTORY.md) and
-[reuse-first skill](../../.github/skills/component-development/SKILL.md).
+[reuse-first skill](../../.agents/skills/component-development/SKILL.md).

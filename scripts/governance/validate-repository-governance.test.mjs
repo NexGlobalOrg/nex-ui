@@ -72,15 +72,15 @@ const docs = [
 const config = () => ({
   maxLines: 200,
   specialized: {
-    ".github":
-      "Native Copilot agent and skill definitions are maintained with repository governance.",
+    ".agents":
+      "Repository AI skills and agent profiles are maintained with repository governance.",
     src: "Package source has distinct dependency and API responsibilities.",
   },
   moduleRoots: [],
   agentSystem: {
     harness: "vscode-copilot",
-    agentsDirectory: ".github/agents",
-    skillsDirectory: ".github/skills",
+    agentsDirectory: ".agents/agents",
+    skillsDirectory: ".agents/skills",
     inventory: "docs/engineering/AGENT_ECOSYSTEM.md",
     maxDefinitionLines: 200,
     requiredSections: [
@@ -169,7 +169,7 @@ beforeEach(() => {
   write("AGENTS.md", "Retain noInlineConfig and zero tolerated warnings.\n");
   write(
     "opencode.jsonc",
-    JSON.stringify({ skills: ["./.github/skills"] }) + "\n",
+    JSON.stringify({ skills: ["./.agents/skills"] }) + "\n",
   );
   write(
     ".gitignore",
@@ -210,17 +210,17 @@ beforeEach(() => {
       "/graphify-out/.graphify_labels.pending.json",
     ].join("\n"),
   );
-  write(".github/AGENTS.md", "Native agent and skill ownership.\n");
+  write(".agents/AGENTS.md", "Native agent and skill ownership.\n");
   write("src/AGENTS.md", "Source instructions.\n");
   write("src/components/actions/Button.tsx", "export {};\n");
   write(
-    ".github/skills/sample/SKILL.md",
+    ".agents/skills/sample/SKILL.md",
     "---\nname: sample\ndescription: Sample skill.\n---\n## Activation\n## Implementation\n## Validation\n## Remediation\n## Definition of done\n",
   );
-  write(".github/skills/README.md", "./sample/SKILL.md");
-  write(".github/skills/SKILL_ACTIVATION.md", "./sample/SKILL.md");
+  write(".agents/skills/README.md", "./sample/SKILL.md");
+  write(".agents/skills/SKILL_ACTIVATION.md", "./sample/SKILL.md");
   write(
-    ".github/agents/governance-agent.agent.md",
+    ".agents/agents/governance-agent.agent.md",
     [
       "---",
       "name: Governance agent",
@@ -425,15 +425,15 @@ describe("instruction governance", () => {
 
   it("validates OpenCode discovery configuration and rejects conflicting local sources", () => {
     expect(
-      validateDiscoveryConfiguration('{"skills":["./.github/skills"]}'),
+      validateDiscoveryConfiguration('{"skills":["./.agents/skills"]}'),
     ).toEqual([]);
     expect(
       validateDiscoveryConfiguration(
-        '{"skills":["./.github/skills","./.github/skills","./skills"]}',
+        '{"skills":["./.agents/skills","./.agents/skills","./skills"]}',
       ),
     ).toEqual(
       expect.arrayContaining([
-        "Root opencode.jsonc has duplicate skill source: ./.github/skills",
+        "Root opencode.jsonc has duplicate skill source: ./.agents/skills",
         "Root opencode.jsonc has conflicting local skill source: ./skills",
       ]),
     );
@@ -442,21 +442,21 @@ describe("instruction governance", () => {
     ]);
     expect(
       validateDiscoveryConfiguration(
-        '{"skills":["./.github/skills"],"plugins":["@alvarolorentedev/opencode-flowgraph@2.0.1"]}',
+        '{"skills":["./.agents/skills"],"plugins":["@alvarolorentedev/opencode-flowgraph@2.0.1"]}',
       ),
     ).toContain(
       "Root opencode.jsonc may only contain repository-specific settings; shared orchestration key belongs at global or workspace level: plugins.",
     );
     expect(
       validateDiscoveryConfiguration(
-        '{"skills":["./.github/skills"],"mcp":{"servers":{"playwright":{}}}}',
+        '{"skills":["./.agents/skills"],"mcp":{"servers":{"playwright":{}}}}',
       ),
     ).toContain(
       "Root opencode.jsonc must not duplicate shared global MCP server: playwright.",
     );
     expect(
       validateDiscoveryConfiguration(
-        '{"$schema":"https://opencode.ai/config.json","skills":["./.github/skills"],"mcp":{"servers":{"project-graphify":{}}}}',
+        '{"$schema":"https://opencode.ai/config.json","skills":["./.agents/skills"],"mcp":{"servers":{"project-graphify":{}}}}',
       ),
     ).toEqual([]);
   });
@@ -504,12 +504,12 @@ describe("instruction governance", () => {
   it("rejects duplicate skill identifiers and conflicting canonical skill roots", async () => {
     write(".opencode/skills/sample/SKILL.md", "duplicate");
     write(
-      ".github/skills/other/SKILL.md",
+      ".agents/skills/other/SKILL.md",
       "---\nname: sample\ndescription: Duplicate.\n---\n## Activation\n## Implementation\n## Validation\n## Remediation\n## Definition of done\n",
     );
     const findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
-      ".opencode/skills/sample/SKILL.md: skills must be under .github/skills.",
+      ".opencode/skills/sample/SKILL.md: skills must be under .agents/skills.",
     );
     expect(findings).toContain("duplicate skill identifier sample");
   });
@@ -517,11 +517,11 @@ describe("instruction governance", () => {
   it("rejects skill files outside the native skill directory", async () => {
     write(
       "other/sample/SKILL.md",
-      filesystem.files.get(join(root, ".github/skills/sample/SKILL.md")),
+      filesystem.files.get(join(root, ".agents/skills/sample/SKILL.md")),
     );
 
     await expectFinding(
-      "other/sample/SKILL.md: skills must be under .github/skills.",
+      "other/sample/SKILL.md: skills must be under .agents/skills.",
     );
   });
 
@@ -658,33 +658,33 @@ describe("instruction governance", () => {
     );
     write("src/AGENTS.md", "line\n".repeat(201));
     await expectFinding("201 physical lines");
-    write(".github/skills/sample/SKILL.md", "line\n".repeat(201));
+    write(".agents/skills/sample/SKILL.md", "line\n".repeat(201));
     await expectFinding(
-      ".github/skills/sample/SKILL.md has 201 physical lines",
+      ".agents/skills/sample/SKILL.md has 201 physical lines",
     );
   });
 
   it("checks documentation and skill references", async () => {
     write(
       "src/AGENTS.md",
-      "[Missing](../docs/missing.md) and `.github/skills/missing/SKILL.md`.\n",
+      "[Missing](../docs/missing.md) and `.agents/skills/missing/SKILL.md`.\n",
     );
     await expectFinding(
       "broken documentation or skill reference ../docs/missing.md",
     );
     await expectFinding(
-      "broken documentation or skill reference .github/skills/missing/SKILL.md",
+      "broken documentation or skill reference .agents/skills/missing/SKILL.md",
     );
     write(
       "src/AGENTS.md",
-      "[Valid](../README.md) and `.github/skills/sample/SKILL.md`.\n",
+      "[Valid](../README.md) and `.agents/skills/sample/SKILL.md`.\n",
     );
     expect(await inspectGovernance(root)).toEqual([]);
   });
 
   it("rejects orphaned agent profiles and capabilities without registered owners", async () => {
     write(
-      ".github/agents/orphan.agent.md",
+      ".agents/agents/orphan.agent.md",
       "A profile absent from the capability registry.\n",
     );
     configure({
@@ -702,7 +702,7 @@ describe("instruction governance", () => {
     });
 
     await expectFinding(
-      ".github/agents/orphan.agent.md is not registered in agentSystem.agents.",
+      ".agents/agents/orphan.agent.md is not registered in agentSystem.agents.",
     );
     await expectFinding(
       "Capability governance-validation has no registered agent owner.",
@@ -712,7 +712,7 @@ describe("instruction governance", () => {
 
   it("validates agent tools, skill references, and mandatory sections", async () => {
     write(
-      ".github/agents/governance-agent.agent.md",
+      ".agents/agents/governance-agent.agent.md",
       [
         "---",
         "name: Governance agent",
@@ -726,24 +726,24 @@ describe("instruction governance", () => {
     );
 
     await expectFinding(
-      ".github/agents/governance-agent.agent.md must use tools from agentSystem.allowedTools.",
+      ".agents/agents/governance-agent.agent.md must use tools from agentSystem.allowedTools.",
     );
     await expectFinding(
-      ".github/agents/governance-agent.agent.md must reference existing skills.",
+      ".agents/agents/governance-agent.agent.md must reference existing skills.",
     );
     await expectFinding(
-      ".github/agents/governance-agent.agent.md is missing ## Procedure and validation.",
+      ".agents/agents/governance-agent.agent.md is missing ## Procedure and validation.",
     );
   });
 
   it("rejects malformed agent frontmatter", async () => {
     write(
-      ".github/agents/governance-agent.agent.md",
+      ".agents/agents/governance-agent.agent.md",
       "---\nname: [not valid\n---\n",
     );
 
     await expectFinding(
-      ".github/agents/governance-agent.agent.md has invalid YAML frontmatter:",
+      ".agents/agents/governance-agent.agent.md has invalid YAML frontmatter:",
     );
   });
 

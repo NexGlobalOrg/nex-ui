@@ -20,7 +20,7 @@ const structuralFixtureDirectories = new Set([
 const obsoleteStandaloneRootPaths = new Map([
   [
     "skills",
-    "Repository-owned skills belong in .github/skills; remove the obsolete root skills/ directory.",
+    "Repository-owned skills belong in .agents/skills; remove the obsolete root skills/ directory.",
   ],
   [
     "frontend",
@@ -28,7 +28,15 @@ const obsoleteStandaloneRootPaths = new Map([
   ],
   [
     ".opencode/skills",
-    "OpenCode discovers .github/skills through root opencode.jsonc; do not create .opencode/skills.",
+    "OpenCode discovers .agents/skills through root opencode.jsonc; do not create .opencode/skills.",
+  ],
+  [
+    ".github/skills",
+    "Repository-owned skills live in .agents/skills; remove the legacy .github/skills directory.",
+  ],
+  [
+    ".github/agents",
+    "Repository-owned agent profiles live in .agents/agents; remove the legacy .github/agents directory.",
   ],
 ]);
 const generatedDirectories = new Set([
@@ -72,8 +80,8 @@ const requiredDocumentation = [
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
   "docs/distribution/SHOWCASE_DEPLOYMENT.md",
-  ".github/skills/README.md",
-  ".github/skills/SKILL_ACTIVATION.md",
+  ".agents/skills/README.md",
+  ".agents/skills/SKILL_ACTIVATION.md",
   "docs/engineering/AGENT_ECOSYSTEM.md",
   "docs/implementation-plan/TEMPLATE.md",
 ];
@@ -275,11 +283,12 @@ function listTrackedRepositoryPaths(rootDirectory) {
  * Root OpenCode discovery configuration path and expected canonical skill source.
  *
  * @remarks
- * Copilot discovers `.github/skills` natively; OpenCode requires explicit root
- * configuration referencing the same canonical tree.
+ * Repository-owned skills live under `.agents/skills`; root OpenCode
+ * configuration references the same canonical tree without tool-specific
+ * discovery coupling.
  */
 const discoveryConfigPath = "opencode.jsonc";
-const canonicalSkillSource = "./.github/skills";
+const canonicalSkillSource = "./.agents/skills";
 const allowedProjectOpenCodeKeys = new Set(["$schema", "skills", "mcp"]);
 const sharedGlobalMcpServerNames = new Set([
   "web-search",
@@ -355,7 +364,7 @@ export function validateDiscoveryConfiguration(source) {
     );
   }
   if (!hasCanonical) {
-    findings.push("Root opencode.jsonc must include ./.github/skills.");
+    findings.push("Root opencode.jsonc must include ./.agents/skills.");
   }
   return findings;
 }
@@ -878,7 +887,10 @@ export async function inspectGovernance(rootDirectory) {
       }
       if (!cleanTarget) continue;
       let referenceBases;
-      if (cleanTarget.startsWith(".github/")) {
+      if (
+        cleanTarget.startsWith(".github/") ||
+        cleanTarget.startsWith(".agents/")
+      ) {
         referenceBases = [rootDirectory];
       } else if (cleanTarget.startsWith(".")) {
         referenceBases = [dirname(fileName)];
@@ -906,12 +918,12 @@ export async function inspectGovernance(rootDirectory) {
     const skillPath = relativeFileName.split(sep);
     if (
       skillPath.length !== 4 ||
-      skillPath[0] !== ".github" ||
+      skillPath[0] !== ".agents" ||
       skillPath[1] !== "skills" ||
       skillPath[3] !== "SKILL.md"
     ) {
       findings.push(
-        `${relativeFileName}: skills must be under .github/skills.`,
+        `${relativeFileName}: skills must be under .agents/skills.`,
       );
       continue;
     }
@@ -950,8 +962,8 @@ export async function inspectGovernance(rootDirectory) {
     const catalogEntry = `./${name}/SKILL.md`;
 
     for (const catalogPath of [
-      ".github/skills/README.md",
-      ".github/skills/SKILL_ACTIVATION.md",
+      ".agents/skills/README.md",
+      ".agents/skills/SKILL_ACTIVATION.md",
     ]) {
       const catalog = await readFile(
         join(rootDirectory, catalogPath),
@@ -1151,16 +1163,16 @@ async function validateAgentSystem(
     capabilities,
   } = agentSystem;
 
-  if (agentsDirectory !== ".github/agents") {
-    findings.push("agentSystem.agentsDirectory must use .github/agents.");
+  if (agentsDirectory !== ".agents/agents") {
+    findings.push("agentSystem.agentsDirectory must use .agents/agents.");
   }
   if (agentSystem.harness !== "vscode-copilot") {
     findings.push(
       "agentSystem.harness must identify vscode-copilot discovery.",
     );
   }
-  if (skillsDirectory !== ".github/skills") {
-    findings.push("agentSystem.skillsDirectory must use .github/skills.");
+  if (skillsDirectory !== ".agents/skills") {
+    findings.push("agentSystem.skillsDirectory must use .agents/skills.");
   }
   const resolvedInventory =
     typeof inventory === "string" ? resolve(rootDirectory, inventory) : "";
@@ -1263,7 +1275,7 @@ async function validateAgentSystem(
     .filter(
       ({ path, generated }) =>
         !generated &&
-        relative(rootDirectory, path).startsWith(".github/agents/") &&
+        relative(rootDirectory, path).startsWith(".agents/agents/") &&
         path.endsWith(".agent.md"),
     )
     .map(({ path }) => path);
@@ -1272,11 +1284,11 @@ async function validateAgentSystem(
       ({ path, generated }) =>
         !generated &&
         path.endsWith(".agent.md") &&
-        !relative(rootDirectory, path).startsWith(".github/agents/"),
+        !relative(rootDirectory, path).startsWith(".agents/agents/"),
     )
     .map(({ path }) => relative(rootDirectory, path));
   for (const relativePath of misplacedAgentFiles) {
-    findings.push(`${relativePath} must be stored under .github/agents/.`);
+    findings.push(`${relativePath} must be stored under .agents/agents/.`);
   }
   const discoveredNames = new Set();
   const displayNames = new Set();

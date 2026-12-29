@@ -22,7 +22,7 @@ with the packed artifact. NexSignVault consumes only explicitly pinned published
 `@nexglobalorg/nex-ui` versions from GitHub Packages; vendored tarballs
 must not be reintroduced. Credentials never belong in repository files, and
 automation must preserve branch protection and implementation traceability.
-Apply `.github/skills/package-release-validation/SKILL.md` when changing any of
+Apply `.agents/skills/package-release-validation/SKILL.md` when changing any of
 these contracts.
 
 ## Version and release policy

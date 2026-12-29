@@ -9,9 +9,9 @@
 - Document exported declarations and public properties with English
   JSDoc/TSDoc; no standalone implementation comments are allowed.
 - Add focused tests and gallery examples for every public component.
-- Follow `.github/skills/frontend-architecture/SKILL.md`,
-  `.github/skills/component-development/SKILL.md`, and
-  `.github/skills/design-system/SKILL.md` when relevant.
+- Follow `.agents/skills/frontend-architecture/SKILL.md`,
+  `.agents/skills/component-development/SKILL.md`, and
+  `.agents/skills/design-system/SKILL.md` when relevant.
 - Accessibility mechanisms preserve focus restoration, containment, keyboard
   behavior, reduced motion and announcements. Test observable semantics and state
   transitions with isolated unit tests; browser validation is manual-only.

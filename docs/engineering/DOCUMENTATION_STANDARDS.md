@@ -13,7 +13,7 @@ copy of this standard and its own documentation validator.
 ## Scope and authority
 
 - This standard applies to `README.md`, maintained Markdown documents under
-  `docs/`, `.github/skills/`, package READMEs, and repository policy files.
+  `docs/`, `.agents/skills/`, package READMEs, and repository policy files.
   Historical implementation records and audits retain their original evidence
   but must not contain broken in-repository links.
 - The README is the concise product entry point. Detailed procedures belong in

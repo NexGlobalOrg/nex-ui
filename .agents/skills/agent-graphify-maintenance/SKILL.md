@@ -13,7 +13,7 @@ relationships change.
 ## Implementation
 
 1. Read root `AGENTS.md`, all applicable local instructions,
-   `.github/skills/README.md`, and `.github/skills/SKILL_ACTIVATION.md`.
+   `.agents/skills/README.md`, and `.agents/skills/SKILL_ACTIVATION.md`.
 2. Follow [instruction governance](../../../docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md):
    inherit by default, semantically review boundaries and register only
    justified specialized scopes. Update the nearest applicable instructions.

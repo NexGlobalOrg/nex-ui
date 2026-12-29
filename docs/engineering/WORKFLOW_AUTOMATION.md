@@ -13,7 +13,7 @@ FlowGraph, or sibling repositories.
   `@alvarolorentedev/opencode-flowgraph@2.0.1` plugin and the shared skill
   sources for the three product repositories.
 - **Repository:** this repository's root `opencode.jsonc` retains only the
-  repository-specific `./.github/skills` discovery source. Shared orchestration
+  repository-specific `./.agents/skills` discovery source. Shared orchestration
   keys such as `plugins` and global MCP servers must not be duplicated here.
   Project-specific MCP integrations may still be configured under `mcp.servers`
   when they are not shared global servers.

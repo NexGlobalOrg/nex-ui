@@ -17,10 +17,10 @@ export const designGovernancePaths = {
   responsiveComponents: "docs/design/RESPONSIVE_COMPONENTS.md",
   asyncFeedback: "docs/design/ASYNC_FEEDBACK.md",
   documentationDesign: "docs/design/DOCUMENTATION_DESIGN.md",
-  visualQualitySkill: ".github/skills/accessibility-visual-quality/SKILL.md",
-  componentDevelopmentSkill: ".github/skills/component-development/SKILL.md",
-  designSystemSkill: ".github/skills/design-system/SKILL.md",
-  frontendArchitectureSkill: ".github/skills/frontend-architecture/SKILL.md",
+  visualQualitySkill: ".agents/skills/accessibility-visual-quality/SKILL.md",
+  componentDevelopmentSkill: ".agents/skills/component-development/SKILL.md",
+  designSystemSkill: ".agents/skills/design-system/SKILL.md",
+  frontendArchitectureSkill: ".agents/skills/frontend-architecture/SKILL.md",
   agents: "AGENTS.md",
 };
 

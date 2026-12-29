@@ -25,7 +25,7 @@ export const documentationDesignPaths = {
   codeBlock: "showcase/src/documentation/code-block.tsx",
   apiPropertyTable: "showcase/src/documentation/api-property-table.tsx",
   documentationDesignDoc: "docs/design/DOCUMENTATION_DESIGN.md",
-  accessibilitySkill: ".github/skills/accessibility-visual-quality/SKILL.md",
+  accessibilitySkill: ".agents/skills/accessibility-visual-quality/SKILL.md",
   designGovernanceCheck: "scripts/documentation/validate-design-governance.mjs",
   componentDocsCheck:
     "scripts/documentation/validate-component-documentation.mjs",

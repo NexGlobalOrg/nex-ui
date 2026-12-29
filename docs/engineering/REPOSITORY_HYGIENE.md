@@ -112,7 +112,7 @@ governance validator (`pnpm lint` / `pnpm docs:check`) rejects:
 - nested `.github` directories outside the repository-root `.github/`, excluding
   dependencies, generated output and fixture subtrees;
 - obsolete root `skills/`, `frontend/`, and `.opencode/skills` paths;
-- misplaced skill definitions outside canonical `.github/skills/` and duplicate
+- misplaced skill definitions outside canonical `.agents/skills/` and duplicate
   skill identifiers;
 - tracked disposable build, dependency, coverage, cache, report and temporary
   artifacts;

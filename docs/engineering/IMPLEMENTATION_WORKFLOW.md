@@ -10,8 +10,8 @@ in its implementation record and changelog.
 
 1. Read every applicable `AGENTS.md` from the repository root to the changed
    path and activate the applicable skills from
-   [the skill catalog](../../.github/skills/README.md) and
-   [activation matrix](../../.github/skills/SKILL_ACTIVATION.md).
+   [the skill catalog](../../.agents/skills/README.md) and
+   [activation matrix](../../.agents/skills/SKILL_ACTIVATION.md).
 2. Create the next numbered implementation record from
    [the template](../implementation-plan/TEMPLATE.md) and one linked
    `CHANGELOG.md` `[Unreleased]` entry before making substantive edits. Write a

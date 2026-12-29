@@ -48,8 +48,8 @@ after a genuine application-independent reuse need is demonstrated.
   themes, responsive layouts, padding/alignment tables, minimalist composition,
   automated validation boundaries, and manual visual review.
 
-Use the [component-development](../../.github/skills/component-development/SKILL.md)
-and [accessibility-visual-quality](../../.github/skills/accessibility-visual-quality/SKILL.md)
+Use the [component-development](../../.agents/skills/component-development/SKILL.md)
+and [accessibility-visual-quality](../../.agents/skills/accessibility-visual-quality/SKILL.md)
 skills for implementation and review. Inspect existing public components,
 stories, and patterns before composing new surfaces. A passing unit suite does
 not establish rendered geometry, density, or hierarchy; the rendered visual
