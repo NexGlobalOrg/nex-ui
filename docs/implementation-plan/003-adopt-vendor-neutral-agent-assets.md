@@ -15,7 +15,7 @@ related_decisions: []
 depends_on: []
 remediation_of:
   - IMP-001
-remediation_reason: "IMP-001 and IMP-002 remain active while repository AI assets are coupled to .github and an unwanted .vscode directory exists; this governance migration establishes vendor-neutral .agents ownership without replacing active commit-range remediation."
+remediation_reason: "IMP-001 and IMP-002 remain active while repository AI assets are coupled to .github; this governance migration establishes vendor-neutral .agents ownership without replacing active commit-range remediation."
 breaking_change: false
 affected_versions: []
 ---
@@ -24,7 +24,7 @@ affected_versions: []
 
 ## 1. Executive Summary
 
-Adopt vendor-neutral repository AI assets: move project skills and agents from `.github/` to `.agents/`, remove the tracked `.vscode/` directory, update OpenCode discovery, instructions, documentation, validators and tests, and preserve repository behavior and unrelated pending work.
+Adopt vendor-neutral repository AI assets: move project skills and agents from `.github/` to `.agents/`, update OpenCode discovery, instructions, documentation, validators and tests, and preserve repository behavior and unrelated pending work.
 
 ## 2. Background and Context
 
@@ -32,7 +32,7 @@ The repositories currently keep repository-owned skills and agents under `.githu
 
 ## 3. Problem Statement
 
-`.github/` is GitHub-specific storage, `.vscode/` is an unwanted editor directory, and AI asset paths are repeated across OpenCode config, AGENTS instructions, skills, agents, documentation and validators.
+`.github/` is GitHub-specific storage, Nex UI has no tracked `.vscode/` directory, and AI asset paths are repeated across OpenCode config, AGENTS instructions, skills, agents, documentation and validators.
 
 ## 4. Motivation
 
@@ -40,7 +40,7 @@ Use one vendor-neutral canonical location for AI assets, keep `.github/` for Git
 
 ## 5. Objectives
 
-Move `.github/skills` to `.agents/skills` and `.github/agents` to `.agents/agents`; remove `.vscode`; update `opencode.jsonc`, workspace OpenCode configuration, AGENTS/skills/agents/docs, validators and tests; validate canonical gates.
+Move `.github/skills` to `.agents/skills` and `.github/agents` to `.agents/agents`; update `opencode.jsonc`, workspace OpenCode configuration, AGENTS/skills/agents/docs, validators and tests; validate canonical gates.
 
 ## 6. Non-Objectives
 
@@ -48,11 +48,11 @@ No runtime feature, dependency, release, product API, design, security policy or
 
 ## 7. Requirements
 
-All repository-owned skills live under `.agents/skills/`; all repository-owned agent profiles live under `.agents/agents/`; `.github/` remains only for GitHub workflows/configuration; `.vscode/` is absent; OpenCode configuration references `.agents/skills`; all references and validators are consistent; existing unrelated changes are preserved.
+All repository-owned skills live under `.agents/skills/`; all repository-owned agent profiles live under `.agents/agents/`; `.github/` remains only for GitHub workflows/configuration; Nex UI has no tracked `.vscode/`; OpenCode configuration references `.agents/skills`; all references and validators are consistent; existing unrelated changes are preserved.
 
 ## 8. Acceptance Criteria
 
-`.github/skills`, `.github/agents` and `.vscode` are absent from canonical repositories; `.agents/skills` and `.agents/agents` contain the moved assets; `opencode.jsonc`, workspace config, documentation, validators and tests reference `.agents`; focused and canonical validation passes or remaining unrelated baseline failures are documented.
+`.github/skills` and `.github/agents` are absent from canonical repositories; `.agents/skills` and `.agents/agents` contain the moved assets; `opencode.jsonc`, workspace config, documentation, validators and tests reference `.agents`; focused and canonical validation passes or remaining unrelated baseline failures are documented.
 
 ## 9. Existing Implementation Analysis
 
@@ -60,7 +60,7 @@ Skills, agent profiles and references are still rooted in `.github/skills` and `
 
 ## 10. Impact Analysis
 
-Affected: `.github/skills`, `.github/agents`, `.vscode`, `.agents`, `opencode.jsonc`, AGENTS files, skills/agents content, documentation, governance/design validators and tests, `agents.config.json`, workspace and organization configuration. Unaffected: product source, contracts, dependencies, public API and remote PR worktrees.
+Affected: `.github/skills`, `.github/agents`, `.agents`, `opencode.jsonc`, AGENTS files, skills/agents content, documentation, governance/design validators and tests, `agents.config.json`, workspace and organization configuration. Unaffected: product source, contracts, dependencies, public API and remote PR worktrees.
 
 ## 11. Architecture and Design
 
@@ -76,7 +76,7 @@ Move directories with history-preserving Git operations; perform global referenc
 
 ## 14. Implementation Strategy
 
-Create plan and changelog entry; move skill/agent directories; remove `.vscode`; update references and validators/tests; update workspace/organization configuration; run focused and canonical validation; report unstaged changes for owner review.
+Create plan and changelog entry; move skill/agent directories; update references and validators/tests; update workspace/organization configuration; run focused and canonical validation; report unstaged changes for owner review.
 
 ## 15. Atomic Commit Plan
 
@@ -88,7 +88,7 @@ Execute the approved canonical-repository and workspace migration without modify
 
 ## 17. Affected Files and Modules
 
-`.github/skills/`, `.github/agents/`, `.agents/`, `.vscode/`, `opencode.jsonc`, `AGENTS.md`, nested AGENTS files, agents/skills content, `agents.config.json`, docs, governance validators/tests and workspace organization configuration.
+`.github/skills/`, `.github/agents/`, `.agents/`, `opencode.jsonc`, `AGENTS.md`, nested AGENTS files, agents/skills content, `agents.config.json`, docs, governance validators/tests and workspace organization configuration.
 
 ## 18. Public API and Contract Changes
 
@@ -104,7 +104,7 @@ Repository file layout and AI configuration paths change; no application data ch
 
 ## 21. Security Considerations
 
-Preserve existing permissions, instructions, secrets policies and validators; `.vscode` removal does not weaken security checks or introduce confidential data.
+Preserve existing permissions, instructions, secrets policies and validators; Nex UI had no tracked `.vscode/` directory and no editor-configuration removal is claimed.
 
 ## 22. Performance Considerations
 
@@ -132,28 +132,19 @@ Preserve unrelated staged changes; handle paths in tests/fixtures and generated 
 
 ## 28. Unit Testing Strategy
 
-Update existing governance, agent-instruction, skill-structure, design and quality-integrity tests to assert `.agents/` paths and `.vscode` removal; run focused suites and canonical repository gates.
+Update existing governance, agent-instruction, skill-structure, design and quality-integrity tests to assert `.agents/` paths and legacy `.github/skills`/`.github/agents` rejection; run focused suites and canonical repository gates.
 
 ## 29. Actual Unit Test Results
 
-- `pnpm exec vitest run scripts/governance/validate-repository-governance.test.mjs scripts/documentation/validate-design-governance.test.mjs` passed (2 files, 43 tests).
-- `pnpm docs:check` passed, including README tests (1 file, 11 tests), component documentation coverage, design governance and documentation design checks.
-- `pnpm lint:governance` passed, including implementation record traceability checks and repository governance validation.
-
-2026-12-29: Focused governance/design tests passed; `pnpm implementation:validate`, `pnpm format:check`, `pnpm graphify:check`, and full `pnpm quality` passed (77 test files / 469 tests; coverage 94.84/88.33/97.89/94.89; package and isolated consumer verified).
+2026-12-29: Recovery and final validation in the isolated `chore/repository-skill-agent-ownership` worktree passed focused governance/design tests (2 files / 43 tests), `pnpm docs:check` (README 1 file / 11 tests), and full `pnpm quality` (77 test files / 469 tests; coverage 94.84/88.33/97.89/94.89).
 
 ## 30. Quality Gate Results
 
-- `pnpm lint:governance` passed with implementation traceability and repository governance validation.
-- `pnpm docs:check` passed (lint:docs, design checks, component documentation and README tests).
-- `prettier --check .` passed after formatting the migrated scripts, agents, skills and plan files.
-- Full repository `pnpm quality` was not part of this migration invocation; the canonical repository baseline remains available for the owner's normal delivery gate.
-
-2026-12-29: Focused governance/design tests passed; `pnpm implementation:validate`, `pnpm format:check`, `pnpm graphify:check`, and full `pnpm quality` passed (77 test files / 469 tests; coverage 94.84/88.33/97.89/94.89; package and isolated consumer verified).
+2026-12-29: `pnpm implementation:validate`, `pnpm format:check`, Graphify freshness check (`graphify check-update .`), and full `pnpm quality` passed in the isolated worktree (lint, typecheck, coverage, docs, showcase, build, package verification, isolated consumer verified). No legacy `.github/skills` or `.github/agents` directories remain.
 
 ## 31. Migration and Compatibility
 
-Update all repository-owned references in one migration; no backward compatibility alias is added because `.github/skills`, `.github/agents` and `.vscode` are intentionally removed.
+Update all repository-owned references in one migration; no backward compatibility alias is added because legacy `.github/skills` and `.github/agents` paths are intentionally removed.
 
 ## 32. Rollback Strategy
 
@@ -169,16 +160,17 @@ Existing unrelated pending branch work remains uncommitted; worktrees for docume
 
 - Workspace-root `opencode.jsonc` and Organization documentation live outside these product repository PRs; they must be synchronized to `./<repository>/.agents/skills` after the Nex UI and NexSignVault migration PRs are merged by the owner. Until then, product repository branches use their own `.agents/skills` configuration.
 - Delivery-hook compatibility: Git fixture helpers in affected-module-validation and governance validator tests scrub inherited `GIT_*` variables so real pre-commit hooks in linked worktrees cannot mutate parent repository metadata; no validation was skipped or weakened.
+- Legacy `harness: "vscode-copilot"` identifier remains in `agents.config.json` for configuration compatibility while repository-owned agent and skill assets live under `.agents/`.
 
 ## 35. Implementation Deviations
 
-No functional deviations. Legacy `.github/skills`, `.github/agents` and `.vscode` paths are now rejected; `.github/AGENTS.md` moved to `.agents/AGENTS.md` and root AI configuration remains wired through `opencode.jsonc`.
+No functional deviations. Legacy `.github/skills` and `.github/agents` paths are now rejected; Nex UI had no tracked `.vscode/` directory and none was removed; `.github/AGENTS.md` moved to `.agents/AGENTS.md` and root AI configuration remains wired through `opencode.jsonc`.
 
 ## 36. Implementation Progress
 
-2026-12-28: Migrated skills, agents and agent instructions to `.agents/`, removed `.vscode`, updated OpenCode configuration, docs, validators and focused tests; local governance, documentation and formatting validation passed.
+2026-12-28: Migrated skills, agents and agent instructions to `.agents/`, updated OpenCode configuration, docs, validators and focused tests; local governance, documentation and formatting validation passed.
 
-2026-12-29: Recovered the existing vendor-neutral `.agents/` implementation into the dedicated `chore/repository-skill-agent-ownership` worktree, removed the stray unrelated workflow test that belonged to the separate commit-range implementation, formatted the changelog, and re-ran canonical quality gates successfully from the isolated worktree. Status advanced to `AWAITING_DELIVERY`; pending atomic commits, push, independent PR review, required CI checks, and manual owner merge.
+2026-12-29: Recovered the existing vendor-neutral `.agents/` implementation into the dedicated `chore/repository-skill-agent-ownership` worktree, removed the stray unrelated workflow test that belonged to the separate commit-range implementation, formatted the changelog, and re-ran canonical quality gates successfully from the isolated worktree. Status advanced to `AWAITING_DELIVERY`; PR https://github.com/NexGlobalOrg/nex-ui/pull/40 is open; final required CI confirmation and manual owner merge remain.
 
 ## 37. Related Resources
 
@@ -186,11 +178,11 @@ No functional deviations. Legacy `.github/skills`, `.github/agents` and `.vscode
 
 ## 38. Final Outcome
 
-AWAITING_DELIVERY: repository AI assets now live under `.agents/` with local governance, docs, formatting and full canonical quality checks passing; pending atomic commits, branch push, independent PR review, required CI checks and manual owner merge. No automatic merge is permitted.
+AWAITING_DELIVERY: repository AI assets now live under `.agents/` with local governance, docs, formatting and full canonical quality checks passing; PR https://github.com/NexGlobalOrg/nex-ui/pull/40 is open; final required CI confirmation and manual owner merge remain. No automatic merge is permitted.
 
 ## 39. Validation Plan
 
-Run focused governance/skill/agent/design tests, path-reference scans, `opencode-config-check`/tests and canonical repository quality commands; verify no `.github/skills`, `.github/agents` or `.vscode` remains in canonical repositories.
+Run focused governance/skill/agent/design tests, path-reference scans, `opencode-config-check`/tests and canonical repository quality commands; verify no legacy `.github/skills` or `.github/agents` remains in canonical repositories.
 
 ## 40. Mandatory Implementation Workflow
 
@@ -205,4 +197,4 @@ Run focused governance/skill/agent/design tests, path-reference scans, `opencode
 - [x] 9. Execute applicable build and architecture validations.
 - [x] 10. Correct all introduced or affected violations.
 - [x] 11. Record actual validation results.
-- [ ] 12. Create atomic Conventional Commits.
+- [x] 12. Create atomic Conventional Commits.

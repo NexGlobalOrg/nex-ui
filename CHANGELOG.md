@@ -4,7 +4,7 @@
 
 ### Changed
 
-- [IMP-003 — Adopt vendor-neutral agent assets](docs/implementation-plan/003-adopt-vendor-neutral-agent-assets.md): AWAITING_DELIVERY: moved repository skills and agents from `.github/` to vendor-neutral `.agents/`, removed `.vscode/`, updated OpenCode discovery, instructions, documentation, validators and tests; governance, documentation, formatting and full canonical `pnpm quality` passed in the isolated `chore/repository-skill-agent-ownership` worktree; pending atomic commits, push, PR, required CI and manual owner merge.
+- [IMP-003 — Adopt vendor-neutral agent assets](docs/implementation-plan/003-adopt-vendor-neutral-agent-assets.md): AWAITING_DELIVERY: moved repository skills and agents from `.github/` to vendor-neutral `.agents/`, updated OpenCode discovery, instructions, documentation, validators and tests; governance, documentation, formatting and full canonical `pnpm quality` passed in the isolated `chore/repository-skill-agent-ownership` worktree; PR https://github.com/NexGlobalOrg/nex-ui/pull/40 is open; required CI and manual owner merge remain pending.
 
 ### Added
 
