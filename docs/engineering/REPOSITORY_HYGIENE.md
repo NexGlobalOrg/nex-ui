@@ -118,11 +118,8 @@ governance validator (`pnpm lint` / `pnpm docs:check`) rejects:
   artifacts;
 - invalid/conflicting OpenCode discovery configuration and shared
   orchestration settings misplaced in product configuration;
-- product-local `.flowgraph` directories, excluding dependency/generated/fixture
-  subtrees.
 
 Canonical root locations remain `.github/`, `.husky/`, `docs/`,
 `packages/`, `scripts/`, `showcase/`, `src/`, `tests/`, and package/build
-configuration files. FlowGraph workflow definitions belong only at the
-workspace/organization level. Dependencies, generated outputs and legitimate fixtures
+configuration files. Dependencies, generated outputs and legitimate fixtures
 are excluded from structural checks.

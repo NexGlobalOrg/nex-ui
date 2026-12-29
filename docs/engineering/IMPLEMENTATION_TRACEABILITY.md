@@ -69,6 +69,16 @@ implementation references in the final squash message.
 
 ## Pull requests and squash merges
 
+Delivery follows the permanent tool-independent standard in
+[the implementation workflow](./IMPLEMENTATION_WORKFLOW.md): work on a
+dedicated branch from the updated base, never directly on `main`; open a pull
+request with accurate scope, motivation, changes and validation evidence;
+independently review the actual diff, traceability, architecture, security,
+documentation, stale data, reviewed HEAD, base freshness and required CI
+checks; correct findings and rerun validations; and leave the PR open for
+manual owner merge. Never automatically merge, enable auto-merge or bypass
+hooks and branch protection.
+
 The hosted `main` ruleset allows squash merging only, and the repository is
 configured so a squash commit uses the **pull request title as the subject and
 the pull request body as the body**. You are therefore responsible for the

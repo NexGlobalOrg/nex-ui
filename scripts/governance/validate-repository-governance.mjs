@@ -81,7 +81,21 @@ const requiredWorkflowTemplateMarkers = [
   "## 39. Validation Plan",
   "## 40. Mandatory Implementation Workflow",
   "1. Read applicable AGENTS.md files and skills.",
-  "12. Create atomic Conventional Commits.",
+  "5. Obtain independent plan review before implementation.",
+  "9. Run full canonical lint, formatting, typecheck, tests, coverage, architecture, security checks, builds and quality gates.",
+  "13. Execute real Husky hooks; never use --no-verify or validation bypasses.",
+  "17. Leave the pull request open for manual owner merge; never automatically merge.",
+  "18. After owner merge, verify actual main CI, synchronize safely and finalize delivery evidence.",
+];
+const requiredPullRequestTemplateMarkers = [
+  "## Change",
+  "## Validation evidence",
+  "## Independent review and merge ownership",
+  "reviewed HEAD",
+  "base freshness",
+  "required CI checks",
+  "Never automatically merge",
+  "Implementation: IMP-###",
 ];
 const requiredSkillSections = [
   "## Activation",
@@ -776,23 +790,6 @@ export async function inspectGovernance(rootDirectory) {
     );
   }
 
-  for (const { path, generated } of entries) {
-    if (generated) continue;
-    const relativePath = relative(rootDirectory, path).split(sep).join("/");
-    const segments = relativePath.split("/");
-    if (segments.at(-1) !== ".flowgraph") continue;
-    if (
-      segments
-        .slice(0, -1)
-        .some((segment) => structuralFixtureDirectories.has(segment))
-    ) {
-      continue;
-    }
-    findings.push(
-      `Product-local FlowGraph directory ${relativePath} is not allowed; FlowGraph definitions and validation are centralized at the NexGlobal workspace/organization level.`,
-    );
-  }
-
   for (const [obsoletePath, message] of obsoleteStandaloneRootPaths) {
     if (await directoryExists(join(rootDirectory, obsoletePath))) {
       findings.push(
@@ -811,6 +808,25 @@ export async function inspectGovernance(rootDirectory) {
       if (!implementationTemplate.includes(marker)) {
         findings.push(
           `${implementationTemplatePath} is missing required workflow marker: ${marker}.`,
+        );
+      }
+    }
+  }
+
+  const pullRequestTemplatePath = ".github/PULL_REQUEST_TEMPLATE.md";
+  if (!(await fileExists(join(rootDirectory, pullRequestTemplatePath)))) {
+    findings.push(
+      `Missing required pull request template: ${pullRequestTemplatePath}.`,
+    );
+  } else {
+    const pullRequestTemplate = await readFile(
+      join(rootDirectory, pullRequestTemplatePath),
+      "utf8",
+    );
+    for (const marker of requiredPullRequestTemplateMarkers) {
+      if (!pullRequestTemplate.includes(marker)) {
+        findings.push(
+          `${pullRequestTemplatePath} is missing required delivery marker: ${marker}.`,
         );
       }
     }

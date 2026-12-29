@@ -187,14 +187,20 @@ acceptance criteria in section 8 before marking the record COMPLETED.>
 <Record completion of every applicable step for this change type:>
 
 - [ ] 1. Read applicable AGENTS.md files and skills.
-- [ ] 2. Create and validate this numbered plan and its CHANGELOG entry before edits.
-- [ ] 3. Implement the changes.
-- [ ] 4. Add or update relevant unit tests.
-- [ ] 5. Execute applicable skills.
-- [ ] 6. Execute relevant standard and custom lint validations.
-- [ ] 7. Execute affected unit tests.
-- [ ] 8. Execute applicable type checking.
-- [ ] 9. Execute applicable build and architecture validations.
-- [ ] 10. Correct all introduced or affected violations.
-- [ ] 11. Record actual validation results.
-- [ ] 12. Create atomic Conventional Commits.
+- [ ] 2. Validate the problem, requirements, scope, impact, dependencies and acceptance criteria.
+- [ ] 3. Create a dedicated branch from the appropriate updated base; never work on main.
+- [ ] 4. Create and validate this numbered plan and its CHANGELOG entry before edits.
+- [ ] 5. Obtain independent plan review before implementation.
+- [ ] 6. Begin implementation only after successful plan review.
+- [ ] 7. Implement with appropriate specialists, preventing concurrent writes and preserving unrelated changes.
+- [ ] 8. Run independent implementation reviews and applicable skills.
+- [ ] 9. Run full canonical lint, formatting, typecheck, tests, coverage, architecture, security checks, builds and quality gates.
+- [ ] 10. Correct all findings and rerun affected validations.
+- [ ] 11. Record actual validation evidence in this plan and CHANGELOG.md.
+- [ ] 12. Create atomic Conventional Commits with descriptive scopes, meaningful bodies and Implementation trailers.
+- [ ] 13. Execute real Husky hooks; never use --no-verify or validation bypasses.
+- [ ] 14. Push the dedicated branch and create a pull request with accurate scope, motivation, changes and validation evidence.
+- [ ] 15. Obtain independent PR review of actual diff, traceability, architecture, security, documentation, stale data, reviewed HEAD/base and required CI checks.
+- [ ] 16. Correct PR findings and rerun required validations.
+- [ ] 17. Leave the pull request open for manual owner merge; never automatically merge.
+- [ ] 18. After owner merge, verify actual main CI, synchronize safely and finalize delivery evidence.

@@ -6,6 +6,35 @@ configuration or tooling changes. A change is not complete until every
 applicable step is executed successfully and the actual evidence is recorded
 in its implementation record and changelog.
 
+## Permanent tool-independent delivery standard
+
+Every feature, bug fix, refactoring, documentation change, dependency update
+and engineering task follows this mandatory lifecycle without any orchestration
+framework:
+
+1. Inspect repository state, worktrees, pending changes and applicable instructions.
+2. Validate the problem, requirements, scope, impact, dependencies and acceptance criteria.
+3. Create a dedicated feature, fix, refactor, docs or chore branch from the appropriate updated base; never implement directly on `main`.
+4. Create or reuse a numbered implementation plan and update `CHANGELOG.md` before modifying implementation code.
+5. Run applicable planning skills and independently review the implementation plan.
+6. Begin implementation only after successful plan review.
+7. Use Ralph-Coordinator and appropriate specialists when available (otherwise implement directly under the same ownership and review rules), prevent concurrent writes to the same working tree and preserve unrelated changes.
+8. Run independent implementation reviews and all applicable project skills.
+9. Run full canonical lint, formatting, typecheck, unit tests, coverage, architecture validation, security checks, builds and quality gates.
+10. Correct all findings and rerun affected validations.
+11. Record actual validation evidence in the implementation plan and `CHANGELOG.md`.
+12. Create atomic Conventional Commits with descriptive scopes, meaningful bodies and `Implementation:` trailers.
+13. Execute real Husky hooks; never use `--no-verify`, lint suppressions or validation bypasses.
+14. Push the dedicated branch and create a pull request with accurate scope, motivation, changes and validation evidence.
+15. Independently review the actual PR diff, traceability, architecture, security, documentation, stale data, reviewed HEAD/base and required CI checks.
+16. Correct PR findings and rerun required validations.
+17. Leave the PR open and ready for manual owner merge; never automatically merge or enable auto-merge.
+18. After the owner merges, verify actual `main` CI, synchronize safely and finalize implementation delivery evidence.
+
+Semantic requirements remain in existing review skills and independent reviews;
+deterministic template, traceability and manual-merge markers are enforced by
+existing repository validators.
+
 ## Required sequence
 
 1. Read every applicable `AGENTS.md` from the repository root to the changed

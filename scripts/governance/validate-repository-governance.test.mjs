@@ -160,7 +160,27 @@ beforeEach(() => {
   for (const doc of docs) write(doc, "Documentation.\n");
   write(
     "docs/implementation-plan/TEMPLATE.md",
-    "## 39. Validation Plan\n## 40. Mandatory Implementation Workflow\n1. Read applicable AGENTS.md files and skills.\n12. Create atomic Conventional Commits.\n",
+    [
+      "## 39. Validation Plan",
+      "## 40. Mandatory Implementation Workflow",
+      "1. Read applicable AGENTS.md files and skills.",
+      "5. Obtain independent plan review before implementation.",
+      "9. Run full canonical lint, formatting, typecheck, tests, coverage, architecture, security checks, builds and quality gates.",
+      "13. Execute real Husky hooks; never use --no-verify or validation bypasses.",
+      "17. Leave the pull request open for manual owner merge; never automatically merge.",
+      "18. After owner merge, verify actual main CI, synchronize safely and finalize delivery evidence.",
+    ].join("\n") + "\n",
+  );
+  write(
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    [
+      "## Change",
+      "## Validation evidence",
+      "## Independent review and merge ownership",
+      "reviewed HEAD and base freshness; required CI checks pass.",
+      "Never automatically merge; leave open for manual owner merge.",
+      "Implementation: IMP-###",
+    ].join("\n") + "\n",
   );
   write(
     "docs/engineering/AGENT_ECOSYSTEM.md",
@@ -442,7 +462,7 @@ describe("instruction governance", () => {
     ]);
     expect(
       validateDiscoveryConfiguration(
-        '{"skills":["./.github/skills"],"plugins":["@alvarolorentedev/opencode-flowgraph@2.0.1"]}',
+        '{"skills":["./.github/skills"],"plugins":["example-opencode-plugin"]}',
       ),
     ).toContain(
       "Root opencode.jsonc may only contain repository-specific settings; shared orchestration key belongs at global or workspace level: plugins.",
@@ -471,22 +491,29 @@ describe("instruction governance", () => {
     expect(findings).not.toContain("tests/fixtures/.github");
   });
 
-  it("rejects product-local FlowGraph directories while excluding dependencies and fixtures", async () => {
-    directory(".flowgraph");
-    write("packages/example/.flowgraph/bug-fix.yaml", "version: 1\n");
-    write("tests/fixtures/.flowgraph/fixture.yaml", "fixture: true\n");
-    write("node_modules/example/.flowgraph/config.yaml", "dependency\n");
-    directory("dist/.flowgraph");
+  it("accepts the delivery standard templates and rejects missing review or manual-merge markers", async () => {
+    expect((await inspectGovernance(root)).join("\n")).not.toContain(
+      "missing required delivery marker",
+    );
+    write(
+      "docs/implementation-plan/TEMPLATE.md",
+      "## 39. Validation Plan\n## 40. Mandatory Implementation Workflow\n",
+    );
+    write(
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "## Change\nImplementation: IMP-###\n",
+    );
     const findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
-      "Product-local FlowGraph directory .flowgraph is not allowed; FlowGraph definitions and validation are centralized at the NexGlobal workspace/organization level.",
+      "docs/implementation-plan/TEMPLATE.md is missing required workflow marker: 17. Leave the pull request open for manual owner merge; never automatically merge.",
     );
     expect(findings).toContain(
-      "Product-local FlowGraph directory packages/example/.flowgraph is not allowed",
+      ".github/PULL_REQUEST_TEMPLATE.md is missing required delivery marker: Never automatically merge",
     );
-    expect(findings).not.toContain("tests/fixtures/.flowgraph");
-    expect(findings).not.toContain("node_modules/example/.flowgraph");
-    expect(findings).not.toContain("dist/.flowgraph");
+    filesystem.files.delete(join(root, ".github/PULL_REQUEST_TEMPLATE.md"));
+    expect((await inspectGovernance(root)).join("\n")).toContain(
+      "Missing required pull request template: .github/PULL_REQUEST_TEMPLATE.md.",
+    );
   });
 
   it("rejects obsolete standalone root paths", async () => {

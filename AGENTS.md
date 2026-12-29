@@ -125,7 +125,7 @@
   applicable workflows from [the skill catalog](./.github/skills/README.md) and
   [activation matrix](./.github/skills/SKILL_ACTIVATION.md); update both when
   the skill system changes.
-- Root `.github/agents/` and `.github/skills/` are canonical; root `opencode.jsonc` exposes only repository-specific skills (and optional project-specific MCP integrations); shared orchestration settings belong in global/workspace OpenCode configuration. Reject nested `.github`, obsolete `skills/`, `frontend/`, `.opencode/skills`, and product-local `.flowgraph/` directories.
+- Root `.github/agents/` and `.github/skills/` are canonical; root `opencode.jsonc` exposes only repository-specific skills (and optional project-specific MCP integrations); shared orchestration settings belong in global/workspace OpenCode configuration. Reject nested `.github`, obsolete `skills/`, `frontend/`, and `.opencode/skills` directories.
 - Maintain architecture, component inventory, dependency registry, tests, and
   Graphify; root `graphify-out/` is canonical (`pnpm graphify` from root; never
   create nested graph outputs). Follow
@@ -181,16 +181,20 @@
 - Fix the underlying cause while preserving behavior. Report a genuine blocker
   instead of weakening a gate. Local instructions must never weaken this policy.
 
-### FlowGraph workflows
+### Permanent delivery standard
 
-- FlowGraph workflows are centralized at the workspace level in
-  `nex-workspace/.flowgraph` with a sanitized canonical copy in
-  `organization/workflows/workspace`; Nex UI has no product-local `.flowgraph`
-  directory or FlowGraph dependency. See
-  [workflow automation](./docs/engineering/WORKFLOW_AUTOMATION.md).
-- Workspace workflows orchestrate the canonical commands above; never add
-  workflow-only quality logic or weaken a gate to satisfy a node. Each repository
-  keeps its own branches, commits, PRs, reviews, CI, merge and post-merge
-  evidence. Ralph agents remain unchanged.
+- Every feature, bug fix, refactoring, documentation change, dependency update
+  and engineering task follows the permanent tool-independent delivery standard
+  in [the implementation workflow](./docs/engineering/IMPLEMENTATION_WORKFLOW.md):
+  inspect and validate the problem, use a dedicated branch from the updated
+  base, create/reuse the plan and changelog before code, independently review
+  the plan, implement with appropriate specialists without concurrent writes,
+  independently review the implementation, run full canonical quality gates,
+  record evidence, create atomic Conventional Commits through real Husky hooks,
+  push and open a PR with accurate scope and evidence, independently review the
+  actual PR diff and required CI, and leave the PR open for manual owner merge.
+- Never implement directly on `main`, bypass hooks or validation, or
+  automatically merge or enable auto-merge. Verify actual `main` CI and
+  finalize evidence only after the owner manually merges.
 - Shared OpenCode configuration is owned by the global/workspace configuration;
   product-local `opencode.jsonc` retains only repository-specific settings.

@@ -32,10 +32,7 @@ custom validators, scripts, hooks, CI, or coverage.
    enable at error severity, document, and add RuleTester and integrity tests.
    Keep the plugin directly loadable by editor ESLint and do not duplicate
    source-level lint with standalone JavaScript or TypeScript validators.
-7. For `.flowgraph` definitions, never parse workflow YAML in repository code.
-   Keep the `pnpm lint` wrapper calling the official FlowGraph CLI from the
-   pinned dependency and add fixture tests for every supported diagnostic.
-8. For implementation records, changelog links, commit messages, hooks, CI
+7. For implementation records, changelog links, commit messages, hooks, CI
    ranges, or release checks, follow
    [implementation traceability](../implementation-traceability/SKILL.md) and
    distinguish worktree, staged-index, and committed snapshots.
