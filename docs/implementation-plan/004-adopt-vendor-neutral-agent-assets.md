@@ -176,6 +176,8 @@ No functional deviations. Legacy `.github/skills` and `.github/agents` paths are
 
 2026-12-29: Recovered the existing vendor-neutral `.agents/` implementation into the dedicated `chore/repository-skill-agent-ownership` worktree, removed the stray unrelated workflow test that belonged to the separate commit-range implementation, formatted the changelog, and re-ran canonical quality gates successfully from the isolated worktree. Status advanced to `AWAITING_DELIVERY`; Original PR https://github.com/NexGlobalOrg/nex-ui/pull/40 is superseded by replacement PR https://github.com/NexGlobalOrg/nex-ui/pull/44; independent review, required CI and manual owner merge remain pending.
 
+2026-12-29: Independent review reconciliation corrected the migration-direction wording in this record, restored original historical prose while keeping resolved skill links and renumbered IMP-004 references, and aligned the PR message trailers with the net diff.
+
 ## 37. Related Resources
 
 `AGENTS.md`, repository implementation workflow/traceability docs, OpenCode V2 skills/agents documentation, workspace `opencode.jsonc`, organization `docs/opencode-flowgraph-workspace.md` and repository validators/tests.
