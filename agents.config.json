@@ -1,7 +1,7 @@
 {
   "maxLines": 200,
   "specialized": {
-    ".github": "Workspace custom agents and skills use native Copilot discovery and stay aligned with CI configuration.",
+    ".agents": "Repository-owned skills and agent profiles use vendor-neutral .agents discovery and stay aligned with repository governance.",
     "docs": "Canonical architecture, engineering, design and distribution documentation have distinct accuracy requirements.",
     "scripts": "Repository-wide validators and package verification require actionable diagnostics and focused tests.",
     "src": "Package implementation owns dependency direction, theme contracts, accessibility and public exports.",
@@ -12,8 +12,8 @@
   "moduleRoots": [],
   "agentSystem": {
     "harness": "vscode-copilot",
-    "agentsDirectory": ".github/agents",
-    "skillsDirectory": ".github/skills",
+    "agentsDirectory": ".agents/agents",
+    "skillsDirectory": ".agents/skills",
     "inventory": "docs/engineering/agent-governance.md",
     "maxDefinitionLines": 200,
     "requiredSections": [

@@ -2,8 +2,8 @@
 
 - Keep custom agents and skills actionable, architecture-specific, and no
   longer than 200 physical lines.
-- Maintain `.github/skills/README.md` and
-  `.github/skills/SKILL_ACTIVATION.md` when adding or renaming skills.
+- Maintain `.agents/skills/README.md` and
+  `.agents/skills/SKILL_ACTIVATION.md` when adding or renaming skills.
 - Keep repository-audit workflows aligned with
   `docs/engineering/repository-hygiene.md`.
 - Include implementation, validation, and remediation workflows and link

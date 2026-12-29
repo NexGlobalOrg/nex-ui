@@ -2,9 +2,9 @@
 
 ## Discovery and boundaries
 
-Open the Nex UI repository as the VS Code workspace root. Copilot discovers
-custom agents from `.github/agents/*.agent.md` and skills from
-`.github/skills/<name>/SKILL.md`. Nex UI remains an independent package; these
+Open the Nex UI repository at the repository root. Agents discover
+custom agents from `.agents/agents/*.agent.md` and skills from
+`.agents/skills/<name>/SKILL.md`. Nex UI remains an independent package; these
 profiles do not own consumer applications, NexSignVault, or publication.
 
 The registry in [`agents.config.json`](../../agents.config.json) is the
@@ -31,7 +31,7 @@ capability ownership, required sections, and inventory parity.
 | Build, tarball, exports, or isolated consumer validation               | `package-distribution-specialist` | A concrete export or dependency boundary changes               |
 | Cross-cutting work coordination                                        | `orchestrator`                    | The task spans independent owners or requires a formal handoff |
 
-Use the matching skill in `.github/skills/SKILL_ACTIVATION.md` as the detailed
+Use the matching skill in `.agents/skills/SKILL_ACTIVATION.md` as the detailed
 procedure. Avoid loading every profile: select the smallest role set justified
 by the changed code and risk. The orchestrator coordinates independent work
 but does not replace the implementation owner or final validation.

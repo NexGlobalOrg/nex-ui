@@ -110,7 +110,7 @@ Historical records were removed from `docs/implementation-plan/`. The new baseli
 
 ## 17. Affected Files and Modules
 
-`docs/implementation-plan/`, `CHANGELOG.md`, `AGENTS.md`, `docs/engineering/implementation-workflow.md`, `docs/engineering/implementation-traceability.md`, `.github/skills/`, `scripts/governance/validate-implementation-records.mjs`, its tests, and references to old implementation IDs.
+`docs/implementation-plan/`, `CHANGELOG.md`, `AGENTS.md`, `docs/engineering/implementation-workflow.md`, `docs/engineering/implementation-traceability.md`, `.agents/skills/`, `scripts/governance/validate-implementation-records.mjs`, its tests, and references to old implementation IDs.
 
 ## 18. Public API and Contract Changes
 

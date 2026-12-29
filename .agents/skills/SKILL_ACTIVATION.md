@@ -1,6 +1,6 @@
 # Skill activation matrix
 
-This file is stored in the canonical `.github/skills/` project discovery
+This file is stored in the canonical `.agents/skills/` project discovery
 location supported by Copilot and by root `opencode.jsonc` for OpenCode.
 
 | Task signal                                                                                                                                                                                        | Activate                                                                                                                 |

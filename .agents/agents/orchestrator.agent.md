@@ -25,7 +25,7 @@ paths, decisions, risks, and a final evidence report.
 ## Skills and canonical sources
 
 Load the skills in frontmatter and all directly relevant entries in
-`.github/skills/SKILL_ACTIVATION.md`. Read the applicable `AGENTS.md` chain,
+`.agents/skills/SKILL_ACTIVATION.md`. Read the applicable `AGENTS.md` chain,
 component inventory, architecture policy, and quality gate definitions.
 
 ## Permissions and boundaries

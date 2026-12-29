@@ -95,7 +95,7 @@ instead of skipping commits.
 - Do not include IMP-003 (vendor-neutral `.agents/` agent-asset migration)
   changes in this delivery; those interrupted changes are preserved separately
   for a future independent delivery, and this plan targets the baseline
-  `.github/skills/` layout.
+  `.agents/skills/` layout.
 
 ## 7. Requirements
 
@@ -173,9 +173,9 @@ instead of skipping commits.
   (range wording near lines 57-64), `docs/engineering/IMPLEMENTATION_WORKFLOW.md`
   where it references ranges, `docs/distribution/SHOWCASE_DEPLOYMENT.md` (line
   64), `docs/distribution/RELEASE_PROCESS.md` (lines 141 and 229),
-  `.github/skills/implementation-traceability/SKILL.md`,
-  `.github/skills/package-release-validation/SKILL.md` (line 47), and
-  `.github/skills/quality-gate-integrity/SKILL.md` (line 39) describe the
+  `.agents/skills/implementation-traceability/SKILL.md`,
+  `.agents/skills/package-release-validation/SKILL.md` (line 47), and
+  `.agents/skills/quality-gate-integrity/SKILL.md` (line 39) describe the
   centralized behavior.
 - Root `AGENTS.md` and applicable nested `AGENTS.md` files are inspected for
   range statements; whether each remains accurate is recorded in section 36 and
@@ -342,9 +342,9 @@ pre-push zero remote SHA path.
 4. Update `docs/engineering/IMPLEMENTATION_TRACEABILITY.md`,
    `docs/engineering/QUALITY_GATES.md`, `docs/engineering/IMPLEMENTATION_WORKFLOW.md`,
    `docs/distribution/SHOWCASE_DEPLOYMENT.md`, `docs/distribution/RELEASE_PROCESS.md`,
-   `.github/skills/implementation-traceability/SKILL.md`,
-   `.github/skills/package-release-validation/SKILL.md`, and
-   `.github/skills/quality-gate-integrity/SKILL.md`; inspect `AGENTS.md`
+   `.agents/skills/implementation-traceability/SKILL.md`,
+   `.agents/skills/package-release-validation/SKILL.md`, and
+   `.agents/skills/quality-gate-integrity/SKILL.md`; inspect `AGENTS.md`
    statements, record the verification in section 36, and edit any that are
    inaccurate.
 5. Refresh and verify Graphify from the repository root: run `pnpm graphify`
@@ -451,9 +451,9 @@ explicitDefaultBranch)` selects `options.defaultBranch`, then
 - `docs/distribution/SHOWCASE_DEPLOYMENT.md` (line 64),
   `docs/distribution/RELEASE_PROCESS.md` (lines 141 and 229): verify and update
   commit-range validation descriptions.
-- `.github/skills/implementation-traceability/SKILL.md`,
-  `.github/skills/package-release-validation/SKILL.md` (line 47),
-  `.github/skills/quality-gate-integrity/SKILL.md` (line 39): skill guidance.
+- `.agents/skills/implementation-traceability/SKILL.md`,
+  `.agents/skills/package-release-validation/SKILL.md` (line 47),
+  `.agents/skills/quality-gate-integrity/SKILL.md` (line 39): skill guidance.
 - `AGENTS.md` and applicable nested `AGENTS.md`: inspect range statements,
   record whether each remains accurate in section 36, and update only those
   found inaccurate.
@@ -651,7 +651,7 @@ No historical commits are rewritten or ignored; full-history fallback may
 validate more commits after a rewrite, which is intentional. The IMP-003
 vendor-neutral agent-asset migration is preserved outside this branch for a
 future independent delivery; this IMP-002 change targets the baseline
-`.github/skills/` layout and must not absorb IMP-003 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
+`.agents/skills/` layout and must not absorb IMP-003 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
 
 ## 35. Implementation Deviations
 
@@ -671,7 +671,7 @@ file and mixed diff hunk, isolated IMP-002 only on this branch, and preserved
 IMP-003 vendor-neutral agent-asset changes separately for a future delivery.
 Revised delivery wording for owner-controlled manual merge
 and separate post-merge verification; plan path references target the baseline
-`.github/skills/` layout and exclude IMP-003.
+`.agents/skills/` layout and exclude IMP-003.
 2026-12-28: Revised plan after independent review: noted that section 9 baseline
 analysis predates the recovered worktree (the recovered validator and tests
 already exist and focused tests currently fail), and required replacing the
@@ -722,7 +722,7 @@ required CI checks, owner manual merge, and post-merge verification actions.
 [Implementation traceability](../engineering/implementation-traceability.md),
 [quality gates](../engineering/quality-gates.md),
 [implementation workflow](../engineering/implementation-workflow.md),
-[implementation-traceability skill](../../.github/skills/implementation-traceability/SKILL.md),
+[implementation-traceability skill](../../.agents/skills/implementation-traceability/SKILL.md),
 NexSignVault cross-repository record `nexsignvault/frontend:IMP-002`.
 
 ## 38. Final Outcome
