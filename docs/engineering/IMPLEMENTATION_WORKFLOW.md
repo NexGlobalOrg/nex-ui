@@ -70,9 +70,14 @@ report an unexecuted command as passed.
 - `commit-msg` runs Commitlint and verifies the `Implementation: IMP-###`
   references against the staged records.
 - `pre-push` and CI run `pnpm quality`; range checks validate outgoing/incoming
-  commits and their implementation records. GitHub squash messages are read in
-  both documented shapes, and every referenced record must exist, be changed
-  by that commit, and publish an `[Unreleased]` changelog entry.
+  commits and their implementation records through the centralized
+  `resolveCommitRange` governance resolver. All-zero bases validate full
+  reachable history including the root commit; missing non-zero bases after a
+  history rewrite use the default-branch merge-base fallback before full
+  history; empty ranges validate the head commit itself; unexpected Git
+  failures throw. GitHub squash messages are read in both documented shapes,
+  and every referenced record must exist, be changed by that commit, and
+  publish an `[Unreleased]` changelog entry.
 - Pull request CI runs `pnpm implementation:pr -- <base-sha> <head-sha>
 <message-file>` so the pull request title and body are validated as the
   squash commit message before the merge.

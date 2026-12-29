@@ -44,7 +44,8 @@ readiness, or NexSignVault dependency/vendor decisions.
    Documentation-only and development-only changes do not trigger a release
    unless the documented policy explicitly requires one.
 5. Require all quality gates before any publication mutation: pinned setup,
-   frozen install, commit-range and implementation governance, complete
+   frozen install, centralized commit-range resolution and implementation
+   governance (raw `BASE_SHA`, `HEAD_SHA`, and `DEFAULT_BRANCH` inputs), complete
    `pnpm quality`, build, strict `pnpm package:verify`, and
    `pnpm verify:consumer`. A failed gate stops publication; do not use manual
    publishing to bypass the pipeline. A publish exit code is not proof: the job

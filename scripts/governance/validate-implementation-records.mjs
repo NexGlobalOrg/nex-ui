@@ -1201,26 +1201,267 @@ function readCommitJson(commit, filePath) {
 }
 
 /**
+ * Runs a Git query without shell evaluation while capturing status and output.
+ *
+ * @remarks
+ * Resolution distinguishes an absent ref (exit status 1) from an unexpected
+ * Git failure so hooks and CI never turn broken history into silent success.
+ *
+ * @param arguments_ - Git arguments passed verbatim after the executable.
+ * @returns Captured process status, standard output, and standard error.
+ * @throws {Error} When Git cannot be spawned.
+ */
+function runGit(arguments_) {
+  const result = spawnSync("git", arguments_, {
+    cwd: rootDirectory,
+    encoding: "utf8",
+  });
+  if (result.error) {
+    throw new Error(
+      `Could not run git ${arguments_.join(" ")}: ${result.error.message}`,
+    );
+  }
+  return result;
+}
+
+/**
+ * Formats an unexpected Git failure with the command that produced it.
+ *
+ * @param result - Failed subprocess result.
+ * @param command - Human-readable Git command description.
+ * @returns Error containing the command context and original diagnostic.
+ */
+function gitCommandFailure(result, command) {
+  const diagnostic = result.stderr?.trim() || `exit ${result.status}`;
+  return new Error(`${command} failed: ${diagnostic}`);
+}
+
+/**
+ * Normalizes and validates the configured default branch name.
+ *
+ * @remarks
+ * The explicit argument wins over `DEFAULT_BRANCH`, with `main` as the final
+ * fallback. Invalid ref names fail loudly instead of being passed to Git.
+ *
+ * @param explicitDefaultBranch - Optional branch name supplied by the caller.
+ * @returns Safe default branch name without a `refs/heads/` prefix.
+ * @throws {Error} When the configured branch name is not a safe ref name.
+ */
+function normalizeDefaultBranch(explicitDefaultBranch) {
+  const candidate = [explicitDefaultBranch, process.env.DEFAULT_BRANCH].find(
+    (value) => typeof value === "string" && value.trim() !== "",
+  );
+  if (!candidate) return "main";
+  const branch = candidate.trim().replace(/^refs\/heads\//u, "");
+  if (
+    !branch ||
+    branch.startsWith("-") ||
+    branch.startsWith("/") ||
+    branch.endsWith("/") ||
+    branch.endsWith(".lock") ||
+    branch.includes("..") ||
+    /[\s~^:?*[\\]/u.test(branch)
+  ) {
+    throw new Error(`Invalid default branch name: ${candidate}.`);
+  }
+  return branch;
+}
+
+/**
+ * Resolves one revision to a full commit identifier.
+ *
+ * @param revision - Commit SHA or ref name to verify.
+ * @param label - Context label used in diagnostics.
+ * @returns Full commit SHA, or null when the revision is absent.
+ * @throws {Error} When the revision is empty or Git exits unexpectedly.
+ */
+function resolveCommitSha(revision, label) {
+  if (typeof revision !== "string" || revision.trim() === "") {
+    throw new Error(`${label} revision is required.`);
+  }
+  const spec = `${revision.trim()}^{commit}`;
+  const result = runGit(["rev-parse", "--verify", "--quiet", spec]);
+  if (result.status === 0 && result.stdout.trim() !== "") {
+    return result.stdout.trim();
+  }
+  if (result.status === 0 || result.status === 1) return null;
+  throw gitCommandFailure(result, `git rev-parse --verify --quiet ${spec}`);
+}
+
+/**
+ * Reports whether a local or remote-tracking ref currently exists.
+ *
+ * @param ref - Full ref name such as `refs/remotes/origin/main`.
+ * @returns Whether Git resolves the ref.
+ * @throws {Error} When `show-ref` exits with an unexpected status.
+ */
+function refExists(ref) {
+  const result = runGit(["show-ref", "--verify", "--quiet", ref]);
+  if (result.status === 0) return true;
+  if (result.status === 1) return false;
+  throw gitCommandFailure(result, `git show-ref --verify --quiet ${ref}`);
+}
+
+/**
+ * Finds the common ancestor of two commits using Git's merge-base query.
+ *
+ * @param first - First commit identifier or ref.
+ * @param second - Second commit identifier or ref.
+ * @returns Merge-base SHA, or null when the histories are unrelated.
+ * @throws {Error} When `merge-base` exits with an unexpected status.
+ */
+function findMergeBaseCommit(first, second) {
+  const result = runGit(["merge-base", first, second]);
+  if (result.status === 0 && result.stdout.trim() !== "") {
+    return result.stdout.trim();
+  }
+  if (result.status === 1) return null;
+  throw gitCommandFailure(result, `git merge-base ${first} ${second}`);
+}
+
+/**
+ * Lists commits in chronological order for one revision or range.
+ *
+ * @param revisionOrRange - Single revision such as `head` or `base..head`.
+ * @returns Nonempty commit identifiers in oldest-first order.
+ * @throws {Error} When `rev-list` fails.
+ */
+function listRangeCommits(revisionOrRange) {
+  const result = runGit(["rev-list", "--reverse", revisionOrRange]);
+  if (result.status !== 0) {
+    throw gitCommandFailure(
+      result,
+      `git rev-list --reverse ${revisionOrRange}`,
+    );
+  }
+  return result.stdout
+    .split(/\r?\n/u)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Resolves a validated set of commits for a required base and head pair.
+ *
+ * @remarks
+ * Resolution precedence is deterministic and fail-closed: an unresolvable head
+ * throws; an omitted or empty base is malformed; only an explicit all-zero base
+ * validates complete reachable history including the root commit; a resolvable
+ * non-zero base validates `base..head`; a missing non-zero base tries the merge
+ * base with `origin/<default-branch>` then local `<default-branch>` before
+ * falling back to complete reachable history. An empty resolved range validates
+ * the head commit itself, and unexpected Git failures throw with context.
+ *
+ * @param base - Required base commit SHA or ref, or an explicit all-zero SHA.
+ * @param head - Required head commit SHA or ref being reviewed.
+ * @param options - Optional resolution settings.
+ * @param options.defaultBranch - Explicit default branch name for fallback.
+ * @returns Resolved base, head, chronological commits, and resolution source.
+ * @throws {Error} When arguments are malformed, the head is unresolvable, or Git fails unexpectedly.
+ */
+export function resolveCommitRange(base, head, options = {}) {
+  const defaultBranch = normalizeDefaultBranch(options.defaultBranch);
+  if (typeof base !== "string" || base.trim() === "") {
+    throw new Error(
+      "A non-empty base commit is required to resolve a commit range.",
+    );
+  }
+  if (typeof head !== "string" || head.trim() === "") {
+    throw new Error("A head commit is required to resolve a commit range.");
+  }
+  const resolvedHead = resolveCommitSha(head, "Head");
+  if (!resolvedHead) {
+    throw new Error(
+      `Could not resolve head commit "${head}" with git rev-parse --verify --quiet ${head.trim()}^{commit}.`,
+    );
+  }
+  const trimmedBase = base.trim();
+  if (/^0+$/u.test(trimmedBase)) {
+    const commits = listRangeCommits(resolvedHead);
+    return {
+      base: null,
+      head: resolvedHead,
+      commits: commits.length > 0 ? commits : [resolvedHead],
+      source: "full-history",
+      defaultBranch,
+    };
+  }
+  const resolvedBase = resolveCommitSha(trimmedBase, "Base");
+  if (resolvedBase) {
+    const commits = listRangeCommits(`${resolvedBase}..${resolvedHead}`);
+    if (commits.length > 0) {
+      return {
+        base: resolvedBase,
+        head: resolvedHead,
+        commits,
+        source: "range",
+        defaultBranch,
+      };
+    }
+    return {
+      base: resolvedBase,
+      head: resolvedHead,
+      commits: [resolvedHead],
+      source: "head-commit",
+      defaultBranch,
+    };
+  }
+  for (const ref of [
+    `refs/remotes/origin/${defaultBranch}`,
+    `refs/heads/${defaultBranch}`,
+  ]) {
+    if (!refExists(ref)) continue;
+    const refSha = resolveCommitSha(ref, `Reference ${ref}`);
+    if (!refSha) continue;
+    const mergeBase = findMergeBaseCommit(refSha, resolvedHead);
+    if (!mergeBase) continue;
+    const commits = listRangeCommits(`${mergeBase}..${resolvedHead}`);
+    if (commits.length > 0) {
+      return {
+        base: mergeBase,
+        head: resolvedHead,
+        commits,
+        source: "merge-base",
+        defaultBranch,
+        reference: ref,
+      };
+    }
+    const fullHistory = listRangeCommits(resolvedHead);
+    return {
+      base: null,
+      head: resolvedHead,
+      commits: fullHistory.length > 0 ? fullHistory : [resolvedHead],
+      source: "full-history",
+      defaultBranch,
+      reference: ref,
+    };
+  }
+  const commits = listRangeCommits(resolvedHead);
+  return {
+    base: null,
+    head: resolvedHead,
+    commits: commits.length > 0 ? commits : [resolvedHead],
+    source: "full-history",
+    defaultBranch,
+  };
+}
+
+/**
  * Validates every commit in a supplied base-to-head range against the head tree.
  *
- * @param base - Base commit SHA, or an all-zero SHA for an initial history.
- * @param head - Head commit SHA being reviewed.
+ * @param base - Required base commit SHA or explicit all-zero SHA.
+ * @param head - Required head commit SHA being reviewed.
+ * @param options - Optional resolution settings.
+ * @param options.defaultBranch - Explicit default branch name for fallback.
  * @returns Actionable commit-range findings.
  */
-export async function validateCommitRange(base, head) {
-  const headFiles = readTreeDocuments(head);
+export async function validateCommitRange(base, head, options = {}) {
+  const resolution = resolveCommitRange(base, head, options);
+  const headFiles = readTreeDocuments(resolution.head);
   const records = recordsFromDocuments(headFiles);
   const changelogIds = changelogEntryIds(headFiles.get("CHANGELOG.md"));
   const findings = validateImplementationDocuments(headFiles);
-  const range = /^0+$/.test(base) ? head : `${base}..${head}`;
-  const commits = execFileSync("git", ["rev-list", "--reverse", range], {
-    cwd: rootDirectory,
-    encoding: "utf8",
-  })
-    .trim()
-    .split(/\r?\n/)
-    .filter(Boolean);
-  for (const commit of commits) {
+  for (const commit of resolution.commits) {
     const message = execFileSync("git", ["show", "-s", "--format=%B", commit], {
       cwd: rootDirectory,
       encoding: "utf8",
@@ -1280,6 +1521,39 @@ export async function validateCommitRange(base, head) {
 }
 
 /**
+ * Collects changed paths for a pull request using merge-base semantics.
+ *
+ * @remarks
+ * Changed paths come from the merge base of the PR base and head. An
+ * unresolvable base uses the resolver's default-branch merge-base fallback.
+ * When no merge base exists, validation fails closed instead of treating the
+ * complete head tree as changed and weakening implementation record ownership.
+ *
+ * @param resolution - Resolved commit range for the pull request.
+ * @returns Repository-relative changed paths for the future squash commit.
+ * @throws {Error} When no merge base exists to determine PR changes.
+ */
+function collectPullRequestChangedPaths(resolution) {
+  let comparisonBase = null;
+  if (resolution.source === "range" || resolution.source === "head-commit") {
+    comparisonBase = findMergeBaseCommit(resolution.base, resolution.head);
+  } else if (resolution.source === "merge-base") {
+    comparisonBase = resolution.base;
+  }
+  if (!comparisonBase) {
+    throw new Error(
+      `Could not determine pull request changed paths: no merge base exists between base ${resolution.base ?? "missing"} and head ${resolution.head}.`,
+    );
+  }
+  const changed = execFileSync(
+    "git",
+    ["diff", "--name-only", comparisonBase, resolution.head],
+    { cwd: rootDirectory, encoding: "utf8" },
+  );
+  return changed.split(/\r?\n/u).filter(Boolean);
+}
+
+/**
  * Validates a pull request title and body as its future squash commit message.
  *
  * @remarks
@@ -1291,11 +1565,18 @@ export async function validateCommitRange(base, head) {
  * @param options.base - Pull request base commit identifier.
  * @param options.head - Pull request head commit identifier.
  * @param options.messagePath - File containing the title and body message.
+ * @param options.defaultBranch - Optional explicit default branch fallback.
  * @returns Actionable findings for the pull request message and its changes.
  */
-export async function validatePullRequest({ base, head, messagePath }) {
+export async function validatePullRequest({
+  base,
+  head,
+  messagePath,
+  defaultBranch,
+}) {
   const message = await readFile(resolve(process.cwd(), messagePath), "utf8");
-  const headFiles = readTreeDocuments(head);
+  const resolution = resolveCommitRange(base, head, { defaultBranch });
+  const headFiles = readTreeDocuments(resolution.head);
   const records = recordsFromDocuments(headFiles);
   const changelogIds = changelogEntryIds(headFiles.get("CHANGELOG.md"));
   const findings = validateImplementationDocuments(headFiles);
@@ -1305,26 +1586,19 @@ export async function validatePullRequest({ base, head, messagePath }) {
     encoding: "utf8",
     stdio: ["pipe", "pipe", "pipe"],
   });
-  const mergeBase = execFileSync("git", ["merge-base", base, head], {
-    cwd: rootDirectory,
-    encoding: "utf8",
-  }).trim();
-  const changed = execFileSync(
-    "git",
-    ["diff", "--name-only", mergeBase, head],
-    { cwd: rootDirectory, encoding: "utf8" },
-  );
-  const changedPaths = changed.split(/\r?\n/u).filter(Boolean);
+  const changedPaths = collectPullRequestChangedPaths(resolution);
   if (getAutomatedReleaseVersion(message) !== null) {
     findings.push(
       ...validateAutomatedReleaseCommit({
         changedPaths,
         manifestVersion: readCommitJson(
-          head,
+          resolution.head,
           ".release-please-manifest.json",
         )?.["."],
         message,
-        packageVersion: readCommitJson(head, "package.json")?.["version"],
+        packageVersion: readCommitJson(resolution.head, "package.json")?.[
+          "version"
+        ],
       }),
     );
     return findings;
@@ -1395,71 +1669,72 @@ export function parsePushRefUpdates(input) {
 }
 
 /**
+ * Resolves the base SHA for one pre-push ref update.
+ *
+ * @remarks
+ * Existing remote tips are used directly. New branches resolve their
+ * remote-tracking ref, then the merge base with the default-branch remote or
+ * local ref, and finally fall back to the all-zero SHA so the shared resolver
+ * validates complete reachable history.
+ *
+ * @param update - Parsed local-to-remote ref update.
+ * @param remoteName - Remote name supplied by Git.
+ * @param options - Optional resolution settings.
+ * @param options.defaultBranch - Explicit default branch fallback.
+ * @returns Base revision for the shared commit-range resolver.
+ * @throws {Error} When the default branch, head, or Git lookup fails.
+ */
+function resolvePushBase(update, remoteName, options = {}) {
+  if (!/^0+$/u.test(update.remoteSha)) return update.remoteSha;
+  const remoteBranch = update.remoteRef.replace(/^refs\/heads\//u, "");
+  const trackingRef = `refs/remotes/${remoteName}/${remoteBranch}`;
+  if (refExists(trackingRef)) {
+    const trackingSha = resolveCommitSha(
+      trackingRef,
+      `Reference ${trackingRef}`,
+    );
+    if (trackingSha) return trackingSha;
+  }
+  const defaultBranch = normalizeDefaultBranch(options.defaultBranch);
+  const resolvedLocal = resolveCommitSha(update.localSha, "Head");
+  if (!resolvedLocal) {
+    throw new Error(
+      `Could not resolve head commit "${update.localSha}" with git rev-parse --verify --quiet ${update.localSha}^{commit}.`,
+    );
+  }
+  for (const ref of [
+    `refs/remotes/origin/${defaultBranch}`,
+    `refs/heads/${defaultBranch}`,
+  ]) {
+    if (!refExists(ref)) continue;
+    const refSha = resolveCommitSha(ref, `Reference ${ref}`);
+    if (!refSha) continue;
+    const mergeBase = findMergeBaseCommit(refSha, resolvedLocal);
+    if (mergeBase) return mergeBase;
+  }
+  return "0".repeat(40);
+}
+
+/**
  * Validates only commits that a pre-push update would send.
  *
  * @param input - Git pre-push stdin.
  * @param remoteName - Remote name passed to the hook.
+ * @param options - Optional resolution settings.
+ * @param options.defaultBranch - Explicit default branch fallback.
  * @returns Actionable findings for each outgoing commit range.
  */
-export async function validatePushUpdates(input, remoteName) {
+export async function validatePushUpdates(input, remoteName, options = {}) {
+  if (typeof remoteName !== "string" || remoteName.trim() === "") {
+    throw new Error("A remote name is required to validate push updates.");
+  }
   const findings = [];
   for (const update of parsePushRefUpdates(input)) {
-    if (/^0+$/.test(update.localSha)) continue;
-    let base = update.remoteSha;
-    if (/^0+$/.test(base)) {
-      const branchName = update.remoteRef.replace(/^refs\/heads\//, "");
-      const trackingRef = `refs/remotes/${remoteName}/${branchName}`;
-      const tracking = spawnSync(
-        "git",
-        ["show-ref", "--verify", "--quiet", trackingRef],
-        {
-          cwd: rootDirectory,
-          encoding: "utf8",
-        },
-      );
-      if (tracking.status === 0) {
-        base = execFileSync("git", ["rev-parse", trackingRef], {
-          cwd: rootDirectory,
-          encoding: "utf8",
-        }).trim();
-      } else if (tracking.status !== 1) {
-        throw new Error(
-          `Could not inspect remote-tracking ref ${trackingRef}: ${tracking.stderr}`,
-        );
-      } else {
-        const main = spawnSync(
-          "git",
-          ["show-ref", "--verify", "--quiet", "refs/remotes/origin/main"],
-          {
-            cwd: rootDirectory,
-            encoding: "utf8",
-          },
-        );
-        if (main.status === 0) {
-          const mainSha = execFileSync(
-            "git",
-            ["rev-parse", "refs/remotes/origin/main"],
-            {
-              cwd: rootDirectory,
-              encoding: "utf8",
-            },
-          ).trim();
-          const mergeBase = spawnSync(
-            "git",
-            ["merge-base", update.localSha, mainSha],
-            { cwd: rootDirectory, encoding: "utf8" },
-          );
-          if (mergeBase.status === 0) base = mergeBase.stdout.trim();
-          else if (mergeBase.status === 1) base = "0".repeat(40);
-          else throw new Error(`Could not find push base: ${mergeBase.stderr}`);
-        } else if (main.status === 1) {
-          base = "0".repeat(40);
-        } else {
-          throw new Error(`Could not inspect origin/main: ${main.stderr}`);
-        }
-      }
-    }
-    findings.push(...(await validateCommitRange(base, update.localSha)));
+    if (/^0+$/u.test(update.localSha)) continue;
+    const base = resolvePushBase(update, remoteName, options);
+    findings.push(
+      ...(await validateCommitRange(base, update.localSha, options)),
+    );
   }
   return findings;
 }
@@ -1585,14 +1860,15 @@ function insertChangelogEntry(changelog, category, entry) {
 /**
  * Runs the requested document, staged, commit, creation, or range operation.
  *
+ * @param arguments_ - Command-line arguments, defaulting to the process arguments.
  * @returns Resolves when the requested validation or generation succeeds.
  */
-async function main() {
-  const [command, ...rawArguments] = process.argv.slice(2);
-  const arguments_ =
+export async function main(arguments_ = process.argv.slice(2)) {
+  const [command, ...rawArguments] = arguments_;
+  const cliArguments =
     rawArguments[0] === "--" ? rawArguments.slice(1) : rawArguments;
   if (command === "validate") {
-    const staged = arguments_.includes("--staged");
+    const staged = cliArguments.includes("--staged");
     const snapshot = staged
       ? readStagedDocuments()
       : { files: await readWorktreeDocuments() };
@@ -1605,7 +1881,7 @@ async function main() {
     return report(findings);
   }
   if (command === "commit") {
-    const messagePath = arguments_.find(
+    const messagePath = cliArguments.find(
       (argument) => !argument.startsWith("--"),
     );
     if (!messagePath)
@@ -1626,33 +1902,46 @@ async function main() {
     return report(findings);
   }
   if (command === "range") {
-    const [base, head] = arguments_;
-    if (!base || !head)
+    if (
+      cliArguments.length !== 2 ||
+      cliArguments.some(
+        (argument) => typeof argument !== "string" || argument.trim() === "",
+      )
+    )
       throw new Error(
         "Usage: validate-implementation-records.mjs range <base-sha> <head-sha>",
       );
-    return report(await validateCommitRange(base, head));
+    return report(await validateCommitRange(cliArguments[0], cliArguments[1]));
   }
   if (command === "pr") {
-    const [base, head, messagePath] = arguments_;
-    if (!base || !head || !messagePath)
+    if (
+      cliArguments.length !== 3 ||
+      cliArguments.some(
+        (argument) => typeof argument !== "string" || argument.trim() === "",
+      )
+    )
       throw new Error(
         "Usage: validate-implementation-records.mjs pr <base-sha> <head-sha> <message-file>",
       );
-    return report(await validatePullRequest({ base, head, messagePath }));
+    return report(
+      await validatePullRequest({
+        base: cliArguments[0],
+        head: cliArguments[1],
+        messagePath: cliArguments[2],
+      }),
+    );
   }
   if (command === "push-range") {
-    const remoteName = arguments_[0];
-    if (!remoteName)
+    if (cliArguments.length !== 1 || cliArguments[0].trim() === "")
       throw new Error(
         "Usage: validate-implementation-records.mjs push-range <remote-name>",
       );
     return report(
-      await validatePushUpdates(readFileSync(0, "utf8"), remoteName),
+      await validatePushUpdates(readFileSync(0, "utf8"), cliArguments[0]),
     );
   }
   if (command === "new") {
-    const options = parseOptions(arguments_);
+    const options = parseOptions(cliArguments);
     await createRecord(options);
     return;
   }

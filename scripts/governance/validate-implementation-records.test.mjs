@@ -492,13 +492,27 @@ describe("release pull request message policy", () => {
           const path = String(args[1]).slice(String(args[1]).indexOf(":") + 1);
           return documents.get(path);
         }
-        if (args[0] === "merge-base") return "base-commit\n";
         if (args[0] === "diff")
           return "package.json\n.release-please-manifest.json\n";
         if (args[0] === "interpret-trailers") return "";
         throw new Error(`Unexpected command: ${args.join(" ")}`);
       },
-      spawnSync: () => ({ status: 0, stderr: "", stdout: "" }),
+      spawnSync: (_command, args) => {
+        if (args[0] === "rev-parse") {
+          return {
+            status: 0,
+            stderr: "",
+            stdout: `${String(args.at(-1)).replace("^{commit}", "")}\n`,
+          };
+        }
+        if (args[0] === "merge-base") {
+          return { status: 0, stderr: "", stdout: "base-commit\n" };
+        }
+        if (args[0] === "rev-list") {
+          return { status: 0, stderr: "", stdout: "head\n" };
+        }
+        throw new Error(`Unexpected command: ${args.join(" ")}`);
+      },
     }));
     try {
       const module = await import("./validate-implementation-records.mjs");
@@ -883,5 +897,635 @@ describe("GitHub squash merge traceability", () => {
       ].join("\n"),
     );
     expect([...ids]).toEqual(["IMP-001"]);
+  });
+});
+
+describe("centralized commit-range resolution", () => {
+  /**
+   * Creates a deterministic Git mock pair for range-resolution tests.
+   *
+   * @param options - Revisions, refs, merge bases, commit lists, and files.
+   * @returns Mocked child-process functions plus recorded command calls.
+   */
+  function createGitHarness(options = {}) {
+    const headRevision = options.headRevision ?? "head";
+    const headSha = options.headSha ?? "head-sha";
+    const revisions = { [headRevision]: headSha, ...(options.revisions ?? {}) };
+    const knownShas = new Set([
+      headSha,
+      ...Object.values(revisions).filter(Boolean),
+      ...(options.knownShas ?? []),
+    ]);
+    const refs = options.refs ?? {};
+    const revLists = options.revLists ?? {};
+    const failures = options.failures ?? {};
+    const spawnCalls = [];
+    const execCalls = [];
+    const snapshot = options.snapshot ?? validSnapshot();
+    const treePaths = options.treePaths ?? [...snapshot.keys()];
+    const spawnSync = vi.fn((_command, args) => {
+      const key = args.join(" ");
+      spawnCalls.push(key);
+      /**
+       * Formats a mocked child-process result.
+       *
+       * @param status - Exit status.
+       * @param stdout - Standard output text.
+       * @param stderr - Standard error text.
+       * @returns Mocked process result.
+       */
+      const respond = (status, stdout = "", stderr = "") => ({
+        status,
+        stdout,
+        stderr,
+      });
+      if (failures[key])
+        return respond(failures[key].status, "", failures[key].stderr);
+      if (args[0] === "rev-parse") {
+        const revision = String(args.at(-1)).replace("^{commit}", "");
+        if (Object.hasOwn(revisions, revision)) {
+          const resolved = revisions[revision];
+          return resolved ? respond(0, `${resolved}\n`) : respond(1);
+        }
+        if (Object.hasOwn(refs, revision)) {
+          const resolved = refs[revision];
+          return resolved ? respond(0, `${resolved}\n`) : respond(1);
+        }
+        return knownShas.has(revision)
+          ? respond(0, `${revision}\n`)
+          : respond(1);
+      }
+      if (args[0] === "show-ref") {
+        const ref = String(args.at(-1));
+        return refs[ref] ? respond(0) : respond(1);
+      }
+      if (args[0] === "merge-base") {
+        const sha = options.mergeBase?.(args[1], args[2]) ?? null;
+        return sha ? respond(0, `${sha}\n`) : respond(1);
+      }
+      if (args[0] === "rev-list") {
+        const list = revLists[args.at(-1)] ?? [];
+        return respond(0, list.length ? `${list.join("\n")}\n` : "");
+      }
+      throw new Error(`Unexpected spawnSync git ${key}`);
+    });
+    const execFileSync = vi.fn((command, args, processOptions = {}) => {
+      execCalls.push([command, ...args].join(" "));
+      if (command === "pnpm") return "";
+      if (args[0] === "ls-tree") {
+        return treePaths.map((path) => `${path}\0`).join("");
+      }
+      if (args[0] === "show") {
+        if (args[1] === "-s") {
+          return options.messages?.[args[3]] ?? options.message ?? "";
+        }
+        const spec = String(args[1]);
+        return snapshot.get(spec.slice(spec.indexOf(":") + 1)) ?? "";
+      }
+      if (args[0] === "diff-tree") {
+        const paths = options.changedPaths?.[args.at(-1)] ?? [];
+        return paths.map((path) => `${path}\n`).join("");
+      }
+      if (args[0] === "diff") {
+        const paths =
+          options.diffPaths?.(args[2], args[3]) ?? options.diff ?? [];
+        return paths.map((path) => `${path}\n`).join("");
+      }
+      if (args[0] === "interpret-trailers") {
+        return String(processOptions.input ?? "").includes("Implementation:")
+          ? "Implementation: IMP-001\n"
+          : "";
+      }
+      throw new Error(`Unexpected execFileSync ${command} ${args.join(" ")}`);
+    });
+    return { execFileSync, execCalls, spawnCalls, spawnSync };
+  }
+
+  /**
+   * Imports the validator with mocked Git child-process functions.
+   *
+   * @param harness - Mock pair created by `createGitHarness`.
+   * @param callback - Test body receiving the imported module.
+   * @returns The callback result.
+   */
+  async function withHarness(harness, callback) {
+    vi.resetModules();
+    const mockImplementation = {
+      execFileSync: harness.execFileSync,
+      spawnSync: harness.spawnSync,
+    };
+    vi.doMock("node:child_process", () => mockImplementation);
+    try {
+      const module = await import("./validate-implementation-records.mjs");
+      return await callback(module);
+    } finally {
+      vi.doUnmock("node:child_process");
+      vi.resetModules();
+    }
+  }
+
+  const validMessage = [
+    "fix(governance): harden the commit range",
+    "",
+    "Resolve missing bases and validate the complete reachable history.",
+    "",
+    "Implementation: IMP-001",
+  ].join("\n");
+
+  /**
+   * Builds a harness whose listed commits pass traceability validation.
+   *
+   * @param options - Harness overrides for a resolution scenario.
+   * @returns Configured Git mock harness.
+   */
+  function validHarness(options = {}) {
+    const snapshot = validSnapshot();
+    const commitShas = options.commits ?? ["head-sha"];
+    const changedPaths = Object.fromEntries(
+      commitShas.map((commit) => [commit, [recordPath]]),
+    );
+    return createGitHarness({
+      changedPaths,
+      message: validMessage,
+      messages: options.messages,
+      snapshot,
+      ...options,
+    });
+  }
+
+  it("validates full reachable history from an all-zero base including the root", async () => {
+    const harness = validHarness({
+      commits: ["root-sha", "head-sha"],
+      revLists: { "head-sha": ["root-sha", "head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      const resolution = module.resolveCommitRange(
+        "0000000000000000000000000000000000000000",
+        "head",
+      );
+      expect(resolution).toMatchObject({
+        base: null,
+        commits: ["root-sha", "head-sha"],
+        source: "full-history",
+      });
+      expect(await module.validateCommitRange("0000", "head")).toEqual([]);
+    });
+    expect(harness.spawnCalls).toContain("rev-list --reverse head-sha");
+    expect(
+      harness.spawnCalls.some((call) => call.startsWith("merge-base")),
+    ).toBe(false);
+  });
+
+  it("rejects omitted or empty bases as malformed arguments", async () => {
+    const harness = createGitHarness();
+    await withHarness(harness, async (module) => {
+      expect(() => module.resolveCommitRange(undefined, "head")).toThrow(
+        /base commit is required/u,
+      );
+      expect(() => module.resolveCommitRange("", "head")).toThrow(
+        /base commit is required/u,
+      );
+      expect(() => module.resolveCommitRange("   ", "head")).toThrow(
+        /base commit is required/u,
+      );
+      expect(() => module.resolveCommitRange(42, "head")).toThrow(
+        /base commit is required/u,
+      );
+      expect(() => module.resolveCommitRange("0000", "")).toThrow(
+        /head commit is required/u,
+      );
+    });
+  });
+
+  it("uses the default-branch merge base for a missing non-zero base", async () => {
+    const harness = validHarness({
+      mergeBase: (first, second) =>
+        first === "main-sha" && second === "head-sha" ? "base-sha" : null,
+      refs: { "refs/remotes/origin/main": "main-sha" },
+      revisions: { "old-base": null },
+      revLists: { "base-sha..head-sha": ["head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      const resolution = module.resolveCommitRange("old-base", "head");
+      expect(resolution).toMatchObject({
+        base: "base-sha",
+        commits: ["head-sha"],
+        source: "merge-base",
+      });
+      expect(await module.validateCommitRange("old-base", "head")).toEqual([]);
+    });
+    expect(harness.spawnCalls).toContain(
+      "show-ref --verify --quiet refs/remotes/origin/main",
+    );
+    expect(harness.spawnCalls).toContain("merge-base main-sha head-sha");
+  });
+
+  it("supports explicit and environment default branches with local ref fallback", async () => {
+    const harness = validHarness({
+      mergeBase: (first, second) =>
+        first === "trunk-sha" && second === "head-sha" ? "base-sha" : null,
+      refs: { "refs/heads/trunk": "trunk-sha" },
+      revisions: { "old-base": null },
+      revLists: { "base-sha..head-sha": ["head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      expect(
+        module.resolveCommitRange("old-base", "head", {
+          defaultBranch: "trunk",
+        }),
+      ).toMatchObject({ base: "base-sha", source: "merge-base" });
+      vi.stubEnv("DEFAULT_BRANCH", "trunk");
+      try {
+        expect(module.resolveCommitRange("old-base", "head")).toMatchObject({
+          base: "base-sha",
+          source: "merge-base",
+        });
+      } finally {
+        vi.unstubAllEnvs();
+      }
+      expect(() =>
+        module.resolveCommitRange("old-base", "head", {
+          defaultBranch: "bad branch",
+        }),
+      ).toThrow(/Invalid default branch name/u);
+    });
+  });
+
+  it("falls back to complete history when no default ref or merge base exists", async () => {
+    const harness = validHarness({
+      commits: ["root-sha", "head-sha"],
+      revisions: { "old-base": null },
+      revLists: { "head-sha": ["root-sha", "head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      expect(module.resolveCommitRange("old-base", "head")).toMatchObject({
+        base: null,
+        commits: ["root-sha", "head-sha"],
+        source: "full-history",
+      });
+      expect(await module.validateCommitRange("old-base", "head")).toEqual([]);
+    });
+    expect(harness.spawnCalls).toContain("rev-list --reverse head-sha");
+  });
+
+  it("falls back to complete history when merge-base..head is empty", async () => {
+    const harness = validHarness({
+      commits: ["root-sha", "head-sha"],
+      mergeBase: () => "head-sha",
+      refs: { "refs/remotes/origin/main": "main-sha" },
+      revisions: { "old-base": null },
+      revLists: {
+        "head-sha": ["root-sha", "head-sha"],
+        "head-sha..head-sha": [],
+      },
+    });
+    await withHarness(harness, async (module) => {
+      expect(module.resolveCommitRange("old-base", "head")).toMatchObject({
+        commits: ["root-sha", "head-sha"],
+        source: "full-history",
+      });
+    });
+    expect(harness.spawnCalls).toContain("rev-list --reverse head-sha");
+  });
+
+  it("validates the head commit itself when a resolved range is empty", async () => {
+    const harness = validHarness({
+      revisions: { base: "head-sha" },
+      revLists: { "head-sha..head-sha": [] },
+    });
+    await withHarness(harness, async (module) => {
+      expect(module.resolveCommitRange("base", "head")).toMatchObject({
+        base: "head-sha",
+        commits: ["head-sha"],
+        source: "head-commit",
+      });
+      expect(await module.validateCommitRange("base", "head")).toEqual([]);
+    });
+    expect(harness.execCalls).toContain(
+      "git diff-tree --root --no-commit-id --name-only -r head-sha",
+    );
+  });
+
+  it("validates head history for a resolvable unrelated base", async () => {
+    const harness = validHarness({
+      revisions: { base: "other-sha" },
+      revLists: { "other-sha..head-sha": ["head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      expect(module.resolveCommitRange("base", "head")).toMatchObject({
+        base: "other-sha",
+        commits: ["head-sha"],
+        source: "range",
+      });
+    });
+  });
+
+  it("resolves new-branch pushes through tracking ref, default merge base, then full history", async () => {
+    const trackingHarness = validHarness({
+      knownShas: ["local-sha", "tracking-sha"],
+      refs: { "refs/remotes/upstream/topic": "tracking-sha" },
+      revisions: { local: "local-sha" },
+      revLists: { "tracking-sha..local-sha": ["local-sha"] },
+      commits: ["local-sha"],
+    });
+    await withHarness(trackingHarness, async (module) => {
+      expect(
+        await module.validatePushUpdates(
+          "refs/heads/topic local refs/heads/topic 0000",
+          "upstream",
+        ),
+      ).toEqual([]);
+    });
+    expect(trackingHarness.spawnCalls).toContain(
+      "show-ref --verify --quiet refs/remotes/upstream/topic",
+    );
+    expect(trackingHarness.spawnCalls).toContain(
+      "rev-list --reverse tracking-sha..local-sha",
+    );
+
+    const mergeBaseHarness = validHarness({
+      commits: ["local-sha"],
+      knownShas: ["local-sha"],
+      mergeBase: (first, second) =>
+        first === "main-sha" && second === "local-sha" ? "common-sha" : null,
+      refs: { "refs/remotes/origin/main": "main-sha" },
+      revisions: { local: "local-sha" },
+      revLists: { "common-sha..local-sha": ["local-sha"] },
+    });
+    await withHarness(mergeBaseHarness, async (module) => {
+      expect(
+        await module.validatePushUpdates(
+          "refs/heads/topic local refs/heads/topic 0000",
+          "upstream",
+        ),
+      ).toEqual([]);
+    });
+    expect(mergeBaseHarness.spawnCalls).toContain(
+      "merge-base main-sha local-sha",
+    );
+
+    const fullHistoryHarness = validHarness({
+      commits: ["root-sha", "local-sha"],
+      knownShas: ["local-sha"],
+      revisions: { local: "local-sha" },
+      revLists: { "local-sha": ["root-sha", "local-sha"] },
+    });
+    await withHarness(fullHistoryHarness, async (module) => {
+      expect(
+        await module.validatePushUpdates(
+          "refs/heads/topic local refs/heads/topic 0000",
+          "upstream",
+        ),
+      ).toEqual([]);
+    });
+    expect(fullHistoryHarness.spawnCalls).toContain(
+      "rev-list --reverse local-sha",
+    );
+  });
+
+  it("uses the remote tip as the exact ancestor range for an ordinary push", async () => {
+    const harness = validHarness({
+      commits: ["local-sha"],
+      knownShas: ["local-sha", "old-sha"],
+      revisions: { local: "local-sha" },
+      revLists: { "old-sha..local-sha": ["local-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      expect(
+        await module.validatePushUpdates(
+          "refs/heads/topic local refs/heads/topic old-sha",
+          "origin",
+        ),
+      ).toEqual([]);
+    });
+    expect(harness.spawnCalls).toContain(
+      "rev-list --reverse old-sha..local-sha",
+    );
+  });
+
+  it("validates pull requests with merge-base changed paths", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "nex-ui-pr-"));
+    const messagePath = join(directory, "message.txt");
+    writeFileSync(messagePath, validMessage, "utf8");
+    const harness = createGitHarness({
+      diff: [recordPath],
+      mergeBase: (first, second) =>
+        first === "base-sha" && second === "head-sha" ? "base-sha" : null,
+      revisions: { base: "base-sha" },
+      snapshot: validSnapshot(),
+    });
+    try {
+      await withHarness(harness, async (module) => {
+        expect(
+          await module.validatePullRequest({
+            base: "base",
+            head: "head",
+            messagePath,
+          }),
+        ).toEqual([]);
+      });
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+    }
+    expect(harness.execCalls).toContain(
+      "git diff --name-only base-sha head-sha",
+    );
+  });
+
+  it("resolves a missing pull request base through the default-branch fallback", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "nex-ui-pr-fallback-"));
+    const messagePath = join(directory, "message.txt");
+    writeFileSync(messagePath, validMessage, "utf8");
+    const harness = createGitHarness({
+      diff: [recordPath],
+      mergeBase: (first, second) =>
+        first === "main-sha" && second === "head-sha" ? "pr-base-sha" : null,
+      refs: { "refs/remotes/origin/main": "main-sha" },
+      revisions: { "old-base": null },
+      revLists: { "pr-base-sha..head-sha": ["head-sha"] },
+      snapshot: validSnapshot(),
+    });
+    try {
+      await withHarness(harness, async (module) => {
+        expect(
+          await module.validatePullRequest({
+            base: "old-base",
+            head: "head",
+            messagePath,
+          }),
+        ).toEqual([]);
+      });
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+    }
+    expect(harness.execCalls).toContain(
+      "git diff --name-only pr-base-sha head-sha",
+    );
+  });
+
+  it("fails closed when a pull request has no merge base", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "nex-ui-pr-unrelated-"));
+    const messagePath = join(directory, "message.txt");
+    writeFileSync(
+      messagePath,
+      [
+        "fix(governance): harden the commit range",
+        "",
+        "Resolve missing bases without skipping validation.",
+      ].join("\n"),
+      "utf8",
+    );
+    const harness = createGitHarness({
+      mergeBase: () => null,
+      revisions: { base: "other-sha" },
+      snapshot: validSnapshot(),
+    });
+    try {
+      await withHarness(harness, async (module) => {
+        await expect(
+          module.validatePullRequest({
+            base: "base",
+            head: "head",
+            messagePath,
+          }),
+        ).rejects.toThrow(/no merge base exists/u);
+      });
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+    }
+    expect(harness.execCalls.some((call) => call.startsWith("git diff "))).toBe(
+      false,
+    );
+  });
+
+  it("keeps validating GitHub squash sections inside a resolved range", async () => {
+    const squashMessage = [
+      "feat(governance): land the change",
+      "",
+      "* fix(governance): missing trailer",
+      "",
+      "Describe the source commit without a reference.",
+      "",
+      "---------",
+      "",
+      "Co-authored-by: Example <example@users.noreply.github.com>",
+    ].join("\n");
+    const harness = validHarness({
+      message: squashMessage,
+      revisions: { base: "base-sha" },
+      revLists: { "base-sha..head-sha": ["head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      const findings = (await module.validateCommitRange("base", "head")).join(
+        "\n",
+      );
+      expect(findings).toContain(
+        'Squash commit section "* fix(governance): missing trailer" requires an Implementation',
+      );
+    });
+  });
+
+  it("throws on missing head, unexpected Git status, and rev-list failures", async () => {
+    const missingHead = createGitHarness({ revisions: { missing: null } });
+    await withHarness(missingHead, async (module) => {
+      expect(() => module.resolveCommitRange("base", "missing")).toThrow(
+        /Could not resolve head commit "missing"/u,
+      );
+    });
+
+    const statusFailure = validHarness({
+      failures: {
+        "show-ref --verify --quiet refs/remotes/origin/main": {
+          status: 2,
+          stderr: "repository unavailable",
+        },
+      },
+      revisions: { "old-base": null },
+    });
+    await withHarness(statusFailure, async (module) => {
+      expect(() => module.resolveCommitRange("old-base", "head")).toThrow(
+        /show-ref --verify --quiet refs\/remotes\/origin\/main failed: repository unavailable/u,
+      );
+    });
+
+    const revListFailure = validHarness({
+      failures: {
+        "rev-list --reverse base-sha..head-sha": {
+          status: 128,
+          stderr: "invalid revision range",
+        },
+      },
+      revisions: { base: "base-sha" },
+    });
+    await withHarness(revListFailure, async (module) => {
+      expect(() => module.resolveCommitRange("base", "head")).toThrow(
+        /rev-list --reverse base-sha\.\.head-sha failed: invalid revision range/u,
+      );
+    });
+  });
+
+  it("still reports findings for an invalid commit inside a resolved range", async () => {
+    const invalidMessage = [
+      "fix(governance): missing the reference",
+      "",
+      "Describe a commit without its implementation trailer.",
+    ].join("\n");
+    const harness = validHarness({
+      changedPaths: {
+        "bad-sha": [recordPath],
+        "head-sha": [recordPath],
+      },
+      messages: { "bad-sha": invalidMessage, "head-sha": validMessage },
+      revisions: { base: "base-sha" },
+      revLists: { "base-sha..head-sha": ["bad-sha", "head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      const findings = (await module.validateCommitRange("base", "head")).join(
+        "\n",
+      );
+      expect(findings).toContain(
+        "bad-sha: Commit message requires at least one Implementation: IMP-### trailer.",
+      );
+    });
+  });
+
+  it("enforces the two-argument range CLI and DEFAULT_BRANCH environment contract", async () => {
+    const harness = validHarness({
+      mergeBase: (first, second) =>
+        first === "trunk-sha" && second === "head-sha" ? "base-sha" : null,
+      refs: { "refs/remotes/origin/trunk": "trunk-sha" },
+      revisions: { "old-base": null },
+      revLists: { "base-sha..head-sha": ["head-sha"] },
+    });
+    await withHarness(harness, async (module) => {
+      await expect(
+        module.main(["range", "--", "base", "head", "extra"]),
+      ).rejects.toThrow(/range <base-sha> <head-sha>/u);
+      await expect(module.main(["range", "--", "", "head"])).rejects.toThrow(
+        /range <base-sha> <head-sha>/u,
+      );
+      await expect(module.main(["range", "--", "base"])).rejects.toThrow(
+        /range <base-sha> <head-sha>/u,
+      );
+      await expect(
+        module.main(["pr", "--", "base", "head", "message.txt", "extra"]),
+      ).rejects.toThrow(/pr <base-sha> <head-sha> <message-file>/u);
+      await expect(
+        module.main(["push-range", "--", "origin", "extra"]),
+      ).rejects.toThrow(/push-range <remote-name>/u);
+      const output = vi
+        .spyOn(process.stdout, "write")
+        .mockImplementation(() => true);
+      vi.stubEnv("DEFAULT_BRANCH", "trunk");
+      try {
+        await module.main(["range", "--", "old-base", "head"]);
+      } finally {
+        vi.unstubAllEnvs();
+        output.mockRestore();
+      }
+    });
+    expect(harness.spawnCalls).toContain(
+      "show-ref --verify --quiet refs/remotes/origin/trunk",
+    );
   });
 });

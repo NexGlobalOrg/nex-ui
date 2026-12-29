@@ -137,13 +137,34 @@ Historical commits are not retroactively rewritten.
   pull request title and body as its future squash commit message.
 - The existing required `quality` CI status validates records, changelog,
   commit conventions, the incoming commit range, and on pull requests the pull
-  request message itself. A push of a new branch compares against the merge
-  base with the default branch instead of the repository root.
+  request message itself. Workflows pass raw base, head, and default-branch
+  values; the governance validator owns all commit-range resolution.
+- `resolveCommitRange(base, head, options)` in
+  `scripts/governance/validate-implementation-records.mjs` resolves ranges
+  deterministically and fail-closed. An explicit all-zero base validates the
+  complete history reachable from head, including the root commit, and never
+  consults a merge base. A resolvable non-zero base validates exactly
+  `base..head`, or the head commit itself when that range is empty. A missing
+  non-zero base (for example a pre-reset `github.event.before`) uses the merge
+  base with `refs/remotes/origin/<default-branch>`, then
+  `refs/heads/<default-branch>`, and otherwise validates the complete reachable
+  history including the root commit. An unresolvable head, an empty base, or an
+  unexpected Git failure throws with command context instead of passing
+  silently. The default branch comes from `options.defaultBranch`, then the
+  `DEFAULT_BRANCH` environment variable, then `main`.
+- Pre-push new-branch updates resolve their base from
+  `refs/remotes/<remote>/<branch>`, then the merge base with the default branch,
+  then the all-zero full-history base. Pull request validation compares changed
+  paths from the merge base of base and head, applies the same default-branch
+  merge-base fallback for an unresolvable base, and treats every head-tree path
+  as changed when no merge base exists.
 
 Failures must be actionable and nonzero. No validator may stage files,
 discard user changes, amend commits, or swallow a failure. The CI workflow
 uses full Git history for reliable ranges; legacy commits outside the new
-range remain unchanged.
+range remain unchanged. A new-branch CI push with an all-zero base validates
+full history, while an unresolvable non-zero base uses the default-branch
+merge-base fallback described above.
 
 ## Release and remote governance
 

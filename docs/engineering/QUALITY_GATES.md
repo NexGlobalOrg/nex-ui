@@ -56,13 +56,18 @@ runs affected lint and tests instead of the full pipeline; `commit-msg` runs Com
 verifies the `Implementation` trailer against staged records. Pre-push retains
 the full quality command and validates outgoing commit ranges. The existing
 required `quality` CI job fetches full history and validates incoming commit
-ranges before the quality pipeline. The `Deploy Showcase` workflow runs the same
-`pnpm quality` gate and `pnpm build:showcase` on validated `main` pushes before
-publishing `showcase/dist` to GitHub Pages; see
-[showcase deployment](../distribution/SHOWCASE_DEPLOYMENT.md). The release workflow validates the incoming
-commit range and the complete package quality pipeline before version planning,
-build, package verification, consumer verification, publication, and final
-tag/release creation. See
+ranges before the quality pipeline. The `quality`, `pages`, and `release`
+workflows pass raw base, head, and default-branch event values to
+`pnpm lint:commits`; range resolution stays centralized in
+`resolveCommitRange` inside the governance validator (all-zero full history,
+exact resolvable range, merge-base fallback for missing bases, and
+fail-loud errors) instead of workflow shell logic. The `Deploy Showcase`
+workflow runs the same `pnpm quality` gate and `pnpm build:showcase` on
+validated `main` pushes before publishing `showcase/dist` to GitHub Pages; see
+[showcase deployment](../distribution/SHOWCASE_DEPLOYMENT.md). The release
+workflow validates the incoming commit range and the complete package quality
+pipeline before version planning, build, package verification, consumer
+verification, publication, and final tag/release creation. See
 [implementation traceability](./IMPLEMENTATION_TRACEABILITY.md) for the
 canonical lifecycle and message policy.
 

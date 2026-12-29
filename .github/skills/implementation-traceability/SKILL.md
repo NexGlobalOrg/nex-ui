@@ -48,8 +48,15 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 - `pnpm implementation:validate` checks current record and changelog files.
 - `pnpm implementation:validate -- --staged` checks the Git index snapshot.
 - The `commit-msg` hook runs Commitlint and verifies the staged record.
-- `pnpm lint:commits -- <base-sha> <head-sha>` checks a committed range;
-  quality CI uses this check and fetches full history. Regular commits and
+- `pnpm lint:commits -- <base-sha> <head-sha>` checks a committed range through
+  the centralized `resolveCommitRange` resolver; quality, pages, and release
+  CI use this check with full history and pass raw `BASE_SHA`, `HEAD_SHA`, and
+  `DEFAULT_BRANCH` values. Resolution precedence: an explicit all-zero base
+  validates full reachable history including the root commit; a resolvable
+  non-zero base validates exactly `base..head`; a missing non-zero base after a
+  history rewrite uses the merge base with `origin/<default>`, then
+  `refs/heads/<default>`, before full history; an empty range validates the
+  head commit itself; unexpected Git failures throw. Regular commits and
   GitHub squash messages (PR title and body, or the documented multi-commit
   `* subject` section shape) share one rule set: at least one implementation
   reference, and every reference must exist, be changed by that commit, and
