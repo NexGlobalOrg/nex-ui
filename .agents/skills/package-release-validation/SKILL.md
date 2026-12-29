@@ -11,6 +11,14 @@ Use for package metadata, exports, build or tarball changes, release
 configuration or workflow changes, GitHub Packages authentication, release
 readiness, or NexSignVault dependency/vendor decisions.
 
+## Scope and ownership
+
+Owns immutable package distribution, exports, tarball verification, GitHub Packages authentication and release workflow validation, and consumer pinning. Does not own feature implementation or remote release execution without authorization.
+
+## Prerequisites
+
+Read `docs/distribution/package-build.md`, `docs/distribution/release-process.md`, `docs/distribution/local-development.md`, `release-please-config.json`, `.github/workflows/release.yml`, `scripts/package`, and `scripts/release`.
+
 ## Implementation
 
 1. Read the canonical contracts before changing release behavior:
@@ -84,6 +92,14 @@ readiness, or NexSignVault dependency/vendor decisions.
    weakened checks. Release and automated commits must satisfy the narrow
    documented implementation-governance policies and remain reviewable.
 
+## Prohibited patterns
+
+Do not publish without authorization, overwrite versions, delete releases, bypass required checks, commit tokens, reintroduce vendored tarballs, publish mutable artifacts, or claim registry/consumer validation without evidence.
+
+## Related skills
+
+`external-library-integration`, `quality-gate-integrity`, `implementation-traceability`, `project-compliance-audit`.
+
 ## Validation
 
 Run `pnpm implementation:validate`, `pnpm quality`, `pnpm build`,
@@ -101,6 +117,10 @@ report `can_approve_pull_request_reviews: true` with
 PR, tag, release, or publish mutation when an authorized read-only token and
 clean context are available. Do not claim publication or consumer validation
 without actual evidence.
+
+Validation scripts: `scripts/package/validate-package-distribution.mjs`, `scripts/package/verify-isolated-package-consumer.mjs`, `scripts/release/validate-release-metadata.mjs`.
+Configuration files: `release-please-config.json`, `package.json`, `.github/workflows/release.yml`.
+Regression tests: `scripts/release/release-workflow.test.mjs`, `scripts/release/validate-release-metadata.test.mjs`.
 
 ## Remediation
 
@@ -120,3 +140,7 @@ implementation-governance gates pass.
 ## Delivery-state evidence
 
 Keep implementation status non-completed until the release PR is merged and registry/consumer/tag/release evidence is observed. Record `AWAITING_DELIVERY` when local validation passed but remote commit, PR, CI, merge, or publication is pending; record a precise blocker and required action when blocked by permissions or external services. Never treat local build or lint success as publication.
+
+## Evidence
+
+Record `pnpm quality`, `pnpm package:verify`, `pnpm verify:consumer`, release workflow/metadata tests, registry/permission checks when needed, and explicit delivery-state limitations.

@@ -9,6 +9,14 @@ description: Audit and remediate Nex UI against its verified architecture, imple
 
 Use for a repository-wide audit or a cross-cutting compliance request.
 
+## Scope and ownership
+
+Owns repository-wide evidence-based compliance audits against architecture, quality, governance, hygiene, and documentation requirements. Does not replace focused implementation skills or authorize destructive changes.
+
+## Prerequisites
+
+Read `AGENTS.md`, all relevant nested AGENTS.md files, `docs/engineering` policies, `.agents/skills` catalog, `agents.config.json`, workflows, hooks, and configuration files.
+
 ## Implementation
 
 1. Read root `AGENTS.md`, activation matrix, all relevant local agent files,
@@ -31,11 +39,25 @@ Use for a repository-wide audit or a cross-cutting compliance request.
    canonical quality command invokes prohibited E2E/browser tests, do not run
    it; report the gate conflict and the selectors that were validated.
 
+## Prohibited patterns
+
+Do not claim compliance from documentation alone, weaken gates, remove unidentified files, infer licenses or ownership, rewrite unrelated work, or treat structural checks as semantic proof.
+
+## Related skills
+
+`quality-gate-integrity`, `implementation-traceability`, `frontend-architecture`, `source-code-documentation`, `agent-graphify-maintenance`.
+
 ## Validation
 
 Report exact commands, exit results, verified findings, corrected files, and
 remaining uncertainties. Verify the actual packed consumer, not a local
 workspace shortcut.
+
+Run `pnpm implementation:validate`, `pnpm docs:check`, `pnpm lint`, `pnpm format:check`, and `pnpm quality`; report exact results and semantic limitations.
+
+Validation scripts: `scripts/governance/validate-repository-governance.mjs`, `scripts/governance/validate-script-organization.mjs`, `scripts/governance/validate-workflow-policy.mjs`.
+Configuration files: `package.json`, `agents.config.json`, `opencode.jsonc`.
+Regression tests: `scripts/governance/validate-repository-governance.test.mjs`, `scripts/governance/validate-workflow-policy.test.mjs`.
 
 ## Remediation
 
@@ -57,7 +79,10 @@ from plans.
 ## Standalone structural enforcement
 
 Audit that Nex UI remains rooted at the repository root: only root `.github/`
-holds GitHub configuration, no nested `.github` or obsolete `skills/`,
-`frontend/` or `.opencode/skills` directories exist, skills live only under
-`.agents/skills`, and dependencies/generated/fixture subtrees remain excluded
-from structural checks.
+holds GitHub configuration, no nested GitHub configuration or obsolete skill
+roots outside `.agents/skills` exist, and dependencies/generated/fixture
+subtrees remain excluded from structural checks.
+
+## Evidence
+
+Record exact commands and results, verified findings with file evidence, corrections made, remaining uncertainties, and the distinction between automated checks and manual review.

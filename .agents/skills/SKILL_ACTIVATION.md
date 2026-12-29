@@ -24,3 +24,26 @@ Activate all directly relevant skills for a cross-cutting change. Read the
 linked canonical document before changing a protected contract. This matrix
 does not authorize publishing, breaking public APIs, weakening quality gates,
 or invoking browser/E2E suites.
+
+## Lifecycle activation
+
+Apply the directly relevant skills at each lifecycle phase; select skills by task scope rather than activating unrelated skills. Reading a skill is not sufficient: apply its requirements and record its evidence.
+
+| Lifecycle phase                   | Required or recommended skills                                                                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Initial analysis                  | `implementation-traceability`, `project-compliance-audit`, `frontend-architecture`                                                                                                                            |
+| Architecture discovery            | `frontend-architecture`, `design-system`, `source-code-documentation`                                                                                                                                         |
+| Implementation planning           | `implementation-traceability`, `frontend-architecture`                                                                                                                                                        |
+| Independent plan review           | `implementation-traceability`, `frontend-architecture`, `project-compliance-audit`                                                                                                                            |
+| Branch preparation                | `implementation-traceability`                                                                                                                                                                                 |
+| Implementation                    | `component-development`, `design-system`, `accessibility-visual-quality`, `motion-system`, `external-library-integration`, `frontend-architecture`, `source-code-documentation`, `package-release-validation` |
+| Unit testing                      | `component-testing`                                                                                                                                                                                           |
+| Independent implementation review | `frontend-architecture`, `accessibility-visual-quality`, `source-code-documentation`, `project-compliance-audit`                                                                                              |
+| Documentation                     | `source-code-documentation`, `component-development`, `accessibility-visual-quality`, `design-system`, `agent-graphify-maintenance`                                                                           |
+| Security review                   | `external-library-integration`, `quality-gate-integrity`, `project-compliance-audit`                                                                                                                          |
+| Canonical quality validation      | `quality-gate-integrity`, `component-testing`, `implementation-traceability`                                                                                                                                  |
+| Commit preparation                | `implementation-traceability`                                                                                                                                                                                 |
+| Pull request creation             | `implementation-traceability`, `package-release-validation`                                                                                                                                                   |
+| Independent PR review             | `project-compliance-audit`, `frontend-architecture`, `quality-gate-integrity`                                                                                                                                 |
+| CI validation                     | `implementation-traceability`, `quality-gate-integrity`, `package-release-validation`                                                                                                                         |
+| Post-merge verification           | `implementation-traceability`, `project-compliance-audit`                                                                                                                                                     |
