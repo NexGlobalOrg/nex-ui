@@ -1521,34 +1521,17 @@ export async function validateCommitRange(base, head, options = {}) {
 }
 
 /**
- * Lists every path in one committed tree.
- *
- * @param commit - Commit whose complete tree paths are requested.
- * @returns Repository-relative paths in Git tree order.
- */
-function listHeadTreePaths(commit) {
-  const output = execFileSync(
-    "git",
-    ["ls-tree", "-r", "--name-only", "-z", commit],
-    {
-      cwd: rootDirectory,
-      encoding: "utf8",
-    },
-  );
-  return output.split("\0").filter(Boolean);
-}
-
-/**
  * Collects changed paths for a pull request using merge-base semantics.
  *
  * @remarks
  * Changed paths come from the merge base of the PR base and head. An
- * unresolvable base uses the resolver's default-branch merge-base fallback, and
- * when no merge base exists at all every head-tree path is treated as changed
- * so traceability is enforced instead of skipped.
+ * unresolvable base uses the resolver's default-branch merge-base fallback.
+ * When no merge base exists, validation fails closed instead of treating the
+ * complete head tree as changed and weakening implementation record ownership.
  *
  * @param resolution - Resolved commit range for the pull request.
  * @returns Repository-relative changed paths for the future squash commit.
+ * @throws {Error} When no merge base exists to determine PR changes.
  */
 function collectPullRequestChangedPaths(resolution) {
   let comparisonBase = null;
@@ -1557,7 +1540,11 @@ function collectPullRequestChangedPaths(resolution) {
   } else if (resolution.source === "merge-base") {
     comparisonBase = resolution.base;
   }
-  if (!comparisonBase) return listHeadTreePaths(resolution.head);
+  if (!comparisonBase) {
+    throw new Error(
+      `Could not determine pull request changed paths: no merge base exists between base ${resolution.base ?? "missing"} and head ${resolution.head}.`,
+    );
+  }
   const changed = execFileSync(
     "git",
     ["diff", "--name-only", comparisonBase, resolution.head],

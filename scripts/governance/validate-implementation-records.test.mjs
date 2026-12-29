@@ -1363,7 +1363,7 @@ describe("centralized commit-range resolution", () => {
     );
   });
 
-  it("treats every head-tree path as changed when a pull request has no merge base", async () => {
+  it("fails closed when a pull request has no merge base", async () => {
     const directory = mkdtempSync(join(tmpdir(), "nex-ui-pr-unrelated-"));
     const messagePath = join(directory, "message.txt");
     writeFileSync(
@@ -1382,19 +1382,17 @@ describe("centralized commit-range resolution", () => {
     });
     try {
       await withHarness(harness, async (module) => {
-        const findings = await module.validatePullRequest({
-          base: "base",
-          head: "head",
-          messagePath,
-        });
-        expect(findings.join("\n")).toContain("at least one Implementation");
+        await expect(
+          module.validatePullRequest({
+            base: "base",
+            head: "head",
+            messagePath,
+          }),
+        ).rejects.toThrow(/no merge base exists/u);
       });
     } finally {
       rmSync(directory, { force: true, recursive: true });
     }
-    expect(
-      harness.execCalls.some((call) => call.startsWith("git ls-tree")),
-    ).toBe(true);
     expect(harness.execCalls.some((call) => call.startsWith("git diff "))).toBe(
       false,
     );
