@@ -11,8 +11,8 @@ Use before adding, replacing, or materially updating any direct dependency.
 
 ## Implementation
 
-1. Read `docs/architecture/DEPENDENCY_RULES.md` and
-   `docs/engineering/DEPENDENCY_REGISTRY.md`; inspect package ownership,
+1. Read `docs/architecture/dependency-rules.md` and
+   `docs/engineering/dependency-registry.md`; inspect package ownership,
    current lockfile, bundle, and actual consumer needs.
 2. Prefer native platform or existing Nex UI capabilities. Compare alternatives
    for accessibility, SSR behavior, maintenance, React peer compatibility,

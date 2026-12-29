@@ -15,4 +15,4 @@ registry credentials or assign a project license without the owner's decision.
 
 Release publication is performed only by the workflow triggered from a
 published GitHub Release. See
-[the release process](./docs/distribution/RELEASE_PROCESS.md).
+[the release process](./docs/distribution/release-process.md).

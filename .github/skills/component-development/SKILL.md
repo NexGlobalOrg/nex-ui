@@ -12,7 +12,7 @@ Use when creating or changing an exported component or its public properties.
 ## Implementation
 
 1. Read the component inventory, architecture guide, relevant local `AGENTS.md`,
-   and [documentation design standards](../../../docs/design/DOCUMENTATION_DESIGN.md);
+   and [documentation design standards](../../../docs/design/documentation-design.md);
    inspect the existing component, tests, CSS, and gallery.
 2. Confirm a real reusable responsibility that cannot be met through
    composition. Keep business state, API calls, translation keys, and
@@ -30,7 +30,7 @@ Use when creating or changing an exported component or its public properties.
 4. Preserve semantic HTML, native form behavior, keyboard interaction, visible
    focus, disabled/invalid/loading states, and caller composition.
    Keep request state and localized copy in the consumer; follow the
-   [asynchronous feedback contract](../../../docs/design/ASYNC_FEEDBACK.md).
+   [asynchronous feedback contract](../../../docs/design/async-feedback.md).
    Compose standard dialogs from Dialog's header, body and footer props rather
    than a custom modal surface; keep cancel before the trailing primary action
    and use size variants instead of local widths. Put secondary entity actions
@@ -53,7 +53,7 @@ Use when creating or changing an exported component or its public properties.
    only for headings, medium for labels/table headers/selected controls, normal
    for values/body, compact 24px max page titles, and no decorative uppercase. Truncate only content intended to remain single-line.
    Review container reflow, spacing, overflow and pending/loaded consistency
-   under the [responsive policy](../../../docs/design/RESPONSIVE_COMPONENTS.md).
+   under the [responsive policy](../../../docs/design/responsive-components.md).
    Table columns need effective minimum widths and one authoritative alignment
    configuration shared by the header, body cell, sortable control, composite
    content group, and skeleton. Use the semantic alignment defaults, keep
@@ -81,7 +81,7 @@ Run focused component unit tests, `pnpm lint`, `pnpm typecheck`,
 `pnpm lint:styles`, `pnpm check:theme`, `pnpm design:check`, `pnpm test:docs`,
 and `pnpm docs:check`. When public capabilities or gallery visuals change,
 update the README, its screenshots, and the screenshot guide per
-[documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md).
+[documentation standards](../../../docs/engineering/documentation-standards.md).
 Do not invoke browser/E2E tests.
 
 ## Remediation

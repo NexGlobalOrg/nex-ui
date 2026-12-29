@@ -16,13 +16,13 @@ begin UI implementation while treating this skill as optional.
 ## Implementation
 
 1. Read [design governance](../../../docs/design/README.md), the
-   [shared composition patterns](../../../docs/design/COMPOSITION_PATTERNS.md)
+   [shared composition patterns](../../../docs/design/composition-patterns.md)
    including the canonical
-   [design quality requirements](../../../docs/design/COMPOSITION_PATTERNS.md#design-quality-requirements),
+   [design quality requirements](../../../docs/design/composition-patterns.md#design-quality-requirements),
    measurable visual standards, AI-generated UI anti-patterns, and concrete
-   composition examples, the [visual identity](../../../docs/design/VISUAL_IDENTITY.md),
-   the [token standards](../../../docs/design/DESIGN_TOKENS.md),
-   [documentation design standards](../../../docs/design/DOCUMENTATION_DESIGN.md),
+   composition examples, the [visual identity](../../../docs/design/visual-identity.md),
+   the [token standards](../../../docs/design/design-tokens.md),
+   [documentation design standards](../../../docs/design/documentation-design.md),
    component inventory, and ownership instructions. Inspect existing public
    components, stories, the showcase composition guide, patterns, and theme
    tokens before composing a new surface; reuse public package exports rather
@@ -52,7 +52,7 @@ begin UI implementation while treating this skill as optional.
    must preserve known headings and cached content.
    Require a contextual skeleton for new asynchronous content unless another
    representation is explicitly justified; inspect it against loaded geometry.
-   Follow the [responsive policy](../../../docs/design/RESPONSIVE_COMPONENTS.md)
+   Follow the [responsive policy](../../../docs/design/responsive-components.md)
    when recording actual viewport and nested-container evidence. For tables,
    use one authoritative column alignment inherited by the header, body cell,
    sortable control, composite content group, and skeleton; keep header and
@@ -90,14 +90,14 @@ begin UI implementation while treating this skill as optional.
 7. During consumer review, verify that page-specific layout follows the
    application's archetype and action hierarchy. Nex UI owns the reusable
    primitive; it does not certify the consumer page's product UX.
-8. For documentation changes, apply [documentation design standards](../../../docs/design/DOCUMENTATION_DESIGN.md):
+8. For documentation changes, apply [documentation design standards](../../../docs/design/documentation-design.md):
    route-based component pages with one shared template; persistent navigation
    and contextual table of contents; shared typography and spacing; clear
    separation between prose, code, previews, and property controls; complete
    component documentation from generated contracts; accessible light and dark
    themes; responsive layouts; consistent padding and alignment; and minimalist,
    professional composition. For README or repository Markdown/screenshot
-   changes, apply [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md):
+   changes, apply [documentation standards](../../../docs/engineering/documentation-standards.md):
    one centered theme-aware identity block, meaningful badges/navigation,
    `surface-theme-viewport.webp` screenshot assets, concise professional writing,
    and README updates with affected behavior or visual examples. Update

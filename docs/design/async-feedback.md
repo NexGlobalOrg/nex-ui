@@ -8,7 +8,7 @@ localized operation copy.
 
 Every new asynchronous content component requires a contextual skeleton
 unless the operation explicitly justifies another representation. Skeletons
-must preserve [skeleton-to-content structural parity](./COMPOSITION_PATTERNS.md#skeleton-to-content-structural-parity):
+must preserve [skeleton-to-content structural parity](./composition-patterns.md#skeleton-to-content-structural-parity):
 the same row or card count, padding, column sizing, and header structure as the
 loaded content. Consumers
 define initial loading, background refresh, success, empty and error states

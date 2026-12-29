@@ -3,7 +3,7 @@
 This document owns the Nex UI logo, wordmark, and brand asset usage. The
 broader visual language—color restraint, typography, surfaces, borders, radii,
 whitespace, and theme parity—is defined by the
-[visual identity](./VISUAL_IDENTITY.md).
+[visual identity](./visual-identity.md).
 
 ## Selected direction
 
@@ -59,7 +59,7 @@ package. The component gallery selects the logo from the resolved Nex UI theme.
 
 Nex UI remains independently buildable. Its runtime components stay generic,
 the library does not import NexSignVault, and consumers continue to own their
-application names and logos. See the [package architecture](../architecture/PACKAGE_ARCHITECTURE.md)
-and [design tokens](./DESIGN_TOKENS.md).
+application names and logos. See the [package architecture](../architecture/package-architecture.md)
+and [design tokens](./design-tokens.md).
 
 No license has been assigned to this project.

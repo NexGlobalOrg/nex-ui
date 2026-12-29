@@ -12,9 +12,9 @@ initial rendering, or nested theme scopes.
 
 ## Implementation
 
-1. Read `docs/design/VISUAL_IDENTITY.md`, `docs/design/DESIGN_TOKENS.md`
-   including its measurable visual standards table, `THEME_ARCHITECTURE.md`,
-   `THEME_CUSTOMIZATION.md`, `DOCUMENTATION_DESIGN.md`, and the
+1. Read `docs/design/visual-identity.md`, `docs/design/design-tokens.md`
+   including its measurable visual standards table, `theme-architecture.md`,
+   `theme-customization.md`, `documentation-design.md`, and the
    `src/tokens/` and `src/themes/` ownership instructions. Use the existing
    spacing/radius/surface/elevation/typography/motion tokens; do not add raw
    spacing or radius values, decorative card shadows, or new tokens without

@@ -19,29 +19,29 @@ after a genuine application-independent reuse need is demonstrated.
 
 ## Canonical references
 
-- [Visual identity](./VISUAL_IDENTITY.md) is the authoritative statement of Nex
+- [Visual identity](./visual-identity.md) is the authoritative statement of Nex
   UI's visual character, Resend-derived principles, approved/prohibited visual
   language, acceptable and unacceptable examples, and light/dark theme parity.
-- [Shared composition patterns](./COMPOSITION_PATTERNS.md) define reusable
+- [Shared composition patterns](./composition-patterns.md) define reusable
   structure and state behavior without prescribing product-specific content.
   They also hold the canonical
-  [design quality requirements](./COMPOSITION_PATTERNS.md#design-quality-requirements)
+  [design quality requirements](./composition-patterns.md#design-quality-requirements)
   and concrete acceptable and unacceptable composition examples.
-- [Component inventory](./COMPONENT_INVENTORY.md) is authoritative for
+- [Component inventory](./component-inventory.md) is authoritative for
   implemented public APIs and their ownership contracts.
-- [Design tokens](./DESIGN_TOKENS.md), [brand identity](./BRAND_IDENTITY.md),
-  [theme architecture](./THEME_ARCHITECTURE.md), and
-  [theme customization](./THEME_CUSTOMIZATION.md) define visual values and
+- [Design tokens](./design-tokens.md), [brand identity](./brand-identity.md),
+  [theme architecture](./theme-architecture.md), and
+  [theme customization](./theme-customization.md) define visual values and
   theme behavior.
-- [Responsive components](./RESPONSIVE_COMPONENTS.md) and
-  [responsive audit](./RESPONSIVE_AUDIT.md) define container behavior and
+- [Responsive components](./responsive-components.md) and
+  [responsive audit](./responsive-components.md) define container behavior and
   verified responsive findings.
-- [Motion system](./MOTION_SYSTEM.md) and
-  [asynchronous feedback](./ASYNC_FEEDBACK.md) define transitions and loading
+- [Motion system](./motion-system.md) and
+  [asynchronous feedback](./async-feedback.md) define transitions and loading
   contracts.
-- [Documentation standards](../engineering/DOCUMENTATION_STANDARDS.md) define
+- [Documentation standards](../engineering/documentation-standards.md) define
   README, repository Markdown, screenshot, writing, and maintenance rules.
-- [Documentation design standards](./DOCUMENTATION_DESIGN.md) define mandatory
+- [Documentation design standards](./documentation-design.md) define mandatory
   standards for route-based component documentation, persistent navigation and
   contextual table of contents, shared typography/spacing, prose/code/preview/
   control separation, complete component documentation, accessible light and dark

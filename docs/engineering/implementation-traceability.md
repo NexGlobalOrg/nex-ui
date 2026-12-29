@@ -12,7 +12,7 @@ conventions.
 
 Every feature, fix, refactor, documentation, dependency, and configuration
 change follows the
-[mandatory implementation workflow](./IMPLEMENTATION_WORKFLOW.md). The record
+[mandatory implementation workflow](./implementation-workflow.md). The record
 and changelog entry are created and validated before implementation; actual
 validation evidence and atomic commit boundaries are completed before closure.
 
@@ -189,3 +189,29 @@ active record. A later record may proceed only when its frontmatter lists every
 earlier active blocker in `remediation_of` and provides a substantive
 `remediation_reason`; earlier-only targets prevent circular remediation chains.
 Only the current `IMP-###` records participate in governance validation.
+
+## Repository tooling ownership
+
+Repository quality commands are self-contained and do not depend on external
+workflow orchestration or sibling repositories. `Nex UI` owns its repository-specific
+tooling and OpenCode configuration; shared workspace/global configuration is
+outside this repository.
+
+## Configuration ownership
+
+- **Global:** `~/.config/opencode/opencode.jsonc` owns user-global MCP servers,
+  global plugins, and global agents/skills in `~/.config/opencode/`.
+- **Workspace:** `nex-workspace/opencode.jsonc` owns shared workspace
+  configuration and shared skill sources.
+- **Repository:** this repository's root `opencode.jsonc` retains only
+  repository-specific discovery. Shared orchestration keys such as `plugins`
+  and global MCP servers must not be duplicated here. Project-specific MCP
+  integrations may still be configured under `mcp.servers` when they are not
+  shared global servers.
+
+## Validation
+
+`pnpm lint` validates repository-specific configuration ownership, documentation
+references, and policy consistency without requiring external orchestration.
+
+See [repository hygiene](./repository-hygiene.md) and [quality gates](./quality-gates.md).

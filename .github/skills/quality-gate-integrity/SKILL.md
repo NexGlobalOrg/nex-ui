@@ -13,9 +13,9 @@ custom validators, scripts, hooks, CI, or coverage.
 ## Implementation
 
 1. Read `AGENTS.md`, the
-   [mandatory implementation workflow](../../../docs/engineering/IMPLEMENTATION_WORKFLOW.md),
+   [mandatory implementation workflow](../../../docs/engineering/implementation-workflow.md),
    the exact failing command output, the corresponding config, custom rule,
-   test, and `docs/engineering/QUALITY_GATES.md`.
+   test, and `docs/engineering/quality-gates.md`.
 2. Reproduce the smallest failure. Trace it to a source, configuration, tool
    compatibility, or test-contract cause.
 3. Fix the underlying cause while preserving every existing gate. Add a

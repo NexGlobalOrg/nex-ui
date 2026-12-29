@@ -3,8 +3,8 @@
 This document is the authoritative visual identity for Nex UI components,
 themes, documentation, and showcase compositions. It defines the character of
 the system and how approved visual decisions are recognized. Exact token values
-live in [design tokens](./DESIGN_TOKENS.md); composition requirements and
-quality criteria live in [shared composition patterns](./COMPOSITION_PATTERNS.md).
+live in [design tokens](./design-tokens.md); composition requirements and
+quality criteria live in [shared composition patterns](./composition-patterns.md).
 When this document and an example disagree, the token contract and composition
 requirements take precedence.
 
@@ -72,7 +72,7 @@ visual choice must have a functional or informational purpose.
   (500) for form labels, table headers, group legends, selected controls,
   counts/indicators and secondary emphasis; use normal (400) for values, body
   copy, descriptions and secondary metadata. See the
-  [typography role table](./DESIGN_TOKENS.md#typography-roles).
+  [typography role table](./design-tokens.md#typography-roles).
 - Table headers use `xs` medium muted text in sentence case; table values use
   `sm` normal. Avoid decorative `text-transform: uppercase`, repeated uppercase
   eyebrows, oversized marketing headlines, and all-bold text walls.
@@ -219,10 +219,10 @@ values change:
 ## Token and composition authority
 
 - Exact values, semantic light/dark parity, and measurable token standards:
-  [design tokens](./DESIGN_TOKENS.md).
+  [design tokens](./design-tokens.md).
 - Composition requirements, measurable visual standards, AI anti-patterns, and
-  acceptance criteria: [shared composition patterns](./COMPOSITION_PATTERNS.md).
-- Logo, wordmark, and asset usage: [brand identity](./BRAND_IDENTITY.md).
+  acceptance criteria: [shared composition patterns](./composition-patterns.md).
+- Logo, wordmark, and asset usage: [brand identity](./brand-identity.md).
 - Implementation and review workflow:
   [accessibility-visual-quality skill](../../.github/skills/accessibility-visual-quality/SKILL.md)
   and [component-development skill](../../.github/skills/component-development/SKILL.md).

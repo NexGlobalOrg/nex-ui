@@ -12,11 +12,11 @@ import { pathToFileURL } from "node:url";
  */
 export const designGovernancePaths = {
   designIndex: "docs/design/README.md",
-  visualIdentity: "docs/design/VISUAL_IDENTITY.md",
-  compositionPatterns: "docs/design/COMPOSITION_PATTERNS.md",
-  responsiveComponents: "docs/design/RESPONSIVE_COMPONENTS.md",
-  asyncFeedback: "docs/design/ASYNC_FEEDBACK.md",
-  documentationDesign: "docs/design/DOCUMENTATION_DESIGN.md",
+  visualIdentity: "docs/design/visual-identity.md",
+  compositionPatterns: "docs/design/composition-patterns.md",
+  responsiveComponents: "docs/design/responsive-components.md",
+  asyncFeedback: "docs/design/async-feedback.md",
+  documentationDesign: "docs/design/documentation-design.md",
   visualQualitySkill: ".github/skills/accessibility-visual-quality/SKILL.md",
   componentDevelopmentSkill: ".github/skills/component-development/SKILL.md",
   designSystemSkill: ".github/skills/design-system/SKILL.md",
@@ -89,10 +89,10 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.designIndex,
     phrases: [
-      "COMPOSITION_PATTERNS.md",
-      "RESPONSIVE_COMPONENTS.md",
-      "ASYNC_FEEDBACK.md",
-      "VISUAL_IDENTITY.md",
+      "composition-patterns.md",
+      "responsive-components.md",
+      "async-feedback.md",
+      "visual-identity.md",
       "design quality requirements",
       "visual self-review",
     ],
@@ -122,13 +122,13 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.responsiveComponents,
     phrases: [
-      "COMPOSITION_PATTERNS.md#design-quality-requirements",
+      "composition-patterns.md#design-quality-requirements",
       "visual self-review",
     ],
   },
   {
     path: designGovernancePaths.asyncFeedback,
-    phrases: ["COMPOSITION_PATTERNS.md#skeleton-to-content-structural-parity"],
+    phrases: ["composition-patterns.md#skeleton-to-content-structural-parity"],
   },
   {
     path: designGovernancePaths.documentationDesign,
@@ -159,9 +159,9 @@ const requiredReferencePhrases = [
     path: designGovernancePaths.visualQualitySkill,
     phrases: [
       "docs/design/README.md",
-      "docs/design/COMPOSITION_PATTERNS.md",
-      "docs/design/VISUAL_IDENTITY.md",
-      "DOCUMENTATION_DESIGN.md",
+      "docs/design/composition-patterns.md",
+      "docs/design/visual-identity.md",
+      "documentation-design.md",
       "documentation design",
       "route-based",
       "persistent navigation",
@@ -182,7 +182,7 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.componentDevelopmentSkill,
     phrases: [
-      "DOCUMENTATION_DESIGN.md",
+      "documentation-design.md",
       "route-based",
       "shared template",
       "playground architecture",
@@ -194,7 +194,7 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.designSystemSkill,
     phrases: [
-      "DOCUMENTATION_DESIGN.md",
+      "documentation-design.md",
       "typography/spacing",
       "light and dark themes",
       "design:check",
@@ -204,7 +204,7 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.frontendArchitectureSkill,
     phrases: [
-      "DOCUMENTATION_DESIGN.md",
+      "documentation-design.md",
       "route-based",
       "shared template",
       "design:check",
@@ -214,8 +214,8 @@ const requiredReferencePhrases = [
   {
     path: designGovernancePaths.agents,
     phrases: [
-      "docs/design/COMPOSITION_PATTERNS.md",
-      "docs/design/VISUAL_IDENTITY.md",
+      "docs/design/composition-patterns.md",
+      "docs/design/visual-identity.md",
       "existing public components",
       "visual self-review",
       "measurable visual standards",

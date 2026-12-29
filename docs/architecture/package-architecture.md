@@ -21,7 +21,7 @@ popover remains in its theme scope rather than using a portal.
 
 NexSignVault consumes a checked-in packed artifact, not source paths or a
 cross-repository workspace. See
-[local development](../distribution/LOCAL_DEVELOPMENT.md).
+[local development](../distribution/local-development.md).
 
 ## Implemented and planned
 

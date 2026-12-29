@@ -14,10 +14,10 @@ readiness, or NexSignVault dependency/vendor decisions.
 ## Implementation
 
 1. Read the canonical contracts before changing release behavior:
-   [release process](../../../docs/distribution/RELEASE_PROCESS.md),
-   [package build](../../../docs/distribution/PACKAGE_BUILD.md),
-   [local development](../../../docs/distribution/LOCAL_DEVELOPMENT.md),
-   [implementation traceability](../../../docs/engineering/IMPLEMENTATION_TRACEABILITY.md),
+   [release process](../../../docs/distribution/release-process.md),
+   [package build](../../../docs/distribution/package-build.md),
+   [local development](../../../docs/distribution/local-development.md),
+   [implementation traceability](../../../docs/engineering/implementation-traceability.md),
    and `.github/skills/implementation-traceability/SKILL.md`.
 2. Treat GitHub Packages (`https://npm.pkg.github.com`) as the only official
    registry. Keep `publishConfig.registry`, public access, scoped resolution, and

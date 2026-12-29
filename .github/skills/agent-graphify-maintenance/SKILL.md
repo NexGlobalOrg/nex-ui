@@ -14,7 +14,7 @@ relationships change.
 
 1. Read root `AGENTS.md`, all applicable local instructions,
    `.github/skills/README.md`, and `.github/skills/SKILL_ACTIVATION.md`.
-2. Follow [instruction governance](../../../docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md):
+2. Follow [instruction governance](../../../docs/engineering/agent-governance.md):
    inherit by default, semantically review boundaries and register only
    justified specialized scopes. Update the nearest applicable instructions.
    Never let local guidance weaken root quality policy.
@@ -30,12 +30,12 @@ relationships change.
    Keep stable root Graphify outputs eligible for version control, ignore
    confirmed caches or pending state, ignore nested `/*/graphify-out/` trees,
    and retain dated snapshots only for documented audit evidence. Follow
-   [REPOSITORY_HYGIENE.md](../../../docs/engineering/REPOSITORY_HYGIENE.md);
+   [repository-hygiene.md](../../../docs/engineering/repository-hygiene.md);
    never exclude the whole root output directory without tracking evidence.
 5. Keep canonical docs as the source for lengthy policies; agent and skill
    files should link to them rather than duplicate mutable inventories.
    README, maintained Markdown, and screenshots follow
-   [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md).
+   [documentation standards](../../../docs/engineering/documentation-standards.md).
 
 ## Validation
 
