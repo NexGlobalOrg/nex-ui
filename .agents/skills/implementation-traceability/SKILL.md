@@ -11,6 +11,14 @@ Use before substantive package, architecture, dependency, tooling, CI, or
 quality-policy changes. Also use when reviewing implementation records,
 changelog links, commit messages, hooks, release checks, or commit ranges.
 
+## Scope and ownership
+
+Owns the mandatory implementation workflow, numbered records, changelog links, commit/PR trailers, hook validation, and lifecycle evidence. Does not own product implementation or remote repository settings.
+
+## Prerequisites
+
+Read `docs/engineering/implementation-workflow.md`, `docs/engineering/implementation-traceability.md`, `docs/implementation-plan/TEMPLATE.md`, `commitlint.config.mjs`, and current hooks/workflows.
+
 ## Implementation
 
 1. Read
@@ -43,6 +51,14 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
    applicable checks pass. Preserve package versions, published release
    behavior, and historical commits.
 
+## Prohibited patterns
+
+Do not skip the plan or changelog, use wrong trailers, rewrite history, bypass hooks, stage unrelated work, claim unexecuted checks, or mark delivery states without observed evidence.
+
+## Related skills
+
+`quality-gate-integrity`, `project-compliance-audit`, `source-code-documentation`.
+
 ## Validation
 
 - `pnpm implementation:validate` checks current record and changelog files.
@@ -70,6 +86,10 @@ changelog links, commit messages, hooks, release checks, or commit ranges.
 - Run the unit-only `pnpm quality` only after verifying that no transitive
   script invokes browser, E2E, integration, or visual automation.
 
+Validation scripts: `scripts/governance/validate-implementation-records.mjs`.
+Configuration files: `commitlint.config.mjs`, `package.json`, `.github/workflows/quality.yml`.
+Regression tests: `scripts/governance/validate-implementation-records.test.mjs`, `scripts/governance/validate-workflow-policy.test.mjs`.
+
 ## Remediation
 
 Correct the canonical record, changelog, staged snapshot, or new commit.
@@ -85,3 +105,7 @@ unrelated work or remote changes were included.
 ## Lifecycle evidence
 
 Records use statuses `PLANNED`, `IN_PROGRESS`, `LOCALLY_VALIDATED`, `AWAITING_DELIVERY`, `BLOCKED`, `COMPLETED` (and historical `CANCELLED`/`SUPERSEDED`). Locally validated/awaiting-delivery records require completed unit-test and quality evidence and a pending delivery action or blocker; blocked records require the precise blocker and resolution action. Do not start unrelated work while an implementation is incomplete in the same repository or dependency chain; local quality is not remote delivery.
+
+## Evidence
+
+Record plan identifier, changelog entry, exact validation commands and results, commit subject/trailer, PR message validation, CI results, and honest lifecycle status.

@@ -10,11 +10,20 @@ description: Evolve Nex UI semantic tokens, theme preference behavior, visual id
 Use for tokens, theme resolution, component colors, density, customization,
 initial rendering, or nested theme scopes.
 
+## Scope and ownership
+
+Owns semantic design tokens, light/dark/system theme behavior, branding, and token consumption contracts. Does not own page composition, component API design, or release packaging.
+
+## Prerequisites
+
+Read `docs/design/design-tokens.md`, `docs/design/theme-architecture.md`, `docs/design/theme-customization.md`, `docs/design/brand-identity.md`, `stylelint.config.mjs`, and `src/tokens` tests.
+
 ## Implementation
 
 1. Read `docs/design/visual-identity.md`, `docs/design/design-tokens.md`
-   including its measurable visual standards table, `theme-architecture.md`,
-   `theme-customization.md`, `documentation-design.md`, and the
+   including its measurable visual standards table,
+   `docs/design/theme-architecture.md`, `docs/design/theme-customization.md`,
+   `docs/design/documentation-design.md`, and the
    `src/tokens/` and `src/themes/` ownership instructions. Use the existing
    spacing/radius/surface/elevation/typography/motion tokens; do not add raw
    spacing or radius values, decorative card shadows, or new tokens without
@@ -38,11 +47,23 @@ initial rendering, or nested theme scopes.
    typography/spacing tokens and accessible light and dark themes with generated
    token validation.
 
+## Prohibited patterns
+
+Do not use literal colors in components, bypass semantic tokens, weaken theme/style validators, break system-theme precedence, or introduce visual styling without accessibility review.
+
+## Related skills
+
+`accessibility-visual-quality`, `component-development`, `component-testing`, `quality-gate-integrity`.
+
 ## Validation
 
 Run `pnpm check:theme`, `pnpm design:check`, `pnpm docs:check`, focused theme
 unit tests, `pnpm lint:styles`, and applicable type checks across light, dark,
 system, and custom-brand themes. Do not invoke browser/E2E test suites.
+
+Validation scripts: `scripts/design/validate-theme-tokens.mjs`, `scripts/documentation/validate-design-governance.mjs`.
+Configuration files: `stylelint.config.mjs`, `package.json`.
+Regression tests: `tests/theme-token-validation.test.ts`, `src/themes/theme-provider.test.tsx`.
 
 ## Remediation
 
@@ -56,3 +77,7 @@ validator or use a literal color to bypass it.
 Light/dark tokens are complete, references resolve, component colors are
 semantic, The theme contract and consumer customization are documented, unit checks
 cover preference and custom branding, and visual limitations are reported.
+
+## Evidence
+
+Record token/theme changes, theme behavior tests across light/dark/system/custom brand, `pnpm check:theme`, `pnpm lint:styles`, `pnpm design:check`, and `pnpm docs:check` results.

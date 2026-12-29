@@ -1,17 +1,17 @@
-# Graph Report - nex-ui-40  (2026-12-29)
+# Graph Report - nex-ui-41  (2026-12-29)
 
 ## Corpus Check
-- 347 files · ~252,507 words
+- 349 files · ~257,326 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .jsonc 1)
 
 ## Summary
-- 2437 nodes · 4784 edges · 166 communities (135 shown, 31 thin omitted)
+- 2554 nodes · 4909 edges · 166 communities (136 shown, 30 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 125 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b20b26a2`
+- Built from commit: `5c56b60b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,16 +32,16 @@
 - inputs.tsx
 - IMP-004 — Adopt vendor-neutral agent assets
 - affected-module-validation.mjs
-- async-select.component.tsx
+- AsyncSelect
 - README.md
 - index.js
 - devDependencies
-- documentation-model.ts
+- IMP-005 — Standardize skills and validation traceability
 - routing.ts
 - steps
 - orchestrate-release.mjs
 - readme.test.ts
-- stories.tsx
+- Button
 - index.ts
 - validateCommitRange
 - analyze
@@ -49,42 +49,45 @@
 - Design quality requirements
 - component-doc-view.tsx
 - guide-pages.tsx
-- skills/README.md
+- AGENTS.md
 - validate-implementation-records.test.mjs
 - IMP-003 — Standardize documentation structure and remove historical documentation accumulation
 - data-display.tsx
 - validate-documentation-design.mjs
-- AGENTS.md
+- design/README.md
 - validate-component-documentation.mjs
-- file-upload.component.tsx
-- popover.component.tsx
+- stories.tsx
+- floating-ui-adapter.tsx
 - theme-provider.tsx
 - Nex UI orchestrator
 - Package release governance
 - validate-package-distribution.mjs
 - documentation-search-index.ts
-- ref_node_url
+- @vitejs/plugin-react
 - Project compliance audit
-- Nex UI design governance
-- feedback.tsx
+- motion-provider.tsx
+- dropdown-menu.component.tsx
 - Agent and Graphify maintenance
-- Motion system
-- ref_node_process
-- createDeferredPage
+- skill-validation-traceability.md
+- pagination.component.tsx
+- ref_node_path
+- outline.ts
 - with
 - Nex UI visual identity
 - ref_node_fs
 - validate-design-governance.mjs
+- Quality gate integrity
 - Documentation design standards
 - eslint.config.mjs
 - validate-theme-tokens.mjs
 - verify-isolated-package-consumer.mjs
-- validate-release-metadata.mjs
+- Accessibility and visual quality
 - finalize
-- ref_node_path
+- validate-source-comments.mjs
+- Component testing
 - Release process
 - Implementation traceability
-- ShowcaseCategoryId
+- documentation-model.ts
 - dry_run
 - env
 - plan
@@ -93,7 +96,7 @@
 - Documentation standards
 - Repository hygiene and Git ignore policy
 - meaningful-documentation.js
-- Mandatory implementation workflow
+- Design system
 - publish
 - no-unauthorized-native-controls.js
 - floating-positioning.test.tsx
@@ -111,6 +114,7 @@
 - Floating overlay specialist
 - Governance and release reviewer
 - Native control reviewer
+- External library integration
 - Package distribution specialist
 - Performance reviewer
 - Quality-gate validator
@@ -122,24 +126,22 @@
 - Unit-test specialist
 - Vendor encapsulation reviewer
 - updates
-- Quality gate integrity
+- Implementation traceability
 - text-area.component.tsx
-- validate-script-organization.mjs
+- ref_node_url
 - Quality gates
 - resolveCommitRange
-- Accessibility and visual quality
-- Implementation traceability
+- Motion system
+- Source code documentation
+- Component development
+- Frontend architecture
 - Component showcase
 - rewrite-package-declarations.mjs
 - renderFileDropzone
 - Nex UI brand identity
-- Component development
-- Component testing
-- Design system
-- External library integration
-- Frontend architecture
-- Motion system
-- Source code documentation
+- PaginationStory
+- documentation-typography.test.ts
+- publishConfig
 - permissions
 - CHANGELOG.md
 - eslint-plugin-nex-ui/package.json
@@ -148,14 +150,12 @@
 - Implementation records
 - PULL_REQUEST_TEMPLATE.md
 - quality
-- react-dom
+- author
 - exports
 - create
 - Asynchronous feedback
-- source-code-documentation.md
 - release-please-config.json
 - commitlint.config.mjs
-- dependency-registry.md
 - implementation-plan/AGENTS.md
 - eslint-plugin-nex-ui/AGENTS.md
 - src/AGENTS.md
@@ -169,30 +169,30 @@
 5. `IMP-003 — Standardize documentation structure and remove historical documentation accumulation` - 43 edges
 6. `Icon()` - 42 edges
 7. `@testing-library/react` - 42 edges
-8. `IMP-001 — Engineering baseline` - 41 edges
-9. `IMP-002 — Harden commit-range validation after history reset` - 41 edges
-10. `IMP-004 — Adopt vendor-neutral agent assets` - 41 edges
+8. `IMP-005 — Standardize skills and validation traceability` - 41 edges
+9. `IMP-001 — Engineering baseline` - 41 edges
+10. `IMP-000 — <descriptive title>` - 41 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Hooks and CI enforcement` --references--> `resolveCommitRange()`  [INFERRED]
-  docs/engineering/implementation-workflow.md → scripts/governance/validate-implementation-records.mjs
-- `Canonical commands` --references--> `resolveCommitRange()`  [INFERRED]
-  docs/engineering/quality-gates.md → scripts/governance/validate-implementation-records.mjs
+- `Dependency rules` --references--> `IconName`  [INFERRED]
+  docs/architecture/dependency-rules.md → src/adapters/icon-adapter.tsx
 - `Validation` --references--> `resolveCommitRange()`  [INFERRED]
   .agents/skills/implementation-traceability/SKILL.md → scripts/governance/validate-implementation-records.mjs
-- `3. Problem Statement` --references--> `validateCommitRange()`  [INFERRED]
-  docs/implementation-plan/002-harden-commit-range-validation-after-history-reset.md → scripts/governance/validate-implementation-records.mjs
-- `8. Acceptance Criteria` --references--> `resolveCommitRange()`  [INFERRED]
-  docs/implementation-plan/002-harden-commit-range-validation-after-history-reset.md → scripts/governance/validate-implementation-records.mjs
+- `Canonical commands` --references--> `resolveCommitRange()`  [INFERRED]
+  docs/engineering/quality-gates.md → scripts/governance/validate-implementation-records.mjs
+- `Public API` --references--> `IconName`  [INFERRED]
+  docs/architecture/public-api.md → src/adapters/icon-adapter.tsx
+- `Measurable visual standards` --references--> `ThemeConfiguration`  [INFERRED]
+  docs/design/design-tokens.md → src/themes/theme-config.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (166 total, 31 thin omitted)
+## Communities (166 total, 30 thin omitted)
 
 ### Community 0 - "Select"
 Cohesion: 0.07
-Nodes (34): SelectPlayground(), PaginationStory(), SelectStory(), getPageTokens(), getTabletPageTokens(), PageToken, Pagination(), PaginationLabels (+26 more)
+Nodes (45): clampNumber(), ComponentPlayground(), resetToDefaults(), ComponentPlaygroundProps, getSystemColorScheme(), isPlaygroundThemePreference(), isPlaygroundViewport(), PlaygroundControl() (+37 more)
 
 ### Community 1 - "scripts"
 Cohesion: 0.04
@@ -207,28 +207,28 @@ Cohesion: 0.04
 Nodes (46): compilerOptions, declaration, emitDeclarationOnly, noEmit, outDir, rootDir, types, extends (+38 more)
 
 ### Community 4 - "Icon"
-Cohesion: 0.06
-Nodes (43): Dependency rules, CommandSearchStory(), DropdownMenuStory(), iconComponents, IconName, IconRenderAttributes, renderIcon(), IconButtonProps (+35 more)
+Cohesion: 0.08
+Nodes (29): CommandSearchStory(), iconComponents, IconName, IconRenderAttributes, renderIcon(), IconButtonProps, renderIconButton(), Icon() (+21 more)
 
 ### Community 5 - "IMP-002 — Harden commit-range validation after history reset"
 Cohesion: 0.06
 Nodes (32): 10. Impact Analysis, 12. Alternatives Considered, 13. Technical Decisions, 15. Atomic Commit Plan, 18. Public API and Contract Changes, 19. Dependencies, 1. Executive Summary, 20. Data and State Changes (+24 more)
 
 ### Community 6 - "showcase.tsx"
-Cohesion: 0.10
-Nodes (32): OnThisPage(), OnThisPageProps, collectDocumentationOutline(), DocumentationHeading, DocumentationHeadingMeasurement, findActiveDocumentationHeading(), readDocumentationStickyOffset(), slugifyDocumentationHeading() (+24 more)
+Cohesion: 0.15
+Nodes (22): getShowcaseCategoryPath(), CategoryCard(), getDocumentTitle(), getInitialExpandedCategories(), handleAnchorNavigation(), isClientNavigationClick(), ShowcaseBrand(), ShowcaseBreadcrumbs() (+14 more)
 
 ### Community 7 - "button.component.tsx"
-Cohesion: 0.12
-Nodes (15): focusableSelector, DialogContent(), DialogHarness(), EmptyDialog(), useDialogFocus(), buttonSizes, buttonVariants, loadingIndicatorSizes (+7 more)
+Cohesion: 0.09
+Nodes (17): buttonSizes, buttonVariants, loadingIndicatorSizes, renderButton(), ButtonContentLayout, ButtonProps, ButtonSize, ButtonVariant (+9 more)
 
 ### Community 8 - "deploy"
 Cohesion: 0.05
 Nodes (45): if, permissions, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group (+37 more)
 
 ### Community 9 - "validate-repository-governance.mjs"
-Cohesion: 0.07
-Nodes (42): allowedProjectOpenCodeKeys, credentialContentPatterns, credentialTextExtensions, directoryExists(), externalDirectories, fileExists(), findProjectEntries(), forbiddenIgnorePatterns (+34 more)
+Cohesion: 0.06
+Nodes (47): allowedProjectOpenCodeKeys, credentialContentPatterns, credentialTextExtensions, directoryExists(), externalDirectories, fileExists(), findProjectEntries(), forbiddenIgnorePatterns (+39 more)
 
 ### Community 10 - "IMP-001 — Engineering baseline"
 Cohesion: 0.05
@@ -240,63 +240,63 @@ Nodes (41): 10. Impact Analysis, 11. Architecture and Design, 12. Alternatives C
 
 ### Community 12 - "vitest"
 Cohesion: 0.09
-Nodes (28): react, @testing-library/react, @testing-library/user-event, vitest, MotionPresencePreset, MotionPresenceProps, MotionPresenceRenderState, options (+20 more)
+Nodes (19): react, @testing-library/react, @testing-library/user-event, vitest, SwitchPlayground(), focusableSelector, DialogContent(), DialogHarness() (+11 more)
 
 ### Community 13 - "inputs.tsx"
-Cohesion: 0.07
-Nodes (27): asyncSelectPlaygroundOptions, CheckboxGroupExample(), CheckboxGroupPlayground(), checkboxGroupPlaygroundOptions, CheckboxPlayground(), FileDropzonePlayground(), inputsDocs, MultiSelectPlayground() (+19 more)
+Cohesion: 0.08
+Nodes (25): asyncSelectPlaygroundOptions, CheckboxGroupExample(), CheckboxGroupPlayground(), checkboxGroupPlaygroundOptions, CheckboxPlayground(), FileDropzonePlayground(), inputsDocs, MultiSelectPlayground() (+17 more)
 
 ### Community 14 - "IMP-004 — Adopt vendor-neutral agent assets"
 Cohesion: 0.05
 Nodes (41): 10. Impact Analysis, 11. Architecture and Design, 12. Alternatives Considered, 13. Technical Decisions, 14. Implementation Strategy, 15. Atomic Commit Plan, 16. Detailed Implementation, 17. Affected Files and Modules (+33 more)
 
 ### Community 15 - "affected-module-validation.mjs"
-Cohesion: 0.11
-Nodes (30): comprehensiveRules, createAffectedValidationPlan(), expandAffectedFiles(), findUncoveredSourceFile(), getChangedFiles(), getComprehensiveReason(), getRepositoryRoot(), getRequestedMode() (+22 more)
+Cohesion: 0.17
+Nodes (25): comprehensiveRules, createAffectedValidationPlan(), expandAffectedFiles(), findUncoveredSourceFile(), getChangedFiles(), getComprehensiveReason(), getRepositoryRoot(), getRequestedMode() (+17 more)
 
-### Community 16 - "async-select.component.tsx"
-Cohesion: 0.08
-Nodes (27): AsyncSelectStory(), AsyncSelect(), closePopover(), handleResultsScroll(), handleSearchKeyDown(), handleTriggerKeyDown(), loadNextPage(), loadMorePage() (+19 more)
+### Community 16 - "AsyncSelect"
+Cohesion: 0.07
+Nodes (21): AsyncSelectStory(), MockResizeObserver, TabletResizeObserver, AsyncSelect(), closePopover(), handleResultsScroll(), handleSearchKeyDown(), handleTriggerKeyDown() (+13 more)
 
 ### Community 17 - "README.md"
-Cohesion: 0.07
-Nodes (22): Contributing, Implemented and planned, Package architecture, Independent project development, Package build, Accessibility, Component categories, Component gallery (+14 more)
+Cohesion: 0.08
+Nodes (21): Contributing, Implemented and planned, Package architecture, Independent project development, Accessibility, Component categories, Component gallery, Contributing (+13 more)
 
 ### Community 18 - "index.js"
-Cohesion: 0.21
-Nodes (4): interactiveElements, pluginRoot, eslint, @typescript-eslint/parser
+Cohesion: 0.18
+Nodes (6): eslint@9.39.5, @typescript-eslint/parser@8.77.0, interactiveElements, pluginRoot, eslint, @typescript-eslint/parser
 
 ### Community 19 - "devDependencies"
 Cohesion: 0.06
-Nodes (33): devDependencies, @commitlint/cli@21.3.0, dependency-cruiser@18.9.1, eslint@9.39.5, husky@9.1.7, jsdom@31.3.0, prettier@3.10.3, react@18.3.1 (+25 more)
+Nodes (33): devDependencies, @commitlint/cli@21.3.0, @commitlint/config-conventional@21.3.0, jsdom@31.3.0, parse5@8.1.1, prettier@3.10.3, react@18.3.1, react-dom@18.3.1 (+25 more)
 
-### Community 20 - "documentation-model.ts"
-Cohesion: 0.14
-Nodes (24): clampNumber(), ComponentPlayground(), resetToDefaults(), ComponentPlaygroundProps, getSystemColorScheme(), isPlaygroundThemePreference(), isPlaygroundViewport(), PlaygroundControl() (+16 more)
+### Community 20 - "IMP-005 — Standardize skills and validation traceability"
+Cohesion: 0.05
+Nodes (41): 10. Impact Analysis, 11. Architecture and Design, 12. Alternatives Considered, 13. Technical Decisions, 14. Implementation Strategy, 15. Atomic Commit Plan, 16. Detailed Implementation, 17. Affected Files and Modules (+33 more)
 
 ### Community 21 - "routing.ts"
-Cohesion: 0.13
-Nodes (27): actionsDocs, feedbackDocs, motionDocs, overlaysDocs, componentDocumentations, buildShowcaseHref(), getShowcaseAssetPath(), getShowcaseBasePath() (+19 more)
+Cohesion: 0.22
+Nodes (17): buildShowcaseHref(), getShowcaseAssetPath(), getShowcaseBasePath(), getShowcaseGuidePath(), getShowcaseHomePath(), isShowcaseGuideId(), normalizeShowcaseBasePath(), parseGuideRoute() (+9 more)
 
 ### Community 22 - "steps"
 Cohesion: 0.06
 Nodes (31): concurrency, cancel-in-progress, group, BASE_SHA, DEFAULT_BRANCH, HEAD_SHA, PR_BODY, PR_TITLE (+23 more)
 
 ### Community 23 - "orchestrate-release.mjs"
-Cohesion: 0.20
-Nodes (14): release-please@17.13.1, release-please, assertReleaseAdvancesBaseline(), createReleaseManifest(), finalizeRelease(), isVersionPublished(), planRelease(), publishRelease() (+6 more)
+Cohesion: 0.14
+Nodes (21): semver@7.8.6, release-please, semver, assertReleaseAdvancesBaseline(), createReleaseManifest(), finalizeRelease(), isVersionPublished(), planRelease() (+13 more)
 
 ### Community 24 - "readme.test.ts"
 Cohesion: 0.09
 Nodes (30): allowedReadmeTags, collectMarkdownFiles(), excludedMarkdownDirectories, expectedNavAnchors, extractHeadingSlugs(), extractLocalReferences(), headingSlug(), ImageDimensions (+22 more)
 
-### Community 25 - "stories.tsx"
-Cohesion: 0.07
-Nodes (48): compositionColumns, CompositionDocument, CompositionGuide(), compositionRows, formatCompositionRange(), ProductCompositionExample(), ComponentExample, PlaygroundRenderProps (+40 more)
+### Community 25 - "Button"
+Cohesion: 0.06
+Nodes (59): actionsDocs, ButtonPlayground(), IconButtonPlayground(), IconPlayground(), iconPlaygroundNames, PaginationPlayground(), ComponentExample, formatSnippetAttribute() (+51 more)
 
 ### Community 26 - "index.ts"
-Cohesion: 0.06
-Nodes (39): DataTablePlayground(), BadgeProps, BadgeVariant, DataTable(), DataTableColumn, DataTableLoading, DataTableProps, DataTableSort (+31 more)
+Cohesion: 0.08
+Nodes (44): Public API, DataTablePlayground(), SkeletonGridPlayground(), SkeletonRegionPlayground(), SkeletonStory(), BadgeProps, BadgeVariant, Card() (+36 more)
 
 ### Community 27 - "validateCommitRange"
 Cohesion: 0.21
@@ -307,24 +307,24 @@ Cohesion: 0.07
 Nodes (27): name, permissions, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group (+19 more)
 
 ### Community 29 - "package.json"
-Cohesion: 0.06
-Nodes (36): author, name, url, bugs, url, dependencies, @floating-ui/react@0.27.20, lucide-react@0.468.0 (+28 more)
+Cohesion: 0.08
+Nodes (27): bugs, url, dependencies, @floating-ui/react@0.27.20, lucide-react@0.468.0, description, dependency-cruiser@18.9.1, husky@9.1.7 (+19 more)
 
 ### Community 30 - "Design quality requirements"
 Cohesion: 0.07
 Nodes (27): Accent color restraint, Acceptable and unacceptable compositions, Acceptable composition, AI-generated UI anti-patterns, Button variants and action hierarchy, Cards, tables, lists and containers, Component dimensions, Composition rules (+19 more)
 
 ### Community 31 - "component-doc-view.tsx"
-Cohesion: 0.17
-Nodes (16): ApiPropertyColumn, ApiPropertyColumnId, apiPropertyColumns, ApiPropertyRow(), ApiPropertyTable(), ApiPropertyTableProps, isComplexDocumentationType(), summarizeDocumentationType() (+8 more)
+Cohesion: 0.20
+Nodes (15): ApiPropertyColumn, ApiPropertyColumnId, apiPropertyColumns, ApiPropertyRow(), ApiPropertyTable(), ApiPropertyTableProps, isComplexDocumentationType(), summarizeDocumentationType() (+7 more)
 
 ### Community 32 - "guide-pages.tsx"
-Cohesion: 0.16
-Nodes (22): DocumentationCodeLanguage, DocumentationCodeLine, DocumentationCodeToken, getDocumentationCodeLanguageLabel(), highlightDocumentationCode(), languageAliases, languageConfigurations, languageLabels (+14 more)
+Cohesion: 0.17
+Nodes (21): DocumentationCodeLanguage, DocumentationCodeLine, DocumentationCodeToken, getDocumentationCodeLanguageLabel(), highlightDocumentationCode(), languageAliases, languageConfigurations, languageLabels (+13 more)
 
-### Community 33 - "skills/README.md"
-Cohesion: 0.16
-Nodes (3): Skill-system instructions, Nex UI skill catalog, Skill activation matrix
+### Community 33 - "AGENTS.md"
+Cohesion: 0.20
+Nodes (4): Skill-system instructions, Nex UI skill catalog, Lifecycle activation, Skill activation matrix
 
 ### Community 34 - "validate-implementation-records.test.mjs"
 Cohesion: 0.23
@@ -335,40 +335,40 @@ Cohesion: 0.05
 Nodes (43): 10. Impact Analysis, 11. Architecture and Design, 12. Alternatives Considered, 13. Technical Decisions, 14. Implementation Strategy, 15. Atomic Commit Plan, 16. Detailed Implementation, 17. Affected Files and Modules (+35 more)
 
 ### Community 36 - "data-display.tsx"
-Cohesion: 0.08
-Nodes (28): IconButtonPlayground(), IconPlayground(), iconPlaygroundNames, BadgePlayground(), dataDisplayDocs, dataTableColumns, dataTableRows, dataTableSkeletonColumns (+20 more)
+Cohesion: 0.11
+Nodes (18): dataDisplayDocs, dataTableColumns, dataTableRows, dataTableSkeletonColumns, FilterChipsExample(), FilterCountPlayground(), paginationLabels, ShowcaseDocumentRow (+10 more)
 
 ### Community 37 - "validate-documentation-design.mjs"
-Cohesion: 0.21
+Cohesion: 0.20
 Nodes (20): collectDeclarations(), documentationDesignPaths, hasDeclaration(), inspectCompleteness(), inspectContentSeparation(), inspectDocumentationDesign(), inspectManualReviewBoundary(), inspectMinimalistComposition() (+12 more)
 
-### Community 38 - "AGENTS.md"
-Cohesion: 0.20
-Nodes (7): Canonical documentation, Component architecture, Stable field and overlay geometry, Component inventory, Responsive component development, Verification follow-up, Component ownership
+### Community 38 - "design/README.md"
+Cohesion: 0.17
+Nodes (8): Canonical documentation, Component inventory, Canonical references, Nex UI design governance, Ownership, Responsive component development, Verification follow-up, Component ownership
 
 ### Community 39 - "validate-component-documentation.mjs"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (20): buildComponentReferenceEntry(), collectDocumentationEntries(), collectPackageExports(), collectPublicComponentExports(), extractPropsMembers(), findObjectProperty(), formatGeneratedSource(), generateComponentReference() (+12 more)
 
-### Community 40 - "file-upload.component.tsx"
-Cohesion: 0.20
-Nodes (8): SplashScreenStory(), ProgressBar(), ProgressBarProps, SplashScreen(), SplashScreenProps, FileUpload(), FileUploadProps, FileUploadStatus
+### Community 40 - "stories.tsx"
+Cohesion: 0.08
+Nodes (29): BadgePlayground(), SearchInputPlayground(), AlignedFieldsStory(), asyncSelectOptions, ComponentStory, DataTableStory(), placementOptions, PopoverAlignment (+21 more)
 
-### Community 41 - "popover.component.tsx"
-Cohesion: 0.31
-Nodes (7): FloatingLayer(), FloatingLayerAlignment, FloatingLayerPlacementStrategy, FloatingLayerProps, FloatingLayerSide, toPlacement(), PopoverProps
+### Community 41 - "floating-ui-adapter.tsx"
+Cohesion: 0.33
+Nodes (6): FloatingLayer(), FloatingLayerAlignment, FloatingLayerPlacementStrategy, FloatingLayerProps, FloatingLayerSide, toPlacement()
 
 ### Community 42 - "theme-provider.tsx"
-Cohesion: 0.05
-Nodes (57): Design tokens, Measurable visual standards, Token architecture, Typography roles, Theme architecture, Theme customization, Capabilities, Design tokens and customization (+49 more)
+Cohesion: 0.06
+Nodes (51): Design tokens, Measurable visual standards, Token architecture, Typography roles, Theme architecture, Theme customization, Capabilities, Design tokens and customization (+43 more)
 
 ### Community 43 - "Nex UI orchestrator"
 Cohesion: 0.25
 Nodes (7): Activation, inputs, and outputs, Completion, escalation, and handoff, Nex UI orchestrator, Permissions and boundaries, Procedure and validation, Purpose and scope, Skills and canonical sources
 
 ### Community 44 - "Package release governance"
-Cohesion: 0.29
-Nodes (7): Activation, Definition of done, Delivery-state evidence, Implementation, Package release governance, Remediation, Validation
+Cohesion: 0.17
+Nodes (12): Activation, Definition of done, Delivery-state evidence, Evidence, Implementation, Package release governance, Prerequisites, Prohibited patterns (+4 more)
 
 ### Community 45 - "validate-package-distribution.mjs"
 Cohesion: 0.16
@@ -378,33 +378,41 @@ Nodes (16): allowedExactPackedFiles, allowedProductionPatterns, forbiddenPackedP
 Cohesion: 0.13
 Nodes (23): DocumentationSearch(), DocumentationSearchProps, DocumentationSearchResultMetadata, buildDocumentationSearchIndex(), createExcerpt(), createSectionEntries(), DocumentationSearchEntry, documentationSearchIndex (+15 more)
 
-### Community 47 - "ref_node_url"
-Cohesion: 0.20
-Nodes (5): vite@7.3.8, @vitejs/plugin-react@5.2.0, vite, @vitejs/plugin-react, getShowcasePagesFallbackPlugin()
+### Community 47 - "@vitejs/plugin-react"
+Cohesion: 0.33
+Nodes (4): vite@7.3.8, @vitejs/plugin-react@5.2.0, vite, @vitejs/plugin-react
 
 ### Community 48 - "Project compliance audit"
-Cohesion: 0.29
-Nodes (7): Activation, Definition of done, Implementation, Project compliance audit, Remediation, Standalone structural enforcement, Validation
+Cohesion: 0.17
+Nodes (12): Activation, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Project compliance audit, Related skills (+4 more)
 
-### Community 49 - "Nex UI design governance"
-Cohesion: 0.67
-Nodes (3): Canonical references, Nex UI design governance, Ownership
-
-### Community 50 - "feedback.tsx"
+### Community 49 - "motion-provider.tsx"
 Cohesion: 0.09
-Nodes (41): Public API, ButtonPlayground(), readPlaygroundBoolean(), readPlaygroundOption(), CircularProgressPlayground(), EmptyStatePlayground(), LoadingStatePlayground(), ProgressBarPlayground() (+33 more)
+Nodes (31): react-dom, motionDocs, MotionPresencePlayground(), MotionProviderExample(), MotionProviderPlayground(), MotionPresenceStory(), MotionPresence(), MotionPresencePreset (+23 more)
+
+### Community 50 - "dropdown-menu.component.tsx"
+Cohesion: 0.16
+Nodes (18): DropdownMenuStory(), DropdownMenu(), handleClose(), handleSelect(), updateOpen(), DropdownMenuContent(), DropdownMenuContentProps, DropdownMenuProps (+10 more)
 
 ### Community 51 - "Agent and Graphify maintenance"
-Cohesion: 0.33
-Nodes (6): Activation, Agent and Graphify maintenance, Definition of done, Implementation, Remediation, Validation
+Cohesion: 0.18
+Nodes (11): Activation, Agent and Graphify maintenance, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
 
-### Community 52 - "Motion system"
-Cohesion: 0.40
-Nodes (5): Accessibility and ownership, Motion system, Public API, Semantic tokens, Verification
+### Community 52 - "skill-validation-traceability.md"
+Cohesion: 0.08
+Nodes (15): Component architecture, Stable field and overlay geometry, Dependency rules, Accessibility and ownership, Motion system, Public API, Semantic tokens, Verification (+7 more)
 
-### Community 53 - "ref_node_process"
-Cohesion: 0.43
-Nodes (3): inspectWorkflows(), main(), validateWorkflowSource()
+### Community 53 - "pagination.component.tsx"
+Cohesion: 0.13
+Nodes (16): compositionColumns, CompositionDocument, CompositionGuide(), compositionRows, formatCompositionRange(), ProductCompositionExample(), getPageTokens(), getTabletPageTokens() (+8 more)
+
+### Community 54 - "ref_node_path"
+Cohesion: 0.12
+Nodes (10): main(), referencedAssetPaths(), requiredRootFiles, directories, verifyShowcaseArtifact(), cacheDefinitions, hashValidationInputs(), packageRoot (+2 more)
+
+### Community 55 - "outline.ts"
+Cohesion: 0.21
+Nodes (10): OnThisPage(), OnThisPageProps, collectDocumentationOutline(), DocumentationHeading, DocumentationHeadingMeasurement, findActiveDocumentationHeading(), readDocumentationStickyOffset(), slugifyDocumentationHeading() (+2 more)
 
 ### Community 56 - "with"
 Cohesion: 0.20
@@ -415,12 +423,16 @@ Cohesion: 0.13
 Nodes (15): Acceptable and unacceptable examples, Acceptable examples, Approved visual language, Core visual principles, Interaction and focus, Light and dark themes, Nex UI visual identity, Radii, borders, and density (+7 more)
 
 ### Community 58 - "ref_node_fs"
-Cohesion: 0.09
-Nodes (7): main(), referencedAssetPaths(), requiredRootFiles, directories, verifyShowcaseArtifact(), escapeRegExp(), getRuleBody()
+Cohesion: 0.12
+Nodes (3): inspectWorkflows(), main(), validateWorkflowSource()
 
 ### Community 59 - "validate-design-governance.mjs"
 Cohesion: 0.24
 Nodes (11): countHeading(), designGovernancePaths, inspectDesignGovernance(), inspectReferencePhrases(), inspectRequiredSections(), requiredCompositionSections, requiredDocumentationDesignSections, requiredReferencePhrases (+3 more)
+
+### Community 60 - "Quality gate integrity"
+Cohesion: 0.15
+Nodes (13): Activation, Definition of done, Evidence, Implementation, Lifecycle quality evidence, Prerequisites, Prohibited patterns, Quality gate integrity (+5 more)
 
 ### Community 61 - "Documentation design standards"
 Cohesion: 0.15
@@ -431,24 +443,28 @@ Cohesion: 0.15
 Nodes (12): jsdocRules, relativeImportRestriction, relativeImportSyntaxRestrictions, testControlRestrictions, @eslint/js@9.39.5, eslint-plugin-jsdoc@65.3.16, globals@17.15.1, typescript-eslint@8.77.0 (+4 more)
 
 ### Community 63 - "validate-theme-tokens.mjs"
-Cohesion: 0.29
-Nodes (9): findCssFiles(), findTokenCycles(), visit(), getColorTokens(), getCustomProperties(), inspectThemeTokens(), primaryDerivedTokens, requiredSemanticColors (+1 more)
+Cohesion: 0.23
+Nodes (11): postcss@8.5.35, postcss, findCssFiles(), findTokenCycles(), visit(), getColorTokens(), getCustomProperties(), inspectThemeTokens() (+3 more)
 
 ### Community 64 - "verify-isolated-package-consumer.mjs"
 Cohesion: 0.32
 Nodes (11): createPackageArchive(), getPackageRoot(), listFiles(), readRegistryToken(), readRegistryVersion(), runCommand(), verifyBuiltStylesheet(), verifyConsumer() (+3 more)
 
-### Community 65 - "validate-release-metadata.mjs"
-Cohesion: 0.29
-Nodes (8): semver@7.8.6, semver, acceptedReleaseBaseline, changelogVersionHeadings(), inspectReleaseMetadata(), main(), releasePullRequestTitlePattern, validateReleaseMetadata()
+### Community 65 - "Accessibility and visual quality"
+Cohesion: 0.17
+Nodes (12): Accessibility and visual quality, Activation, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills (+4 more)
 
 ### Community 66 - "finalize"
 Cohesion: 0.17
 Nodes (11): concurrency, cancel-in-progress, group, if, needs, runs-on, timeout-minutes, jobs (+3 more)
 
-### Community 67 - "ref_node_path"
-Cohesion: 0.18
-Nodes (12): postcss@8.5.35, postcss, collectComments(), collectHtmlComments(), collectShellComments(), getShellQuoteState(), ignoredDirectories, inspectSourceComments() (+4 more)
+### Community 67 - "validate-source-comments.mjs"
+Cohesion: 0.27
+Nodes (10): collectComments(), collectHtmlComments(), collectShellComments(), getShellQuoteState(), ignoredDirectories, inspectSourceComments(), listSourceFiles(), runCheck() (+2 more)
+
+### Community 68 - "Component testing"
+Cohesion: 0.17
+Nodes (11): Activation, Component testing, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
 
 ### Community 69 - "Release process"
 Cohesion: 0.20
@@ -458,9 +474,9 @@ Nodes (10): Authentication and package access, Manual dry run, Ordered pipeline,
 Cohesion: 0.15
 Nodes (13): Changelog, Commit policy, Configuration ownership, GitHub multi-commit squash messages, Implementation traceability, Lifecycle evidence and sequencing, Mandatory workflow, Pull requests and squash merges (+5 more)
 
-### Community 71 - "ShowcaseCategoryId"
-Cohesion: 0.40
-Nodes (5): ShowcaseCategory, ShowcaseCategoryId, ResolvedShowcaseRoute, ShowcaseNavigationProps, ComponentStory
+### Community 71 - "documentation-model.ts"
+Cohesion: 0.17
+Nodes (15): ComponentDocumentation, PropertyControlKind, showcaseCategories, ShowcaseCategory, ShowcaseCategoryId, componentDocumentations, getShowcaseComponentPath(), ResolvedShowcaseRoute (+7 more)
 
 ### Community 72 - "dry_run"
 Cohesion: 0.20
@@ -494,9 +510,9 @@ Nodes (9): Artifact ownership and retention, Environment and credentials, Genera
 Cohesion: 0.31
 Nodes (4): readFollowingDeclarationName(), repeatsDeclarationName(), splitNameWords(), stripGenericPrefix()
 
-### Community 80 - "Mandatory implementation workflow"
-Cohesion: 0.29
-Nodes (7): Applicability by change type, Evidence and completion, Hooks and CI enforcement, Lifecycle states and evidence, Mandatory implementation workflow, Prohibited behavior, Required sequence
+### Community 80 - "Design system"
+Cohesion: 0.17
+Nodes (11): Activation, Definition of done, Design system, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
 
 ### Community 81 - "publish"
 Cohesion: 0.22
@@ -511,8 +527,8 @@ Cohesion: 0.33
 Nodes (8): cleanupCallbacks, createAnchor(), mockBox(), mockRect(), overrideProperty(), PositionedPopoverOptions, renderPositionedPopover(), setViewport()
 
 ### Community 84 - "Showcase"
-Cohesion: 0.18
-Nodes (6): Showcase(), renderDocumentation(), renderShowcaseAt(), originalScrollIntoView, renderShowcaseAt(), TestResizeObserver
+Cohesion: 0.14
+Nodes (6): bootstrapShowcase(), Showcase(), renderShowcaseAt(), originalScrollIntoView, renderShowcaseAt(), TestResizeObserver
 
 ### Community 85 - "Nex UI engineering instructions"
 Cohesion: 0.25
@@ -566,6 +582,10 @@ Nodes (7): Activation, inputs, and outputs, Completion, escalation, and handoff,
 Cohesion: 0.25
 Nodes (7): Activation, inputs, and outputs, Completion, escalation, and handoff, Native control reviewer, Permissions and boundaries, Procedure and validation, Purpose and scope, Skills and canonical sources
 
+### Community 98 - "External library integration"
+Cohesion: 0.17
+Nodes (11): Activation, Definition of done, Evidence, External library integration, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
+
 ### Community 99 - "Package distribution specialist"
 Cohesion: 0.25
 Nodes (7): Activation, inputs, and outputs, Completion, escalation, and handoff, Package distribution specialist, Permissions and boundaries, Procedure and validation, Purpose and scope, Skills and canonical sources
@@ -610,33 +630,41 @@ Nodes (7): Activation, inputs, and outputs, Completion, escalation, and handoff,
 Cohesion: 0.25
 Nodes (7): interval, updates, directory, open-pull-requests-limit, package-ecosystem, schedule, version
 
-### Community 110 - "Quality gate integrity"
-Cohesion: 0.25
-Nodes (8): Activation, Definition of done, Implementation, Lifecycle quality evidence, Quality gate integrity, Remediation, Tooling ownership, Validation
+### Community 110 - "Implementation traceability"
+Cohesion: 0.17
+Nodes (12): Activation, Definition of done, Evidence, Implementation, Implementation traceability, Lifecycle evidence, Prerequisites, Prohibited patterns (+4 more)
 
 ### Community 111 - "text-area.component.tsx"
 Cohesion: 0.39
 Nodes (6): applyRowBounds(), countCharacters(), measureVerticalMetrics(), normalizeRowCount(), renderTextArea(), TextAreaProps
 
-### Community 112 - "validate-script-organization.mjs"
-Cohesion: 0.46
-Nodes (6): allowedScriptDirectories, inspectScriptOrganization(), main(), requiresReference(), validateScriptOrganization(), validateScriptPath()
+### Community 112 - "ref_node_url"
+Cohesion: 0.21
+Nodes (7): allowedScriptDirectories, inspectScriptOrganization(), main(), requiresReference(), validateScriptOrganization(), validateScriptPath(), getShowcasePagesFallbackPlugin()
 
 ### Community 113 - "Quality gates"
 Cohesion: 0.29
 Nodes (7): Affected-module validation, Canonical commands, Canonical lint responsibilities, Code quality policy, FlowGraph workflow validation, Quality gates, Zero suppressions
 
 ### Community 114 - "resolveCommitRange"
-Cohesion: 0.40
-Nodes (10): 8. Acceptance Criteria, findMergeBaseCommit(), gitCommandFailure(), listRangeCommits(), normalizeDefaultBranch(), refExists(), resolveCommitRange(), resolveCommitSha() (+2 more)
+Cohesion: 0.18
+Nodes (17): Applicability by change type, Evidence and completion, Hooks and CI enforcement, Lifecycle states and evidence, Mandatory implementation workflow, Prohibited behavior, Required sequence, 8. Acceptance Criteria (+9 more)
 
-### Community 115 - "Accessibility and visual quality"
-Cohesion: 0.29
-Nodes (7): Accessibility and visual quality, Activation, Definition of done, Implementation, Remediation, Validation, Visual quality gate
+### Community 115 - "Motion system"
+Cohesion: 0.17
+Nodes (11): Activation, Definition of done, Evidence, Implementation, Motion system, Prerequisites, Prohibited patterns, Related skills (+3 more)
 
-### Community 116 - "Implementation traceability"
-Cohesion: 0.29
-Nodes (7): Activation, Definition of done, Implementation, Implementation traceability, Lifecycle evidence, Remediation, Validation
+### Community 116 - "Source code documentation"
+Cohesion: 0.17
+Nodes (11): Activation, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills, Remediation (+3 more)
+
+### Community 117 - "Component development"
+Cohesion: 0.18
+Nodes (11): Activation, Component development, Definition of done, Evidence, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
+
+### Community 118 - "Frontend architecture"
+Cohesion: 0.18
+Nodes (11): Activation, Definition of done, Evidence, Frontend architecture, Implementation, Prerequisites, Prohibited patterns, Related skills (+3 more)
 
 ### Community 119 - "Component showcase"
 Cohesion: 0.29
@@ -654,40 +682,16 @@ Nodes (4): renderFileDropzone(), handleChange(), handleDrop(), reportFiles()
 Cohesion: 0.33
 Nodes (6): Assets, Concept review, Nex UI brand identity, Package boundaries, Selected direction, Usage rules
 
-### Community 126 - "Component development"
-Cohesion: 0.33
-Nodes (6): Activation, Component development, Definition of done, Implementation, Remediation, Validation
-
-### Community 127 - "Component testing"
-Cohesion: 0.33
-Nodes (6): Activation, Component testing, Definition of done, Implementation, Remediation, Validation
-
-### Community 128 - "Design system"
-Cohesion: 0.33
-Nodes (6): Activation, Definition of done, Design system, Implementation, Remediation, Validation
-
-### Community 129 - "External library integration"
-Cohesion: 0.33
-Nodes (6): Activation, Definition of done, External library integration, Implementation, Remediation, Validation
-
-### Community 130 - "Frontend architecture"
-Cohesion: 0.33
-Nodes (6): Activation, Definition of done, Frontend architecture, Implementation, Remediation, Validation
-
-### Community 131 - "Motion system"
-Cohesion: 0.33
-Nodes (6): Activation, Definition of done, Implementation, Motion system, Remediation, Validation
-
-### Community 132 - "Source code documentation"
-Cohesion: 0.33
-Nodes (6): Activation, Definition of done, Implementation, Remediation, Source code documentation, Validation
+### Community 125 - "publishConfig"
+Cohesion: 0.67
+Nodes (3): publishConfig, access, registry
 
 ### Community 133 - "permissions"
 Cohesion: 0.47
 Nodes (6): permissions, actions, contents, issues, pull-requests, permissions
 
 ### Community 134 - "CHANGELOG.md"
-Cohesion: 0.33
+Cohesion: 0.25
 Nodes (5): Added, Changed, Changelog, Fixed, [Unreleased]
 
 ### Community 135 - "eslint-plugin-nex-ui/package.json"
@@ -710,9 +714,9 @@ Nodes (4): Change, Implementation traceability, Release impact, Verification
 Cohesion: 0.40
 Nodes (5): quality, if, permissions, runs-on, timeout-minutes
 
-### Community 147 - "react-dom"
-Cohesion: 0.40
-Nodes (5): react-dom@18.3.1, peerDependencies, react@^18.3.1, react-dom@^18.3.1, react-dom
+### Community 147 - "author"
+Cohesion: 0.17
+Nodes (9): author, name, url, peerDependencies, react@^18.3.1, react-dom@^18.3.1, repository, type (+1 more)
 
 ### Community 148 - "exports"
 Cohesion: 0.40
@@ -731,21 +735,21 @@ Cohesion: 0.50
 Nodes (3): always-update, packages, $schema
 
 ## Knowledge Gaps
-- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `Select`, `Icon`, `showcase.tsx`, `button.component.tsx`, `validate-repository-governance.mjs`, `affected-module-validation.mjs`, `async-select.component.tsx`, `index.js`, `devDependencies`, `documentation-model.ts`, `routing.ts`, `orchestrate-release.mjs`, `readme.test.ts`, `index.ts`, `package.json`, `component-doc-view.tsx`, `validate-implementation-records.test.mjs`, `validate-documentation-design.mjs`, `validate-component-documentation.mjs`, `theme-provider.tsx`, `validate-package-distribution.mjs`, `documentation-search-index.ts`, `ref_node_url`, `feedback.tsx`, `ref_node_process`, `ref_node_fs`, `validate-design-governance.mjs`, `validate-theme-tokens.mjs`, `verify-isolated-package-consumer.mjs`, `validate-release-metadata.mjs`, `ref_node_path`, `floating-positioning.test.tsx`, `Showcase`, `validate-script-organization.mjs`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `Select`, `Icon`, `button.component.tsx`, `validate-repository-governance.mjs`, `inputs.tsx`, `affected-module-validation.mjs`, `index.js`, `devDependencies`, `routing.ts`, `orchestrate-release.mjs`, `readme.test.ts`, `Button`, `index.ts`, `package.json`, `validate-implementation-records.test.mjs`, `validate-documentation-design.mjs`, `validate-component-documentation.mjs`, `theme-provider.tsx`, `validate-package-distribution.mjs`, `documentation-search-index.ts`, `@vitejs/plugin-react`, `motion-provider.tsx`, `dropdown-menu.component.tsx`, `pagination.component.tsx`, `ref_node_path`, `outline.ts`, `ref_node_fs`, `validate-design-governance.mjs`, `validate-theme-tokens.mjs`, `verify-isolated-package-consumer.mjs`, `validate-source-comments.mjs`, `documentation-model.ts`, `floating-positioning.test.tsx`, `Showcase`, `ref_node_url`, `documentation-typography.test.ts`?**
+  _High betweenness centrality (0.112) - this node is a cross-community bridge._
 - **Should `Select` be split into smaller, more focused modules?**
-  _Cohesion score 0.06745098039215686 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07372549019607844 - nodes in this community are weakly interconnected._
 - **Why does `Capabilities` connect `theme-provider.tsx` to `README.md`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **Should `scripts` be split into smaller, more focused modules?**
   _Cohesion score 0.03571428571428571 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `vitest` to `Select`, `Icon`, `showcase.tsx`, `button.component.tsx`, `inputs.tsx`, `async-select.component.tsx`, `devDependencies`, `documentation-model.ts`, `stories.tsx`, `index.ts`, `package.json`, `component-doc-view.tsx`, `guide-pages.tsx`, `data-display.tsx`, `file-upload.component.tsx`, `popover.component.tsx`, `theme-provider.tsx`, `documentation-search-index.ts`, `feedback.tsx`, `text-area.component.tsx`, `react-dom`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `react` connect `vitest` to `Select`, `Icon`, `showcase.tsx`, `button.component.tsx`, `inputs.tsx`, `devDependencies`, `Button`, `index.ts`, `package.json`, `component-doc-view.tsx`, `guide-pages.tsx`, `data-display.tsx`, `stories.tsx`, `floating-ui-adapter.tsx`, `theme-provider.tsx`, `documentation-search-index.ts`, `motion-provider.tsx`, `dropdown-menu.component.tsx`, `pagination.component.tsx`, `outline.ts`, `documentation-model.ts`, `text-area.component.tsx`, `author`?**
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
 - **Should `validate-implementation-records.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.10317460317460317 - nodes in this community are weakly interconnected._
 - **Should `compilerOptions` be split into smaller, more focused modules?**

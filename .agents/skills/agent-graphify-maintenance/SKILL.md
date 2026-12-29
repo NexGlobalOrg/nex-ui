@@ -10,6 +10,14 @@ description: Keep Nex UI AGENTS.md guidance, skill activation, and Graphify arch
 Use when architecture, quality policy, directory ownership, skills, or code
 relationships change.
 
+## Scope and ownership
+
+Owns AGENTS.md instruction files, the canonical `.agents/skills` catalog, activation matrix, agent capability registry, and Graphify artifact freshness. Does not own product behavior or dependency policy.
+
+## Prerequisites
+
+Read `.agents/AGENTS.md`, `docs/engineering/agent-governance.md`, `docs/engineering/repository-hygiene.md`, and `agents.config.json`; inspect existing skills and agents before editing.
+
 ## Implementation
 
 1. Read root `AGENTS.md`, all applicable local instructions,
@@ -37,11 +45,25 @@ relationships change.
    README, maintained Markdown, and screenshots follow
    [documentation standards](../../../docs/engineering/documentation-standards.md).
 
+## Prohibited patterns
+
+Do not create duplicate skill trees, stale activation links, obsolete vendor paths, unregistered agent profiles, or stale/misplaced Graphify output; do not exceed the 200-line skill limit.
+
+## Related skills
+
+`implementation-traceability`, `project-compliance-audit`, `quality-gate-integrity`.
+
 ## Validation
 
 Run `pnpm test:docs`, `pnpm docs:check`, format validation, and affected architecture checks.
 When Graphify is configured, verify graph freshness and inspect the changed
 artifacts.
+
+Run `pnpm test:docs`, `pnpm docs:check`, `pnpm format:check`, `pnpm lint:governance`, and `pnpm graphify:check`.
+
+Validation scripts: `scripts/governance/validate-repository-governance.mjs`, `scripts/governance/validate-script-organization.mjs`.
+Configuration files: `package.json`, `opencode.jsonc`, `agents.config.json`.
+Regression tests: `scripts/governance/validate-repository-governance.test.mjs`, `scripts/governance/validate-script-organization.test.mjs`.
 
 ## Remediation
 
@@ -53,3 +75,7 @@ was updated when the tool/artifacts are unavailable.
 
 All relevant instructions and activation links are accurate, bounded, and
 validated; Graphify status is evidenced or explicitly reported as unavailable.
+
+## Evidence
+
+Record catalog/activation diff summary, validator output, agent registry checks, Graphify freshness result or verified unavailability, and link/documentation validation output.

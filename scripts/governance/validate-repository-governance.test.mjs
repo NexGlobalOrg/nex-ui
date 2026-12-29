@@ -154,6 +154,47 @@ async function expectFinding(text) {
   expect(findings.join("\n")).toContain(text);
 }
 
+const lifecycleActivationFixture = [
+  "## Lifecycle activation",
+  "Initial analysis",
+  "Architecture discovery",
+  "Implementation planning",
+  "Independent plan review",
+  "Branch preparation",
+  "Implementation",
+  "Unit testing",
+  "Independent implementation review",
+  "Documentation",
+  "Security review",
+  "Canonical quality validation",
+  "Commit preparation",
+  "Pull request creation",
+  "Independent PR review",
+  "CI validation",
+  "Post-merge verification",
+  "./sample/SKILL.md",
+].join("\n");
+const validSkillFixture = [
+  "---",
+  "name: sample",
+  "description: Sample skill.",
+  "---",
+  "## Activation",
+  "## Scope and ownership",
+  "## Prerequisites",
+  "## Implementation",
+  "## Prohibited patterns",
+  "## Related skills",
+  "## Validation",
+  "Run `pnpm quality`.",
+  "Validation scripts: `scripts/sample.mjs`.",
+  "Configuration files: `package.json`.",
+  "Regression tests: `tests/sample.test.mjs`.",
+  "## Remediation",
+  "## Definition of done",
+  "## Evidence",
+].join("\n");
+
 beforeEach(() => {
   filesystem.files.clear();
   filesystem.directories.clear();
@@ -211,15 +252,18 @@ beforeEach(() => {
       "/graphify-out/.graphify_labels.pending.json",
     ].join("\n"),
   );
+  write(
+    "docs/engineering/skill-validation-traceability.md",
+    "| Requirement | Owning skill | Enforcement | Positive and negative tests |\n## Automated vs semantic validation\n",
+  );
+  write("scripts/sample.mjs", "export {};\n");
+  write("tests/sample.test.mjs", "export {};\n");
   write(".agents/AGENTS.md", "Native agent and skill ownership.\n");
   write("src/AGENTS.md", "Source instructions.\n");
   write("src/components/actions/Button.tsx", "export {};\n");
-  write(
-    ".agents/skills/sample/SKILL.md",
-    "---\nname: sample\ndescription: Sample skill.\n---\n## Activation\n## Implementation\n## Validation\n## Remediation\n## Definition of done\n",
-  );
+  write(".agents/skills/sample/SKILL.md", validSkillFixture);
   write(".agents/skills/README.md", "./sample/SKILL.md");
-  write(".agents/skills/SKILL_ACTIVATION.md", "./sample/SKILL.md");
+  write(".agents/skills/SKILL_ACTIVATION.md", lifecycleActivationFixture);
   write(
     ".agents/agents/governance-agent.agent.md",
     [
@@ -504,10 +548,7 @@ describe("instruction governance", () => {
 
   it("rejects duplicate skill identifiers and conflicting canonical skill roots", async () => {
     write(".opencode/skills/sample/SKILL.md", "duplicate");
-    write(
-      ".agents/skills/other/SKILL.md",
-      "---\nname: sample\ndescription: Duplicate.\n---\n## Activation\n## Implementation\n## Validation\n## Remediation\n## Definition of done\n",
-    );
+    write(".agents/skills/other/SKILL.md", validSkillFixture);
     const findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
       ".opencode/skills/sample/SKILL.md: skills must be under .agents/skills.",
@@ -523,6 +564,76 @@ describe("instruction governance", () => {
 
     await expectFinding(
       "other/sample/SKILL.md: skills must be under .agents/skills.",
+    );
+  });
+
+  it("rejects skills with missing required sections, obsolete guidance, or invalid commands", async () => {
+    write(
+      ".agents/skills/sample/SKILL.md",
+      validSkillFixture
+        .replace("## Evidence", "## Other")
+        .replace(
+          "Run `pnpm quality`.",
+          "Run `pnpm missing-gate`. See .github/skills and FlowGraph.",
+        ),
+    );
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain("is missing ## Evidence.");
+    expect(findings).toContain(
+      'references unknown validation command "pnpm missing-gate".',
+    );
+    expect(findings).toContain("references an obsolete skill path");
+    expect(findings).toContain(
+      "must not reference obsolete FlowGraph guidance.",
+    );
+  });
+
+  it("rejects missing or invalid skill reference declarations", async () => {
+    write(
+      ".agents/skills/sample/SKILL.md",
+      validSkillFixture
+        .replace(
+          "Validation scripts: `scripts/sample.mjs`.",
+          "Validation scripts: `scripts/missing.mjs`.",
+        )
+        .replace("Configuration files: `package.json`.", ""),
+    );
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      ".agents/skills/sample/SKILL.md references missing validation scripts path scripts/missing.mjs.",
+    );
+    expect(findings).toContain(
+      ".agents/skills/sample/SKILL.md is missing Configuration files declarations.",
+    );
+  });
+
+  it("rejects missing lifecycle activation phases and traceability markers", async () => {
+    write(
+      ".agents/skills/SKILL_ACTIVATION.md",
+      lifecycleActivationFixture.replace("Post-merge verification", "Done"),
+    );
+    write(
+      "docs/engineering/skill-validation-traceability.md",
+      "Documentation only.\n",
+    );
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      'missing lifecycle phase "Post-merge verification"',
+    );
+    expect(findings).toContain(
+      'docs/engineering/skill-validation-traceability.md is missing "Owning skill"',
+    );
+    expect(findings).toContain(
+      'docs/engineering/skill-validation-traceability.md is missing "Automated vs semantic validation"',
+    );
+  });
+
+  it("rejects missing traceability documentation", async () => {
+    filesystem.files.delete(
+      join(root, "docs/engineering/skill-validation-traceability.md"),
+    );
+    expect(await inspectGovernance(root)).toContain(
+      "Missing required documentation: docs/engineering/skill-validation-traceability.md.",
     );
   });
 
