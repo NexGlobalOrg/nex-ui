@@ -18,7 +18,7 @@ readiness, or NexSignVault dependency/vendor decisions.
    [package build](../../../docs/distribution/package-build.md),
    [local development](../../../docs/distribution/local-development.md),
    [implementation traceability](../../../docs/engineering/implementation-traceability.md),
-   and `.github/skills/implementation-traceability/SKILL.md`.
+   and `.agents/skills/implementation-traceability/SKILL.md`.
 2. Treat GitHub Packages (`https://npm.pkg.github.com`) as the only official
    registry. Keep `publishConfig.registry`, public access, scoped resolution, and
    repository metadata accurate; do not add npmjs or competing registry

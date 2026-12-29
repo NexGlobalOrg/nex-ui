@@ -25,7 +25,7 @@
   shrinkable. Selection triggers retain a trailing chevron and use the shared
   anchor-width overlay behavior; avoid product-specific sizing overrides.
 - Every implemented public component needs gallery examples and observable
-  behavior tests. See `.github/skills/component-development/SKILL.md`.
+  behavior tests. See `.agents/skills/component-development/SKILL.md`.
 - Design minimal typed, composable APIs; support controlled/uncontrolled state
   when applicable, responsive layouts, localized caller content, empty and
   error states, and light/dark themes. Test interactions with isolated unit

@@ -92,7 +92,7 @@ instead of skipping commits.
   Commitlint, record, changelog, or quality requirements.
 - Do not change component source, public APIs, release metadata, or package
   versions.
-- Do not include IMP-003 (vendor-neutral `.agents/` agent-asset migration)
+- Do not include IMP-004 (vendor-neutral `.agents/` agent-asset migration)
   changes in this delivery; those interrupted changes are preserved separately
   for a future independent delivery, and this plan targets the baseline
   `.github/skills/` layout.
@@ -648,10 +648,10 @@ Branch protections stay intact.
 ## 34. Known Limitations
 
 No historical commits are rewritten or ignored; full-history fallback may
-validate more commits after a rewrite, which is intentional. The IMP-003
+validate more commits after a rewrite, which is intentional. The IMP-004
 vendor-neutral agent-asset migration is preserved outside this branch for a
 future independent delivery; this IMP-002 change targets the baseline
-`.github/skills/` layout and must not absorb IMP-003 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
+`.github/skills/` layout and must not absorb IMP-004 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
 
 ## 35. Implementation Deviations
 
@@ -668,10 +668,10 @@ targets, and added required delivery evidence fields.
 2026-12-28: Recovered IMP-002 working tree after interrupted implementation:
 verified a recovery snapshot outside the repository, classified every changed
 file and mixed diff hunk, isolated IMP-002 only on this branch, and preserved
-IMP-003 vendor-neutral agent-asset changes separately for a future delivery.
+IMP-004 vendor-neutral agent-asset changes separately for a future delivery.
 Revised delivery wording for owner-controlled manual merge
 and separate post-merge verification; plan path references target the baseline
-`.github/skills/` layout and exclude IMP-003.
+`.github/skills/` layout and exclude IMP-004.
 2026-12-28: Revised plan after independent review: noted that section 9 baseline
 analysis predates the recovered worktree (the recovered validator and tests
 already exist and focused tests currently fail), and required replacing the
@@ -722,7 +722,7 @@ required CI checks, owner manual merge, and post-merge verification actions.
 [Implementation traceability](../engineering/implementation-traceability.md),
 [quality gates](../engineering/quality-gates.md),
 [implementation workflow](../engineering/implementation-workflow.md),
-[implementation-traceability skill](../../.github/skills/implementation-traceability/SKILL.md),
+[implementation-traceability skill](../../.agents/skills/implementation-traceability/SKILL.md),
 NexSignVault cross-repository record `nexsignvault/frontend:IMP-002`.
 
 ## 38. Final Outcome

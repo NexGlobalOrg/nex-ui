@@ -32,7 +32,7 @@
 ## Design and visual quality
 
 - Before any visible UI/style change, read and apply
-  [accessibility and visual quality](./.github/skills/accessibility-visual-quality/SKILL.md),
+  [accessibility and visual quality](./.agents/skills/accessibility-visual-quality/SKILL.md),
   the [visual identity](./docs/design/visual-identity.md), the measurable
   visual standards, AI-generated UI anti-patterns, and measurable acceptance
   criteria in [composition patterns](./docs/design/composition-patterns.md),
@@ -122,10 +122,10 @@
   follow [instruction governance](./docs/engineering/agent-governance.md)
   before adding a boundary.
 - Keep `AGENTS.md` and `SKILL.md` files at or below 200 physical lines. Activate
-  applicable workflows from [the skill catalog](./.github/skills/README.md) and
-  [activation matrix](./.github/skills/SKILL_ACTIVATION.md); update both when
+  applicable workflows from [the skill catalog](./.agents/skills/README.md) and
+  [activation matrix](./.agents/skills/SKILL_ACTIVATION.md); update both when
   the skill system changes.
-- Root `.github/agents/` and `.github/skills/` are canonical; root `opencode.jsonc` exposes only repository-specific skills (and optional project-specific MCP integrations); shared orchestration settings belong in global/workspace OpenCode configuration. Reject nested `.github`, obsolete `skills/`, `frontend/`, `.opencode/skills`, and product-local `.flowgraph/` directories.
+- Root `.agents/agents/` and `.agents/skills/` are canonical; root `opencode.jsonc` exposes only repository-specific skills (and optional project-specific MCP integrations); shared orchestration settings belong in global/workspace OpenCode configuration. Reject nested `.github`, obsolete `skills/`, `frontend/`, `.opencode/skills`, and product-local `.flowgraph/` directories.
 - Maintain architecture, component inventory, dependency registry, tests, and
   Graphify; root `graphify-out/` is canonical (`pnpm graphify` from root; never
   create nested graph outputs). Follow
@@ -138,7 +138,7 @@
   the same accepted baseline, and `pnpm check:release` runs inside `pnpm lint`
   and the pre-commit hook so a version can never move below that baseline. For package artifacts, GitHub Packages,
   authentication, or consumer compatibility, follow
-  [package release governance](./.github/skills/package-release-validation/SKILL.md)
+  [package release governance](./.agents/skills/package-release-validation/SKILL.md)
   and its canonical distribution contracts. Release pull requests use the
   built-in short-lived `GITHUB_TOKEN`, which requires the organization and
   repository Actions workflow permission `can_approve_pull_request_reviews`
@@ -154,7 +154,7 @@
   redundant standalone source validators.
 - The unit-test-only policy and canonical quality gates are owned by
   [quality gates](./docs/engineering/quality-gates.md) and
-  [quality-gate integrity](./.github/skills/quality-gate-integrity/SKILL.md).
+  [quality-gate integrity](./.agents/skills/quality-gate-integrity/SKILL.md).
 
 ### Agent execution obligations
 

@@ -144,6 +144,21 @@ describe("affected module detection", () => {
     expect(getRequestedMode(["unsupported"])).toBeNull();
   });
 
+  it("ignores inherited Git hook environment when resolving fixture baselines", () => {
+    const root = createRepository();
+    const previousGitDir = process.env.GIT_DIR;
+    process.env.GIT_DIR = join(process.cwd(), ".git");
+    try {
+      expect(resolveBaseline(root)).toBe("main");
+    } finally {
+      if (previousGitDir === undefined) {
+        delete process.env.GIT_DIR;
+      } else {
+        process.env.GIT_DIR = previousGitDir;
+      }
+    }
+  });
+
   it("expands transitive dependents and computes affected targets", () => {
     const graph = parseDependencyCruiserGraph(
       graphOutput([
