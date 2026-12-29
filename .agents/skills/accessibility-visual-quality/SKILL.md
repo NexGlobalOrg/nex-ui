@@ -147,6 +147,10 @@ interface when browser inspection is available:
 - [ ] When browser inspection capabilities are available, before-and-after
       screenshots were captured and recorded, and rendered components were
       compared against approved Nex UI Storybook examples.
+- [ ] Proactive internal padding/spacing review completed: every content-bearing
+      component keeps token-based padding, boundary and action separation, and
+      graceful long-text truncation/wrapping across sizes, states, themes and
+      viewports; shared-default defects were fixed at their source.
 - [ ] Documentation changes receive manual visual review for subjective quality:
       reading hierarchy, whitespace balance, minimalist professional composition,
       prose/code/preview/control separation, navigation/outline clarity, and
@@ -168,18 +172,15 @@ Do not add positive ARIA roles over incorrect semantics, hide focus, remove redu
 
 ## Validation
 
-Run focused component unit tests and the applicable lint, theme, type, and
-governance checks. For README or repository documentation changes, run
-`pnpm test:docs`, `pnpm format:check`, and `pnpm docs:check`. The mandatory
-rendered visual quality gate must be completed
-before declaring UI work complete; passing lint, TypeScript, build, or unit
-tests alone is not visual acceptance. When browser inspection is available,
-capture before-and-after screenshots, inspect the gallery/Storybook showcase at
-representative narrow and wide container widths, and compare rendered
-components against approved Nex UI Storybook examples. Do not add or invoke
-automated browser/E2E suites. If visual inspection cannot be performed,
-explicitly report the implementation as visually unverified and state clearly
-which visual, viewport, or assistive-technology claims unit tests cannot verify.
+Run applicable lint, theme, type, and governance checks plus focused unit tests.
+For README or repository documentation changes, run `pnpm test:docs`,
+`pnpm format:check`, and `pnpm docs:check`. Complete the rendered visual
+quality gate above; when browser inspection is available, capture
+before-and-after screenshots and compare rendered components against approved
+Nex UI Storybook examples. Do not add or invoke automated browser/E2E suites.
+If visual inspection cannot be performed, report the implementation as visually
+unverified and state which visual, viewport, or assistive-technology claims
+remain unverified.
 
 ## Remediation
 

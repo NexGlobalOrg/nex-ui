@@ -161,7 +161,7 @@ Historical FlowGraph references in other active PRs and baseline records are own
 
 ## 35. Implementation Deviations
 
-Validator additionally rejects obsolete legacy skill paths and retired FlowGraph guidance in skills, validates pnpm scripts referenced by skills against `package.json`, and requires 16 lifecycle phases plus traceability matrix markers. Skill content moved explanatory detail to existing canonical docs and kept every skill below 200 lines; the accessibility skill condensed duplicated prose to meet the limit.
+Validator additionally rejects obsolete legacy skill paths and retired FlowGraph guidance in skills, validates pnpm scripts referenced by skills against `package.json`, and requires 16 lifecycle phases plus traceability matrix markers. Skill content moved explanatory detail to existing canonical docs and kept every skill below 200 lines; the accessibility skill preserved the full proactive padding review checklist item while condensing duplicated validation prose to meet the limit; traceability script references use exact repository paths and a no-op test replacement was removed.
 
 ## 36. Implementation Progress
 

@@ -542,10 +542,7 @@ describe("instruction governance", () => {
 
   it("rejects duplicate skill identifiers and conflicting canonical skill roots", async () => {
     write(".opencode/skills/sample/SKILL.md", "duplicate");
-    write(
-      ".agents/skills/other/SKILL.md",
-      validSkillFixture.replace("name: sample", "name: sample"),
-    );
+    write(".agents/skills/other/SKILL.md", validSkillFixture);
     const findings = (await inspectGovernance(root)).join("\n");
     expect(findings).toContain(
       ".opencode/skills/sample/SKILL.md: skills must be under .agents/skills.",
