@@ -6,11 +6,12 @@ area: "governance"
 type: "governance"
 status: AWAITING_DELIVERY
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 completed: null
 related_implementations: []
 related_issues: []
-related_pull_requests: []
+related_pull_requests:
+  - "https://github.com/NexGlobalOrg/nex-ui/pull/39"
 related_decisions: []
 depends_on: []
 remediation_of: [IMP-001, IMP-003]
@@ -155,7 +156,7 @@ Risk of brittle marker checks or stale docs; mitigated by positive/negative test
 
 ## 34. Known Limitations
 
-NexLightChain has no remote; PR/CI delivery remains blocked until authorized. Organization is non-Git staging.
+The pull request remains open for independent review, required CI on the final reviewed HEAD/base, and owner-controlled manual merge; organization/workspace configuration changes remain outside this repository PR.
 
 ## 35. Implementation Deviations
 
@@ -163,7 +164,7 @@ Record any deviation from this plan from observed work.
 
 ## 36. Implementation Progress
 
-2026-12-29: Record updated after independent plan review approval, implementation edits, focused positive/negative validator tests, Graphify refresh and full canonical quality validation on the dedicated branch `chore/remove-flowgraph-integration`; status advanced to `AWAITING_DELIVERY` with pending required CI for the current head and manual owner merge evidence; delivery branch is pushed as PR https://github.com/NexGlobalOrg/nex-ui/pull/39 and includes hook-environment fixture isolation in the same atomic commit. Delivery-hook compatibility: affected-validation fixture helpers scrub inherited `GIT_*` variables so pre-commit tests in linked worktrees cannot mutate parent Git metadata; focused test and format checks were rerun after this fix.
+2026-12-29: Record updated after independent plan review approval, implementation edits, focused positive/negative validator tests, Graphify refresh and full canonical quality validation on the dedicated branch `chore/remove-flowgraph-integration`; status advanced to `AWAITING_DELIVERY`; delivery branch `chore/remove-flowgraph-integration` is pushed as PR https://github.com/NexGlobalOrg/nex-ui/pull/39 and includes hook-environment fixture isolation in the same atomic commit. Delivery-hook compatibility: affected-validation fixture helpers scrub inherited `GIT_*` variables so pre-commit tests in linked worktrees cannot mutate parent Git metadata; focused test and format checks were rerun after this fix.
 
 ## 37. Related Resources
 
@@ -171,7 +172,14 @@ Organization IMP-006 standard, Organization implementation-lifecycle documentati
 
 ## 38. Final Outcome
 
-AWAITING_DELIVERY: implementation, independent review and local validation are complete on the dedicated branch; pending delivery actions are atomic commits through real Husky hooks, branch push, PR creation with accurate evidence, independent PR review of reviewed HEAD/base and required CI, and manual owner merge. No automatic merge is permitted.
+AWAITING_DELIVERY: implementation, local validation, documentation, template,
+skill, and validator updates are committed on `chore/remove-flowgraph-integration`
+(`cb953bd`) and PR https://github.com/NexGlobalOrg/nex-ui/pull/39 is open. Independent review and required CI for the
+final reviewed HEAD/base, owner-controlled manual merge, and separate
+post-merge verification remain pending. The record remains `AWAITING_DELIVERY`
+until observed merge and post-merge evidence exist.
+
+2026-12-29: Review correction synced PR https://github.com/NexGlobalOrg/nex-ui/pull/39 and commit delivery evidence, corrected copied repository limitation text, updated the workflow checklist to the 18-step standard, and removed stale pending-commit wording; implementation behavior is unchanged.
 
 ## 39. Validation Plan
 
@@ -180,14 +188,20 @@ Run focused governance validator positive/negative tests, `pnpm implementation:v
 ## 40. Mandatory Implementation Workflow
 
 - [x] 1. Read applicable AGENTS.md files and skills.
-- [x] 2. Create and validate this numbered plan and its CHANGELOG entry before edits.
-- [x] 3. Implement the changes.
-- [x] 4. Add or update relevant unit tests.
-- [x] 5. Execute applicable skills.
-- [x] 6. Execute relevant standard and custom lint validations.
-- [x] 7. Execute affected unit tests.
-- [x] 8. Execute applicable type checking.
-- [x] 9. Execute applicable build and architecture validations.
-- [x] 10. Correct all introduced or affected violations.
-- [x] 11. Record actual validation results.
-- [ ] 12. Create atomic Conventional Commits.
+- [x] 2. Validate the problem, requirements, scope, impact, dependencies and acceptance criteria.
+- [x] 3. Create a dedicated branch from the appropriate updated base; never work on main.
+- [x] 4. Create and validate this numbered plan and its CHANGELOG entry before edits.
+- [x] 5. Obtain independent plan review before implementation.
+- [x] 6. Begin implementation only after successful plan review.
+- [x] 7. Implement with appropriate specialists, preventing concurrent writes and preserving unrelated changes.
+- [x] 8. Run independent implementation reviews and applicable skills.
+- [x] 9. Run full canonical lint, formatting, typecheck, tests, coverage, architecture, security checks, builds and quality gates.
+- [x] 10. Correct all findings and rerun affected validations.
+- [x] 11. Record actual validation evidence in this plan and CHANGELOG.md.
+- [x] 12. Create atomic Conventional Commits with descriptive scopes, meaningful bodies and Implementation trailers.
+- [x] 13. Execute real Husky hooks; never use --no-verify or validation bypasses.
+- [x] 14. Push the dedicated branch and create a pull request with accurate scope, motivation, changes and validation evidence.
+- [ ] 15. Obtain independent PR review of actual diff, traceability, architecture, security, documentation, stale data, reviewed HEAD/base and required CI checks.
+- [ ] 16. Correct PR findings and rerun required validations.
+- [ ] 17. Leave the pull request open for manual owner merge; never automatically merge.
+- [ ] 18. After owner merge, verify actual main CI, synchronize safely and finalize delivery evidence.
