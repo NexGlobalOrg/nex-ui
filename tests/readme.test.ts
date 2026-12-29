@@ -1001,7 +1001,6 @@ function validateReadme(content: string): string[] {
 
   const requiredContent = [
     packageJson.name,
-    packageJson.version,
     "@nexglobalorg/nex-ui/styles.css",
     "NexSignVault",
     "read:packages",
@@ -1023,8 +1022,25 @@ function validateReadme(content: string): string[] {
       findings.push(`README is missing required reference/content: ${marker}.`);
     }
   }
-  if (!/\b0\.1\.0\b/u.test(content)) {
-    findings.push("README must preserve the published install release pin.");
+  for (const installCommand of [
+    "pnpm add @nexglobalorg/nex-ui@X.Y.Z",
+    "npm install @nexglobalorg/nex-ui@X.Y.Z",
+  ]) {
+    if (!content.includes(installCommand)) {
+      findings.push(
+        `README must document the install command with the X.Y.Z release placeholder: ${installCommand}.`,
+      );
+    }
+  }
+  for (const match of content.matchAll(
+    /(?:pnpm add|npm install) @nexglobalorg\/nex-ui@([^\s`]+)/gu,
+  )) {
+    const version = match[1] ?? "";
+    if (version !== "X.Y.Z") {
+      findings.push(
+        `README install commands must use the X.Y.Z release placeholder instead of a hardcoded version: ${version}.`,
+      );
+    }
   }
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(content)) {
     findings.push("README must not contain decorative emoji.");
@@ -1065,6 +1081,24 @@ function validateReadme(content: string): string[] {
 describe("README", () => {
   it("passes all structure, link, asset, badge, command, and package checks", () => {
     expect(validateReadme(readme)).toEqual([]);
+  });
+
+  it("requires lifecycle-compatible install placeholders instead of hardcoded versions", () => {
+    expect(
+      validateReadme(readme.replaceAll("X.Y.Z", "0.1.0")).join("\n"),
+    ).toContain(
+      "README install commands must use the X.Y.Z release placeholder instead of a hardcoded version: 0.1.0.",
+    );
+    expect(
+      validateReadme(
+        readme.replace(
+          "pnpm add @nexglobalorg/nex-ui@X.Y.Z",
+          "pnpm add @nexglobalorg/nex-ui",
+        ),
+      ).join("\n"),
+    ).toContain(
+      "README must document the install command with the X.Y.Z release placeholder: pnpm add @nexglobalorg/nex-ui@X.Y.Z.",
+    );
   });
 
   it("rejects broken links, anchors, and local assets", () => {

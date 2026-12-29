@@ -5,6 +5,7 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
+import semver from "semver";
 import { parse as parseYaml } from "yaml";
 
 const rootDirectory = process.cwd();
@@ -685,6 +686,11 @@ export function validateAutomatedReleaseCommit({
   const version = getAutomatedReleaseVersion(message);
   if (version === null) return [];
   const findings = [];
+  if (semver.valid(version) !== version) {
+    findings.push(
+      `Automated release commit requires an exact SemVer version: ${version}.`,
+    );
+  }
   if (packageVersion !== version) {
     findings.push(
       `Automated release commit requires package.json version ${version}.`,

@@ -29,13 +29,15 @@ these contracts.
 
 Release Please derives versions and release notes from Conventional Commits
 using `release-please-config.json` and `.release-please-manifest.json`. The
-accepted baseline is `0.13.0`, the version declared by `package.json`. The new
-owner-authorized engineering history has no `bootstrap-sha`: no Git tag, no
-GitHub Release, and no `@nexglobalorg/nex-ui` or legacy
-`@gabrielalmeidaflores/nex-ui` version is published to GitHub Packages. The
-baseline therefore comes from the declared package version rather than a
-published artefact. If a `bootstrap-sha` is added later, it must be a full
-40-character commit hash from the current history.
+minimum accepted baseline is `acceptedReleaseBaseline` in
+`scripts/release/validate-release-metadata.mjs` (currently `0.13.0`); the
+current package version is declared by `package.json` and repeated in
+`.release-please-manifest.json`, and both must be valid exact SemVer values
+that agree and are at or above that floor. The release configuration has no
+`bootstrap-sha`; Git tags, GitHub Releases, and GitHub Packages publications
+are created only by the ordered release workflow after the release pull request
+is merged. If a `bootstrap-sha` is added later, it must be a full 40-character
+commit hash from the current history.
 
 `package.json` and `.release-please-manifest.json` must always declare the same
 version; `pnpm check:release` enforces that along with valid SemVer strings, the

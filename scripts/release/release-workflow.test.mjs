@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { Errors } from "release-please";
+import semver from "semver";
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 
@@ -15,7 +16,10 @@ import {
   resolveReleaseBaseline,
   verifyReleaseVersion,
 } from "./orchestrate-release.mjs";
-import { acceptedReleaseBaseline } from "./validate-release-metadata.mjs";
+import {
+  acceptedReleaseBaseline,
+  validateReleaseMetadata,
+} from "./validate-release-metadata.mjs";
 
 /**
  * Reads and parses a repository JSON file.
@@ -257,13 +261,19 @@ describe("release workflow pipeline", () => {
 });
 
 describe("release configuration and policy", () => {
-  it("keeps the verified 0.13.0 baseline and explicit Conventional Commit policy", async () => {
+  it("keeps canonical package and manifest versions aligned with release policy", async () => {
     const manifest = await readJson(".release-please-manifest.json");
     const config = await readJson("release-please-config.json");
     const packageJson = await readJson("package.json");
+    const changelog = await readFile("CHANGELOG.md", "utf8");
     const root = config.packages["."];
 
-    expect(manifest).toEqual({ ".": "0.13.0" });
+    expect(semver.valid(packageJson.version)).toBe(packageJson.version);
+    expect(manifest).toEqual({ ".": packageJson.version });
+    expect(semver.gte(packageJson.version, acceptedReleaseBaseline)).toBe(true);
+    expect(
+      validateReleaseMetadata({ packageJson, manifest, config, changelog }),
+    ).toEqual([]);
     expect(config["bootstrap-sha"]).toBeUndefined();
     expect(config["always-update"]).toBe(true);
     expect(root).toMatchObject({
