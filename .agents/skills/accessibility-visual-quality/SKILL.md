@@ -13,6 +13,14 @@ modules, showcase examples, or layout/copy that affects what users see. Read
 and apply steps 1–3 and record the chosen composition before editing; do not
 begin UI implementation while treating this skill as optional.
 
+## Scope and ownership
+
+Owns accessibility semantics, responsive composition, theme-aware visual behavior, and the rendered visual review for visible UI changes. Does not own product state, API contracts, or package release policy.
+
+## Prerequisites
+
+Read `../../../docs/design/README.md`, `COMPOSITION_PATTERNS.md`, `VISUAL_IDENTITY.md`, `DESIGN_TOKENS.md`, `DOCUMENTATION_DESIGN.md`, `RESPONSIVE_COMPONENTS.md`, and `ASYNC_FEEDBACK.md`; inspect existing public components and the showcase composition guide.
+
 ## Implementation
 
 1. Read [design governance](../../../docs/design/README.md), the
@@ -136,10 +144,6 @@ interface when browser inspection is available:
       hierarchy, color usage, responsiveness, interactive states, loading
       states, and light and dark themes, including long content, wide/narrow
       containers, and accessibility semantics.
-- [ ] Proactive internal padding/spacing review completed: every content-bearing
-      component keeps token-based padding, boundary and action separation, and
-      graceful long-text truncation/wrapping across sizes, states, themes and
-      viewports; shared-default defects were fixed at their source.
 - [ ] When browser inspection capabilities are available, before-and-after
       screenshots were captured and recorded, and rendered components were
       compared against approved Nex UI Storybook examples.
@@ -153,6 +157,14 @@ interface when browser inspection is available:
       is unavailable, explicitly report the implementation as visually
       unverified using `Visual gate: NOT VERIFIED — browser inspection
 unavailable` and list the uninspected states; never claim PASS.
+
+## Prohibited patterns
+
+Do not add positive ARIA roles over incorrect semantics, hide focus, remove reduced-motion handling, use raw spacing/radius/colors, add decorative shadows or gradients to neutral surfaces, fabricate loading progress, invoke browser automation, or claim visual verification without recorded inspection evidence.
+
+## Related skills
+
+`component-development`, `design-system`, `motion-system`, `component-testing`, `source-code-documentation`.
 
 ## Validation
 
@@ -177,19 +189,8 @@ disable an axe rule, or weaken contrast and responsive constraints.
 
 ## Definition of done
 
-Unit evidence covers the observable interaction contract. The composition was
-visually self-reviewed against the measurable visual standards, AI-generated UI
-anti-patterns, and measurable acceptance criteria: token-only spacing/radius,
-border-only neutral surfaces, no decorative shadows/gradients on content,
-compact product heading scale, one primary action, intentional density, clear
-hierarchy, appropriate container, restrained accent color, consistent
-typography/icons, responsive reflow, theme compatibility, skeleton parity,
-stable dimensions, and absence of AI-generated anti-patterns (card walls,
-nested padded containers, over-rounding, redundant labels, badge noise,
-generic empty/loading filler). Passing lint, TypeScript, build, or unit tests
-does not substitute for this review. Record the inspected screen, viewport,
-theme, states, and screenshot or evidence references; when browser inspection is
-available, include before-and-after screenshots and compare rendered components
-against approved Nex UI Storybook examples. When browser inspection is
-unavailable, explicitly report the implementation as visually unverified and
-state that limitation rather than claiming visual verification passed.
+Unit evidence covers the interaction contract and the visual quality gate checklist above is recorded with inspected screen, viewport, theme, states, and evidence or an explicit visual-unverified limitation; lint, TypeScript, build, or unit tests alone are not visual acceptance.
+
+## Evidence
+
+Record inspected screen, viewport widths, themes, states, keyboard/focus behavior, existing component reuse, test output, and visual evidence or the explicit `Visual gate: NOT VERIFIED` limitation.

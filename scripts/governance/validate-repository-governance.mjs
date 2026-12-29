@@ -76,6 +76,7 @@ const requiredDocumentation = [
   "docs/engineering/IMPLEMENTATION_WORKFLOW.md",
   "docs/engineering/REPOSITORY_HYGIENE.md",
   "docs/engineering/SOURCE_CODE_DOCUMENTATION.md",
+  "docs/engineering/SKILL_VALIDATION_TRACEABILITY.md",
   "docs/distribution/PACKAGE_BUILD.md",
   "docs/distribution/LOCAL_DEVELOPMENT.md",
   "docs/distribution/RELEASE_PROCESS.md",
@@ -93,11 +94,45 @@ const requiredWorkflowTemplateMarkers = [
 ];
 const requiredSkillSections = [
   "## Activation",
+  "## Scope and ownership",
+  "## Prerequisites",
   "## Implementation",
+  "## Prohibited patterns",
+  "## Related skills",
   "## Validation",
   "## Remediation",
   "## Definition of done",
+  "## Evidence",
 ];
+const lifecycleActivationPhases = [
+  "Initial analysis",
+  "Architecture discovery",
+  "Implementation planning",
+  "Independent plan review",
+  "Branch preparation",
+  "Implementation",
+  "Unit testing",
+  "Independent implementation review",
+  "Documentation",
+  "Security review",
+  "Canonical quality validation",
+  "Commit preparation",
+  "Pull request creation",
+  "Independent PR review",
+  "CI validation",
+  "Post-merge verification",
+];
+const obsoleteSkillReferencePattern =
+  /\.github\/(?:skills|agents)|\.opencode\/skills/i;
+const pnpmBuiltinCommands = new Set([
+  "add",
+  "dlx",
+  "exec",
+  "install",
+  "run",
+  "update",
+  "why",
+]);
 const packageName = "@nexglobalorg/nex-ui";
 const packageRepository = "https://github.com/NexGlobalOrg/nex-ui.git";
 const packageHomepage = "https://nexglobalorg.github.io/nex-ui/";
@@ -911,6 +946,7 @@ export async function inspectGovernance(rootDirectory) {
 
   const skillNames = new Set();
   const skillNameSources = new Map();
+  const referencedValidationCommands = [];
 
   for (const fileName of skillFiles) {
     const source = await readFile(fileName, "utf8");
@@ -959,6 +995,28 @@ export async function inspectGovernance(rootDirectory) {
       }
     }
 
+    if (obsoleteSkillReferencePattern.test(source)) {
+      findings.push(
+        `${relativeFileName} references an obsolete skill path outside .agents/skills.`,
+      );
+    }
+    if (/flowgraph/i.test(source)) {
+      findings.push(
+        `${relativeFileName} must not reference obsolete FlowGraph guidance.`,
+      );
+    }
+
+    const validationSection =
+      source.match(/^## Validation\s*\n([\s\S]*?)(?=^## |$)/m)?.[1] ?? "";
+    for (const match of validationSection.matchAll(
+      /`pnpm\s+([a-z][a-z0-9:_-]*)/g,
+    )) {
+      const scriptName = match[1];
+      if (!pnpmBuiltinCommands.has(scriptName)) {
+        referencedValidationCommands.push({ relativeFileName, scriptName });
+      }
+    }
+
     const catalogEntry = `./${name}/SKILL.md`;
 
     for (const catalogPath of [
@@ -978,6 +1036,40 @@ export async function inspectGovernance(rootDirectory) {
 
   if (skillNames.size === 0) {
     findings.push("At least one operational skill is required.");
+  }
+
+  const activationMatrix = await readFile(
+    join(rootDirectory, ".agents/skills/SKILL_ACTIVATION.md"),
+    "utf8",
+  ).catch(() => "");
+  if (!activationMatrix.includes("## Lifecycle activation")) {
+    findings.push(
+      ".agents/skills/SKILL_ACTIVATION.md must define lifecycle activation.",
+    );
+  }
+  for (const phase of lifecycleActivationPhases) {
+    if (!activationMatrix.toLowerCase().includes(phase.toLowerCase())) {
+      findings.push(
+        `.agents/skills/SKILL_ACTIVATION.md is missing lifecycle phase "${phase}".`,
+      );
+    }
+  }
+
+  const traceabilityDocument = await readFile(
+    join(rootDirectory, "docs/engineering/SKILL_VALIDATION_TRACEABILITY.md"),
+    "utf8",
+  ).catch(() => "");
+  for (const marker of [
+    "Owning skill",
+    "Enforcement",
+    "Positive and negative tests",
+    "Automated vs semantic validation",
+  ]) {
+    if (!traceabilityDocument.includes(marker)) {
+      findings.push(
+        `docs/engineering/SKILL_VALIDATION_TRACEABILITY.md is missing "${marker}".`,
+      );
+    }
   }
 
   findings.push(
@@ -1003,6 +1095,14 @@ export async function inspectGovernance(rootDirectory) {
 
   const packageJsonPath = join(rootDirectory, "package.json");
   const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8"));
+  const packageScripts = packageJson.scripts ?? {};
+  for (const { relativeFileName, scriptName } of referencedValidationCommands) {
+    if (!Object.hasOwn(packageScripts, scriptName)) {
+      findings.push(
+        `${relativeFileName} references unknown validation command "pnpm ${scriptName}".`,
+      );
+    }
+  }
 
   findings.push(...validatePackageManifest(packageJson));
   const dependencyRegistry = await readFile(

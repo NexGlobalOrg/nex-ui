@@ -10,6 +10,14 @@ description: Maintain Nex UI package boundaries, module ownership, public export
 Use for package layout, module ownership, export maps, import changes, or
 consumer/application boundary questions.
 
+## Scope and ownership
+
+Owns package layering, dependency direction, module isolation, imports, and public package boundaries. Does not own visual styling, test authoring, or release operations.
+
+## Prerequisites
+
+Read `docs/architecture/PACKAGE_ARCHITECTURE.md`, `COMPONENT_ARCHITECTURE.md`, `DEPENDENCY_RULES.md`, `PUBLIC_API.md`, `dependency-cruiser.cjs`, and relevant AGENTS.md files.
+
 ## Implementation
 
 1. Read `AGENTS.md`, `docs/architecture/PACKAGE_ARCHITECTURE.md`,
@@ -29,6 +37,14 @@ consumer/application boundary questions.
 5. Update dependency-cruiser, ESLint, package exports, docs, skills, tests, and
    Graphify together if a boundary changes.
 
+## Prohibited patterns
+
+Do not import product code into Nex UI, bypass package exports, introduce circular dependencies, add consumer-specific escape hatches, use vendor types across boundaries, or ignore dependency-cruiser findings.
+
+## Related skills
+
+`component-development`, `external-library-integration`, `quality-gate-integrity`, `source-code-documentation`.
+
 ## Validation
 
 Run `pnpm lint:architecture`, `pnpm lint`, `pnpm typecheck`, `pnpm design:check`,
@@ -47,3 +63,7 @@ verified conflict and alternatives before expanding the API.
 No product dependency enters Nex UI; imports resolve through documented
 boundaries; architecture tests and consumer verification pass; documentation
 describes the actual graph.
+
+## Evidence
+
+Record boundary/import changes, `pnpm lint:architecture`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, package verification when exports change, and documentation updates.

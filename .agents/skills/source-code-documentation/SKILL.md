@@ -10,6 +10,14 @@ description: Maintain meaningful public API JSDoc/TSDoc and enforce documentatio
 Use when adding/changing a public API, updating documentation, or addressing a
 source-comment violation.
 
+## Scope and ownership
+
+Owns English TSDoc/JSDoc for public declarations, documentation-only source comments, and public API documentation accuracy. Does not own architecture decisions or repository-wide compliance.
+
+## Prerequisites
+
+Read `docs/engineering/SOURCE_CODE_DOCUMENTATION.md`, `DOCUMENTATION_STANDARDS.md`, `eslint.config.mjs`, `scripts/governance/validate-script-organization.mjs`, and affected public declarations.
+
 ## Implementation
 
 1. Read `AGENTS.md` and `docs/engineering/SOURCE_CODE_DOCUMENTATION.md`; inspect
@@ -34,6 +42,14 @@ source-comment violation.
    update them with affected behavior, commands, architecture, or visual
    examples and keep local references/screenshots valid.
 
+## Prohibited patterns
+
+Do not add implementation comments, TODO/FIXME, lint suppressions, inaccurate parameter docs, or scanner exclusions; do not use comments to compensate for unclear code.
+
+## Related skills
+
+`component-development`, `frontend-architecture`, `project-compliance-audit`, `quality-gate-integrity`.
+
 ## Validation
 
 Run focused unit tests, `pnpm lint`, and `pnpm check:source-comments`; run
@@ -50,3 +66,7 @@ suppression, or scanner exclusion.
 
 Public contracts are documented, source comments are documentation-only, and
 ESLint, unit, and non-JavaScript comment checks pass.
+
+## Evidence
+
+Record public declarations changed, `pnpm check:source-comments`, `pnpm lint`, focused unit tests, `pnpm docs:check`, and semantic review of documentation accuracy.

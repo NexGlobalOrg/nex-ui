@@ -11,6 +11,14 @@ Use for package metadata, exports, build or tarball changes, release
 configuration or workflow changes, GitHub Packages authentication, release
 readiness, or NexSignVault dependency/vendor decisions.
 
+## Scope and ownership
+
+Owns immutable package distribution, exports, tarball verification, GitHub Packages authentication and release workflow validation, and consumer pinning. Does not own feature implementation or remote release execution without authorization.
+
+## Prerequisites
+
+Read `docs/distribution/PACKAGE_BUILD.md`, `RELEASE_PROCESS.md`, `LOCAL_DEVELOPMENT.md`, `release-please-config.json`, `.github/workflows/release.yml`, `scripts/package`, and `scripts/release`.
+
 ## Implementation
 
 1. Read the canonical contracts before changing release behavior:
@@ -83,6 +91,14 @@ readiness, or NexSignVault dependency/vendor decisions.
    weakened checks. Release and automated commits must satisfy the narrow
    documented implementation-governance policies and remain reviewable.
 
+## Prohibited patterns
+
+Do not publish without authorization, overwrite versions, delete releases, bypass required checks, commit tokens, reintroduce vendored tarballs, publish mutable artifacts, or claim registry/consumer validation without evidence.
+
+## Related skills
+
+`external-library-integration`, `quality-gate-integrity`, `implementation-traceability`, `project-compliance-audit`.
+
 ## Validation
 
 Run `pnpm implementation:validate`, `pnpm quality`, `pnpm build`,
@@ -119,3 +135,7 @@ implementation-governance gates pass.
 ## Delivery-state evidence
 
 Keep implementation status non-completed until the release PR is merged and registry/consumer/tag/release evidence is observed. Record `AWAITING_DELIVERY` when local validation passed but remote commit, PR, CI, merge, or publication is pending; record a precise blocker and required action when blocked by permissions or external services. Never treat local build or lint success as publication.
+
+## Evidence
+
+Record `pnpm quality`, `pnpm package:verify`, `pnpm verify:consumer`, release workflow/metadata tests, registry/permission checks when needed, and explicit delivery-state limitations.

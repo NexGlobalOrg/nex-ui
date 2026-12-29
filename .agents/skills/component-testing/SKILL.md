@@ -9,6 +9,14 @@ description: Verify Nex UI component contracts, accessible semantics, themes, an
 
 Use for unit tests, interaction behavior, coverage, or accessible semantics.
 
+## Scope and ownership
+
+Owns focused Vitest unit and component tests for observable behavior, accessibility semantics, and contracts. Does not own production implementation or visual acceptance.
+
+## Prerequisites
+
+Read the owning source, existing tests, `vitest.config.ts`, coverage configuration in `package.json`, and applicable component/accessibility skills.
+
 ## Implementation
 
 1. Read the relevant component contract, unit tests, `vitest.config.ts`, and
@@ -30,6 +38,14 @@ Use for unit tests, interaction behavior, coverage, or accessible semantics.
    Test stable slot structure and interaction state, but never treat jsdom
    dimensions as evidence of actual visual layout.
 
+## Prohibited patterns
+
+Do not skip or focus tests, weaken assertions, relax coverage thresholds, add test-only production branches, replace visual review with unit tests, or invoke Playwright/browser/E2E suites.
+
+## Related skills
+
+`component-development`, `accessibility-visual-quality`, `quality-gate-integrity`, `implementation-traceability`.
+
 ## Validation
 
 Run the focused Vitest file and `pnpm test` with coverage. Do not add or run
@@ -46,3 +62,7 @@ or suppressed errors.
 
 The regression is directly covered by unit tests with coverage gates intact.
 Manually unverified browser behavior is reported as a limitation.
+
+## Evidence
+
+Record focused test names and results, `pnpm test:coverage` summary with thresholds intact, regression proof, and any manual visual limitation.

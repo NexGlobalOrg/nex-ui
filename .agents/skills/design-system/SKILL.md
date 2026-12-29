@@ -10,6 +10,14 @@ description: Evolve Nex UI semantic tokens, theme preference behavior, visual id
 Use for tokens, theme resolution, component colors, density, customization,
 initial rendering, or nested theme scopes.
 
+## Scope and ownership
+
+Owns semantic design tokens, light/dark/system theme behavior, branding, and token consumption contracts. Does not own page composition, component API design, or release packaging.
+
+## Prerequisites
+
+Read `docs/design/DESIGN_TOKENS.md`, `THEME_ARCHITECTURE.md`, `THEME_CUSTOMIZATION.md`, `BRAND_IDENTITY.md`, `stylelint.config.mjs`, and `src/tokens` tests.
+
 ## Implementation
 
 1. Read `docs/design/VISUAL_IDENTITY.md`, `docs/design/DESIGN_TOKENS.md`
@@ -38,6 +46,14 @@ initial rendering, or nested theme scopes.
    typography/spacing tokens and accessible light and dark themes with generated
    token validation.
 
+## Prohibited patterns
+
+Do not use literal colors in components, bypass semantic tokens, weaken theme/style validators, break system-theme precedence, or introduce visual styling without accessibility review.
+
+## Related skills
+
+`accessibility-visual-quality`, `component-development`, `component-testing`, `quality-gate-integrity`.
+
 ## Validation
 
 Run `pnpm check:theme`, `pnpm design:check`, `pnpm docs:check`, focused theme
@@ -56,3 +72,7 @@ validator or use a literal color to bypass it.
 Light/dark tokens are complete, references resolve, component colors are
 semantic, The theme contract and consumer customization are documented, unit checks
 cover preference and custom branding, and visual limitations are reported.
+
+## Evidence
+
+Record token/theme changes, theme behavior tests across light/dark/system/custom brand, `pnpm check:theme`, `pnpm lint:styles`, `pnpm design:check`, and `pnpm docs:check` results.

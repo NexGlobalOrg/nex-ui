@@ -9,6 +9,14 @@ description: Design and implement generic, accessible, reusable public React com
 
 Use when creating or changing an exported component or its public properties.
 
+## Scope and ownership
+
+Owns reusable public React component contracts and their route-based showcase documentation. Does not own business workflows, API calls, translation keys, or release publication.
+
+## Prerequisites
+
+Read the component inventory, architecture guides, local AGENTS.md files, `docs/design/DOCUMENTATION_DESIGN.md`, existing components, tests, CSS, and gallery templates.
+
 ## Implementation
 
 1. Read the component inventory, architecture guide, relevant local `AGENTS.md`,
@@ -75,6 +83,14 @@ Use when creating or changing an exported component or its public properties.
 7. Export intentionally from `src/index.ts`; update the inventory, public API
    docs, local instructions, and Graphify where applicable.
 
+## Prohibited patterns
+
+Do not add speculative props, vendor types, redundant defaults, inline styles, raw token values, browser-default controls, duplicated page layouts, or new dependencies without the external-library skill; do not invoke browser tests.
+
+## Related skills
+
+`design-system`, `accessibility-visual-quality`, `component-testing`, `source-code-documentation`, `external-library-integration`, `motion-system`.
+
 ## Validation
 
 Run focused component unit tests, `pnpm lint`, `pnpm typecheck`,
@@ -97,3 +113,7 @@ theme-aware, unit-tested, fully documented in the route-based showcase with the
 shared template/playground, interactive examples and copyable source, generated
 contract validation, exported, and passes applicable non-browser quality checks
 including `design:check` and `docs:check`.
+
+## Evidence
+
+Record component contract changes, focused tests, lint/type/style/theme/design/docs commands, showcase and generated API evidence, and any visual review limitation.

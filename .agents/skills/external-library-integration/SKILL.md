@@ -9,6 +9,14 @@ description: Evaluate, approve, isolate, license-check, and validate external pa
 
 Use before adding, replacing, or materially updating any direct dependency.
 
+## Scope and ownership
+
+Owns evaluation, approval, license review, encapsulation, and validation of runtime or development dependencies. Does not own product behavior or release publication decisions.
+
+## Prerequisites
+
+Read `docs/engineering/DEPENDENCY_REGISTRY.md`, `CODE_QUALITY_POLICY.md`, `docs/architecture/DEPENDENCY_RULES.md`, `docs/distribution/PACKAGE_BUILD.md`, `package.json`, and lockfile state.
+
 ## Implementation
 
 1. Read `docs/architecture/DEPENDENCY_RULES.md` and
@@ -27,11 +35,21 @@ Use before adding, replacing, or materially updating any direct dependency.
    version, purpose, license, exact allowed import path, and replacement
    implications in the dependency registry.
 
+## Prohibited patterns
+
+Do not add unreviewed packages, vendor types in public APIs, duplicate existing capabilities, hide transitive dependencies, commit credentials, weaken dependency-cruiser or audit gates, or introduce vendored tarballs.
+
+## Related skills
+
+`frontend-architecture`, `package-release-validation`, `quality-gate-integrity`, `source-code-documentation`.
+
 ## Validation
 
 Run install with a frozen lockfile, architecture and lint checks, unit tests,
 production build, package verification, bundle inspection, and the isolated
 packed consumer. Do not add or run browser/E2E test suites.
+
+Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm lint:architecture`, `pnpm test`, `pnpm typecheck`, `pnpm build`, `pnpm package:verify`, `pnpm verify:consumer`, and `pnpm quality`.
 
 ## Remediation
 
@@ -46,3 +64,7 @@ alternative without weakening gates.
 The package is justified, license-reviewed, narrowly isolated, documented,
 tested, and absent from disallowed import sites; the lockfile and full quality
 checks pass.
+
+## Evidence
+
+Record package purpose, license and registry evidence, approval location, import isolation diff, lockfile update, `pnpm install --frozen-lockfile`, `pnpm quality`, `pnpm package:verify`, and `pnpm verify:consumer` results.

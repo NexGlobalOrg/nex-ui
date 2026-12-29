@@ -10,6 +10,14 @@ description: Diagnose failures and maintain Nex UI lint, type, style, test, arch
 Use for any quality failure or when changing ESLint, TypeScript, Stylelint,
 custom validators, scripts, hooks, CI, or coverage.
 
+## Scope and ownership
+
+Owns diagnosis and correction of lint, type, style, test, coverage, architecture, documentation, workflow, and governance gate findings without weakening gates. Does not own feature scope or semantic design approval.
+
+## Prerequisites
+
+Read `docs/engineering/QUALITY_GATES.md`, `CODE_QUALITY_POLICY.md`, `REPOSITORY_HYGIENE.md`, `package.json`, ESLint/Stylelint/TypeScript/Vitest/dependency-cruiser/Graphify configuration, hooks, and CI workflows.
+
 ## Implementation
 
 1. Read `AGENTS.md`, the
@@ -32,13 +40,19 @@ custom validators, scripts, hooks, CI, or coverage.
    enable at error severity, document, and add RuleTester and integrity tests.
    Keep the plugin directly loadable by editor ESLint and do not duplicate
    source-level lint with standalone JavaScript or TypeScript validators.
-7. For `.flowgraph` definitions, never parse workflow YAML in repository code.
-   Keep the `pnpm lint` wrapper calling the official FlowGraph CLI from the
-   pinned dependency and add fixture tests for every supported diagnostic.
+7. For repository structure changes, keep `pnpm lint` and `pnpm docs:check` as the canonical entry points and reject product-local workflow directories through existing governance validation.
 8. For implementation records, changelog links, commit messages, hooks, CI
    ranges, or release checks, follow
    [implementation traceability](../implementation-traceability/SKILL.md) and
    distinguish worktree, staged-index, and committed snapshots.
+
+## Prohibited patterns
+
+Do not add suppressions, skip tests, lower coverage or severities, ignore dependencies, drop targets, swallow errors, replace validators with success-shaped fallbacks, or bypass Husky hooks.
+
+## Related skills
+
+`implementation-traceability`, `component-testing`, `frontend-architecture`, `project-compliance-audit`.
 
 ## Validation
 
@@ -72,3 +86,7 @@ configuration or unmapped inputs change.
 ## Lifecycle quality evidence
 
 A successful lint run is not full quality validation, a successful local quality run is not remote delivery, and a generated file is not a completed implementation. Use the repository lifecycle states and require observed lint, unit-test, quality, review, commit, PR, CI, merge, and post-merge evidence appropriate to the claimed state. Do not weaken validator rules that enforce evidence or sequencing.
+
+## Evidence
+
+Record failing command output, root-cause fix, regression test, original command now passing, dependent gates still executing, and canonical `pnpm quality` result.
