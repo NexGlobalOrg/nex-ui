@@ -10,7 +10,8 @@ updated: 2026-12-29
 completed: null
 related_implementations: []
 related_issues: []
-related_pull_requests: []
+related_pull_requests:
+  - "https://github.com/NexGlobalOrg/nex-ui/pull/47"
 related_decisions: []
 depends_on: []
 remediation_of: [IMP-001, IMP-002, IMP-003, IMP-004, IMP-005, IMP-006, IMP-007]
