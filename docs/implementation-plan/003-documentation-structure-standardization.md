@@ -12,6 +12,7 @@ related_implementations: []
 related_issues: []
 related_pull_requests:
   - "https://github.com/NexGlobalOrg/nex-ui/pull/37"
+  - "https://github.com/NexGlobalOrg/nex-ui/pull/43"
 related_decisions: []
 depends_on: []
 remediation_of:
@@ -140,7 +141,7 @@ Extend existing validator tests with positive/negative cases for date-based/time
 
 - Focused governance tests: `pnpm exec vitest run scripts/governance/validate-repository-governance.test.mjs scripts/documentation/validate-design-governance.test.mjs scripts/documentation/validate-documentation-design.test.mjs tests/readme.test.ts` passed (4 files, 70 tests), including positive/negative documentation structure policy cases and implementation-record naming/ownership cases.
 - Focused implementation-record tests: `pnpm exec vitest run scripts/governance/validate-implementation-records.test.mjs` passed (30 tests).
-- Full canonical suite via `pnpm quality`: 77 files passed / 473 tests passed after adding the record ownership tests; README tests passed 11 tests; coverage 94.84% statements, 88.33% branches, 97.89% functions, 94.89% lines.
+- Replacement-head full canonical suite via `pnpm quality`: 77 files passed / 491 tests passed; README tests passed 11 tests; coverage 94.84% statements, 88.33% branches, 97.89% functions, 94.89% lines; package and isolated consumer verified.
 - Repository-link checks passed: `pnpm docs:check`, governance validator, design/documentation design/component documentation validators, README assets and skill discovery.
 
 ## 30. Quality Gate Results
