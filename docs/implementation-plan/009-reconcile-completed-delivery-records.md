@@ -398,6 +398,12 @@ files / 498 tests; coverage 94.84/88.33/97.89/94.89; package 58 files / 80,809
 bytes; isolated consumer verified). This PR registers the plan only; record
 reconciliation has not started.
 
+2026-12-29: PR #48's Quality run failed because its title/body still referenced
+`IMP-008` after that identifier was already used by the release-pipeline fix.
+The PR now registers `IMP-009`; this follow-up corrects the PR body trailer and
+records fresh validation on the synchronized branch. No prior delivery record
+is changed by these plan-registration commits.
+
 ## 37. Related Resources
 
 - [Implementation workflow](../engineering/implementation-workflow.md)
