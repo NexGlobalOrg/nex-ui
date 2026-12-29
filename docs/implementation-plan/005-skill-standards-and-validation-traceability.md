@@ -165,7 +165,7 @@ Validator additionally rejects obsolete legacy skill paths and retired FlowGraph
 
 ## 36. Implementation Progress
 
-2026-12-29: Created plan and changelog entry before edits; standardized all 13 skills, updated catalog and lifecycle activation matrix, added the traceability matrix, extended validator and tests, corrected oversized skill and obsolete path finding, and reran canonical gates. Implementation is locally validated and awaiting commit, branch push, independent PR review, required CI and owner-controlled merge.
+2026-12-29: Created plan and changelog entry before edits; standardized all 13 skills, updated catalog and lifecycle activation matrix, added the traceability matrix, extended validator and tests, corrected oversized skill and obsolete path finding, and reran canonical gates. Atomic commit `0eb9856` is on `chore/skill-standards-traceability`; PR https://github.com/NexGlobalOrg/nex-ui/pull/41 is open against the stacked `.agents` migration branch `chore/repository-skill-agent-ownership` (PR #40). Independent review, required CI and owner-controlled merge remain pending.
 
 ## 37. Related Resources
 
@@ -173,7 +173,7 @@ Validator additionally rejects obsolete legacy skill paths and retired FlowGraph
 
 ## 38. Final Outcome
 
-All skills, lifecycle activation, traceability documentation, validator rules, and positive/negative tests are implemented and locally validated with canonical `pnpm quality` passing. Delivery remains pending commit, push, independent PR review, CI verification, and manual owner merge; the branch is stacked on the open `.agents` migration branch.
+All skills, lifecycle activation, traceability documentation, validator rules, and positive/negative tests are implemented and locally validated with canonical `pnpm quality` passing. Implementation is committed and pushed; PR https://github.com/NexGlobalOrg/nex-ui/pull/41 remains open for independent review, required CI verification, retargeting after PR #40, and manual owner squash merge.
 
 ## 39. Validation Plan
 
