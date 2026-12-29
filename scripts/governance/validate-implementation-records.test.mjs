@@ -458,6 +458,16 @@ describe("automated release commit policy", () => {
         manifestVersion: "0.2.0",
       }),
     ).toEqual([]);
+    for (const version of ["0.13.1", "0.14.0", "1.0.0"]) {
+      expect(
+        validateAutomatedReleaseCommit({
+          message: `chore(release): release ${version}`,
+          changedPaths,
+          packageVersion: version,
+          manifestVersion: version,
+        }),
+      ).toEqual([]);
+    }
   });
 
   it("rejects malformed release commits, mismatched versions, and extra files", () => {
@@ -466,12 +476,30 @@ describe("automated release commit policy", () => {
     ).toBeNull();
     expect(
       validateAutomatedReleaseCommit({
+        message: "chore(release): release 01.2.3",
+        changedPaths: ["package.json", ".release-please-manifest.json"],
+        packageVersion: "01.2.3",
+        manifestVersion: "01.2.3",
+      }).join("\n"),
+    ).toContain("requires an exact SemVer version: 01.2.3");
+    expect(
+      validateAutomatedReleaseCommit({
         message: "chore(release): release 0.2.0",
         changedPaths: ["package.json", "docs/other.md"],
         packageVersion: "0.2.1",
         manifestVersion: "0.1.0",
       }).join("\n"),
     ).toContain("package.json version 0.2.0");
+    expect(
+      validateAutomatedReleaseCommit({
+        message: "chore(release): release 0.2.0",
+        changedPaths: ["package.json"],
+        packageVersion: "0.2.0",
+        manifestVersion: "0.2.0",
+      }).join("\n"),
+    ).toContain(
+      "Automated release commit must update .release-please-manifest.json.",
+    );
     expect(
       validateAutomatedReleaseCommit({
         message: "chore(release): release 0.2.0",

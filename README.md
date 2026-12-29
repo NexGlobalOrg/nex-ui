@@ -162,11 +162,12 @@ runtime package. See [brand identity and logo usage](./docs/design/brand-identit
 
 Nex UI is distributed through GitHub Packages under the
 `@nexglobalorg` scope. GitHub Packages is the exclusive configured npm
-registry; no npmjs.com publication configuration is present. The package
-version in this repository is `0.13.0`, an unpublished local build. Release
-automation uses the verified `0.1.0` Release Please baseline; no registry
-release has been published yet, so the install command below targets `0.1.0`
-once published.
+registry; no npmjs.com publication configuration is present. The canonical
+release version is declared together in `package.json` and
+`.release-please-manifest.json`; Release Please updates both files in a
+release pull request, and published versions are immutable. Replace `X.Y.Z`
+in the install commands below with the exact published release version you
+intend to consume.
 
 GitHub Packages requires authentication for npm and pnpm installs, including
 public packages. Create a classic GitHub personal access token with only the
@@ -182,13 +183,13 @@ Export `GH_PACKAGES_READ_TOKEN` in your shell, then install the package with
 pnpm:
 
 ```sh
-pnpm add @nexglobalorg/nex-ui@0.1.0
+pnpm add @nexglobalorg/nex-ui@X.Y.Z
 ```
 
 Or with npm:
 
 ```sh
-npm install @nexglobalorg/nex-ui@0.1.0
+npm install @nexglobalorg/nex-ui@X.Y.Z
 ```
 
 Cross-repository CI consumers such as `NexSignVault` require a manual package

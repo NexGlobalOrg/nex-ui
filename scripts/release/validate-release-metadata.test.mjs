@@ -51,10 +51,26 @@ function validMetadata(version = acceptedReleaseBaseline) {
 describe("release metadata validation", () => {
   it("accepts consistent package, manifest, configuration, and changelog metadata", () => {
     expect(validateReleaseMetadata(validMetadata())).toEqual([]);
-    expect(validateReleaseMetadata(validMetadata("0.14.0-rc.1"))).toEqual([]);
+    for (const version of ["0.13.1", "0.14.0", "1.0.0", "0.14.0-rc.1"]) {
+      expect(validateReleaseMetadata(validMetadata(version))).toEqual([]);
+    }
   });
 
   it("rejects invalid SemVer and disagreeing baselines", () => {
+    for (const invalidVersion of ["0.13", "01.2.3", "1.2.3.4", "latest"]) {
+      const metadata = validMetadata(invalidVersion);
+      const findings = validateReleaseMetadata({
+        ...metadata,
+        manifest: { ".": invalidVersion },
+      }).join("\n");
+
+      expect(findings).toContain(
+        `package.json version must be an exact SemVer string: ${invalidVersion}.`,
+      );
+      expect(findings).toContain(
+        `Release Please manifest baseline must be an exact SemVer string: ${invalidVersion}.`,
+      );
+    }
     const findings = validateReleaseMetadata({
       ...validMetadata("0.13"),
       manifest: { ".": "0.1" },
@@ -69,6 +85,20 @@ describe("release metadata validation", () => {
     expect(findings).toContain(
       "package.json version 0.13 must equal the release baseline 0.1.",
     );
+  });
+
+  it("rejects package and manifest versions that disagree for valid increments", () => {
+    for (const [packageVersion, manifestVersion] of [
+      ["0.13.1", "0.13.0"],
+      ["0.14.0", "0.13.1"],
+      ["1.0.0", "0.14.0"],
+    ]) {
+      const metadata = validMetadata(packageVersion);
+      metadata.manifest = { ".": manifestVersion };
+      expect(validateReleaseMetadata(metadata).join("\n")).toContain(
+        `package.json version ${packageVersion} must equal the release baseline ${manifestVersion}.`,
+      );
+    }
   });
 
   it("rejects a baseline below the accepted release version", () => {
