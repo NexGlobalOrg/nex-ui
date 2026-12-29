@@ -104,6 +104,11 @@ const requiredSkillSections = [
   "## Definition of done",
   "## Evidence",
 ];
+const requiredSkillReferenceLabels = [
+  "Validation scripts",
+  "Configuration files",
+  "Regression tests",
+];
 const lifecycleActivationPhases = [
   "Initial analysis",
   "Architecture discovery",
@@ -1004,6 +1009,32 @@ export async function inspectGovernance(rootDirectory) {
       findings.push(
         `${relativeFileName} must not reference obsolete FlowGraph guidance.`,
       );
+    }
+
+    for (const label of requiredSkillReferenceLabels) {
+      const declaration = source.match(
+        new RegExp(`^${label}:\\s*(.+)$`, "m"),
+      )?.[1];
+      if (declaration === undefined) {
+        findings.push(`${relativeFileName} is missing ${label} declarations.`);
+        continue;
+      }
+      const referencedPaths = [...declaration.matchAll(/`([^`]+)`/g)].map(
+        (match) => match[1],
+      );
+      if (referencedPaths.length === 0) {
+        findings.push(
+          `${relativeFileName} ${label} must reference at least one repository path.`,
+        );
+        continue;
+      }
+      for (const referencedPath of referencedPaths) {
+        if (!(await fileExists(resolve(rootDirectory, referencedPath)))) {
+          findings.push(
+            `${relativeFileName} references missing ${label.toLowerCase()} path ${referencedPath}.`,
+          );
+        }
+      }
     }
 
     const validationSection =

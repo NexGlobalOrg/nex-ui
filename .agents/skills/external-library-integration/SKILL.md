@@ -51,6 +51,10 @@ packed consumer. Do not add or run browser/E2E test suites.
 
 Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm lint:architecture`, `pnpm test`, `pnpm typecheck`, `pnpm build`, `pnpm package:verify`, `pnpm verify:consumer`, and `pnpm quality`.
 
+Validation scripts: `scripts/package/validate-package-distribution.mjs`, `scripts/governance/validate-repository-governance.mjs`.
+Configuration files: `package.json`, `pnpm-lock.yaml`, `dependency-cruiser.cjs`.
+Regression tests: `scripts/package/verify-isolated-package-consumer.test.mjs`, `scripts/governance/validate-repository-governance.test.mjs`.
+
 ## Remediation
 
 If licensing is unclear or incompatible, stop integration and report the

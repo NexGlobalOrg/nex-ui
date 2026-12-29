@@ -60,6 +60,10 @@ Run `pnpm check:theme`, `pnpm design:check`, `pnpm docs:check`, focused theme
 unit tests, `pnpm lint:styles`, and applicable type checks across light, dark,
 system, and custom-brand themes. Do not invoke browser/E2E test suites.
 
+Validation scripts: `scripts/design/validate-theme-tokens.mjs`, `scripts/documentation/validate-design-governance.mjs`.
+Configuration files: `stylelint.config.mjs`, `package.json`.
+Regression tests: `tests/theme-token-validation.test.ts`, `src/themes/theme-provider.test.tsx`.
+
 ## Remediation
 
 For a missing or invalid token, correct the semantic contract and all actual

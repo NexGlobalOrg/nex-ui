@@ -55,6 +55,10 @@ workspace shortcut.
 
 Run `pnpm implementation:validate`, `pnpm docs:check`, `pnpm lint`, `pnpm format:check`, and `pnpm quality`; report exact results and semantic limitations.
 
+Validation scripts: `scripts/governance/validate-repository-governance.mjs`, `scripts/governance/validate-script-organization.mjs`, `scripts/governance/validate-workflow-policy.mjs`.
+Configuration files: `package.json`, `agents.config.json`, `opencode.jsonc`.
+Regression tests: `scripts/governance/validate-repository-governance.test.mjs`, `scripts/governance/validate-workflow-policy.test.mjs`.
+
 ## Remediation
 
 Do not claim compliance from intentions or documentation alone. Do not weaken

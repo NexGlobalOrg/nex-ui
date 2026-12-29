@@ -55,6 +55,10 @@ Do not add implementation comments, TODO/FIXME, lint suppressions, inaccurate pa
 Run focused unit tests, `pnpm lint`, and `pnpm check:source-comments`; run
 `pnpm docs:check` after docs or skill edits. Do not invoke E2E tests.
 
+Validation scripts: `scripts/documentation/validate-source-comments.mjs`, `scripts/governance/validate-repository-governance.mjs`.
+Configuration files: `eslint.config.mjs`, `tsconfig.json`.
+Regression tests: `tests/source-comment-scanner.test.ts`, `tests/documentation-typography.test.ts`.
+
 ## Remediation
 
 For missing API documentation, write accurate documentation at the public

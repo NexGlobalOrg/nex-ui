@@ -51,6 +51,10 @@ Do not skip or focus tests, weaken assertions, relax coverage thresholds, add te
 Run the focused Vitest file and `pnpm test` with coverage. Do not add or run
 Playwright, browser, E2E, integration, or visual-regression test suites.
 
+Validation scripts: `scripts/shared/affected-module-validation.mjs`, `scripts/governance/validate-repository-governance.mjs`.
+Configuration files: `vitest.config.ts`, `package.json`.
+Regression tests: `src/components/actions/button.test.tsx`, `tests/readme.test.ts`.
+
 ## Remediation
 
 When tests fail, inspect actual output and reproduce the expected contract.

@@ -61,6 +61,10 @@ artifacts.
 
 Run `pnpm test:docs`, `pnpm docs:check`, `pnpm format:check`, `pnpm lint:governance`, and `pnpm graphify:check`.
 
+Validation scripts: `scripts/governance/validate-repository-governance.mjs`, `scripts/governance/validate-script-organization.mjs`.
+Configuration files: `package.json`, `opencode.jsonc`, `agents.config.json`.
+Regression tests: `scripts/governance/validate-repository-governance.test.mjs`, `scripts/governance/validate-script-organization.test.mjs`.
+
 ## Remediation
 
 Resolve conflicting instructions at the canonical policy, then update all

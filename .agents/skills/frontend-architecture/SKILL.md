@@ -51,6 +51,10 @@ Run `pnpm lint:architecture`, `pnpm lint`, `pnpm typecheck`, `pnpm design:check`
 `pnpm docs:check`, relevant unit tests, and `pnpm build`. Verify the packed
 consumer for public export changes; do not invoke browser/E2E suites.
 
+Validation scripts: `scripts/governance/validate-repository-governance.mjs`, `scripts/shared/affected-module-validation.mjs`.
+Configuration files: `dependency-cruiser.cjs`, `tsconfig.json`, `eslint.config.mjs`.
+Regression tests: `scripts/shared/affected-module-validation.test.mjs`, `scripts/governance/validate-repository-governance.test.mjs`.
+
 ## Remediation
 
 For a cycle or forbidden dependency, identify the ownership mistake and move

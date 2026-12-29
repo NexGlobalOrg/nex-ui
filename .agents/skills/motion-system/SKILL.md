@@ -47,6 +47,10 @@ Do not use `transition: all`, ad-hoc durations, timer-based business completion,
 Run focused Vitest tests, motion-provider tests, `pnpm lint`, `pnpm typecheck`,
 and `pnpm format:check` as applicable. Do not add or invoke browser/E2E tests.
 
+Validation scripts: `scripts/documentation/validate-design-governance.mjs`, `scripts/design/validate-theme-tokens.mjs`.
+Configuration files: `vitest.config.ts`, `stylelint.config.mjs`.
+Regression tests: `src/providers/motion-provider.test.tsx`, `src/components/feedback/motion-presence.test.tsx`.
+
 ## Remediation
 
 Fix lifecycle or token ownership at its source. Do not add `transition: all`,

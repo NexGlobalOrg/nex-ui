@@ -79,6 +79,10 @@ Do not skip the plan or changelog, use wrong trailers, rewrite history, bypass h
 - Run the unit-only `pnpm quality` only after verifying that no transitive
   script invokes browser, E2E, integration, or visual automation.
 
+Validation scripts: `scripts/governance/validate-implementation-records.mjs`.
+Configuration files: `commitlint.config.mjs`, `package.json`, `.github/workflows/quality.yml`.
+Regression tests: `scripts/governance/validate-implementation-records.test.mjs`, `scripts/governance/validate-workflow-policy.test.mjs`.
+
 ## Remediation
 
 Correct the canonical record, changelog, staged snapshot, or new commit.

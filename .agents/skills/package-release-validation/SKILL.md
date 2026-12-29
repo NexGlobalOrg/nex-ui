@@ -117,6 +117,10 @@ PR, tag, release, or publish mutation when an authorized read-only token and
 clean context are available. Do not claim publication or consumer validation
 without actual evidence.
 
+Validation scripts: `scripts/package/validate-package-distribution.mjs`, `scripts/package/verify-isolated-package-consumer.mjs`, `scripts/release/validate-release-metadata.mjs`.
+Configuration files: `release-please-config.json`, `package.json`, `.github/workflows/release.yml`.
+Regression tests: `scripts/release/release-workflow.test.mjs`, `scripts/release/validate-release-metadata.test.mjs`.
+
 ## Remediation
 
 Fix registry, metadata, export, artifact, authentication, workflow, or

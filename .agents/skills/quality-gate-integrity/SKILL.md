@@ -62,6 +62,10 @@ must propagate failures.
 When changing ignore rules, verify representative paths with
 `git check-ignore -v --no-index` and inspect tracked ignored files.
 
+Validation scripts: `scripts/governance/validate-workflow-policy.mjs`, `scripts/governance/validate-script-organization.mjs`, `scripts/shared/affected-module-validation.mjs`.
+Configuration files: `eslint.config.mjs`, `stylelint.config.mjs`, `vitest.config.ts`, `dependency-cruiser.cjs`.
+Regression tests: `scripts/governance/validate-workflow-policy.test.mjs`, `scripts/governance/validate-script-organization.test.mjs`, `scripts/shared/affected-module-validation.test.mjs`.
+
 ## Remediation
 
 Never add suppressions, skip tests, ignore dependencies, weaken severity,

@@ -186,6 +186,9 @@ const validSkillFixture = [
   "## Related skills",
   "## Validation",
   "Run `pnpm quality`.",
+  "Validation scripts: `scripts/sample.mjs`.",
+  "Configuration files: `package.json`.",
+  "Regression tests: `tests/sample.test.mjs`.",
   "## Remediation",
   "## Definition of done",
   "## Evidence",
@@ -252,6 +255,8 @@ beforeEach(() => {
     "docs/engineering/SKILL_VALIDATION_TRACEABILITY.md",
     "| Requirement | Owning skill | Enforcement | Positive and negative tests |\n## Automated vs semantic validation\n",
   );
+  write("scripts/sample.mjs", "export {};\n");
+  write("tests/sample.test.mjs", "export {};\n");
   write(".agents/AGENTS.md", "Native agent and skill ownership.\n");
   write("src/AGENTS.md", "Source instructions.\n");
   write("src/components/actions/Button.tsx", "export {};\n");
@@ -579,6 +584,25 @@ describe("instruction governance", () => {
     expect(findings).toContain("references an obsolete skill path");
     expect(findings).toContain(
       "must not reference obsolete FlowGraph guidance.",
+    );
+  });
+
+  it("rejects missing or invalid skill reference declarations", async () => {
+    write(
+      ".agents/skills/sample/SKILL.md",
+      validSkillFixture
+        .replace(
+          "Validation scripts: `scripts/sample.mjs`.",
+          "Validation scripts: `scripts/missing.mjs`.",
+        )
+        .replace("Configuration files: `package.json`.", ""),
+    );
+    const findings = (await inspectGovernance(root)).join("\n");
+    expect(findings).toContain(
+      ".agents/skills/sample/SKILL.md references missing validation scripts path scripts/missing.mjs.",
+    );
+    expect(findings).toContain(
+      ".agents/skills/sample/SKILL.md is missing Configuration files declarations.",
     );
   });
 

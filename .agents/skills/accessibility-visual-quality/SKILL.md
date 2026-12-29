@@ -172,15 +172,16 @@ Do not add positive ARIA roles over incorrect semantics, hide focus, remove redu
 
 ## Validation
 
-Run applicable lint, theme, type, and governance checks plus focused unit tests.
-For README or repository documentation changes, run `pnpm test:docs`,
-`pnpm format:check`, and `pnpm docs:check`. Complete the rendered visual
-quality gate above; when browser inspection is available, capture
-before-and-after screenshots and compare rendered components against approved
-Nex UI Storybook examples. Do not add or invoke automated browser/E2E suites.
-If visual inspection cannot be performed, report the implementation as visually
-unverified and state which visual, viewport, or assistive-technology claims
-remain unverified.
+Run applicable lint, theme, type, governance checks, focused unit tests, and
+for documentation changes `pnpm test:docs`, `pnpm format:check`, and
+`pnpm docs:check`. Complete the visual gate above; when browser inspection is
+available, capture before-and-after screenshots and compare against approved
+Nex UI Storybook examples. Never invoke automated browser/E2E suites; if
+inspection cannot be performed, report visually unverified claims explicitly.
+
+Validation scripts: `scripts/documentation/validate-design-governance.mjs`.
+Configuration files: `eslint.config.mjs`, `stylelint.config.mjs`.
+Regression tests: `scripts/documentation/validate-design-governance.test.mjs`, `tests/padding-standards.test.ts`.
 
 ## Remediation
 

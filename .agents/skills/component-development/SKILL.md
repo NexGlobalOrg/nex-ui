@@ -100,6 +100,10 @@ update the README, its screenshots, and the screenshot guide per
 [documentation standards](../../../docs/engineering/DOCUMENTATION_STANDARDS.md).
 Do not invoke browser/E2E tests.
 
+Validation scripts: `scripts/documentation/validate-component-documentation.mjs`, `scripts/documentation/validate-design-governance.mjs`.
+Configuration files: `eslint.config.mjs`, `package.json`.
+Regression tests: `scripts/documentation/validate-component-documentation.test.mjs`, `tests/component-documentation-template.test.tsx`.
+
 ## Remediation
 
 When a test or lint fails, reproduce the behavior, correct the component or

@@ -137,11 +137,11 @@ Extend `validate-repository-governance.test.mjs` with fixtures covering complete
 
 ## 29. Actual Unit Test Results
 
-2026-12-29: `pnpm exec vitest run scripts/governance/validate-repository-governance.test.mjs` passed (1 file / 31 tests). Full `pnpm quality` passed (77 test files / 473 tests; README tests 1 file / 11 tests).
+2026-12-29: `pnpm exec vitest run scripts/governance/validate-repository-governance.test.mjs` passed (1 file / 32 tests). Full `pnpm quality` passed (77 test files / 474 tests; README tests 1 file / 11 tests).
 
 ## 30. Quality Gate Results
 
-2026-12-29: `pnpm quality` exited 0: lint (governance, release, workflows, script organization, source comments, styles, theme, architecture, docs, ESLint zero warnings), typecheck, `test:coverage` (statements 94.84%, branches 88.33%, functions 97.89%, lines 94.89%), docs checks, Prettier check, showcase build/verification, library build, package verification (`@nexglobalorg/nex-ui@0.13.0`, 58 production files, 80,915 compressed bytes), and isolated packed consumer verification all passed. `pnpm implementation:validate` and `pnpm format:check` passed; `node scripts/governance/validate-repository-governance.mjs` validated governance documentation and skills. No FlowGraph reference or legacy skill path remains in `.agents/skills`; all 13 skills are within the 200-line limit. The FlowGraph-removal PR remains a separate dependency for repository-wide historical references.
+2026-12-29: `pnpm quality` exited 0: lint (governance, release, workflows, script organization, source comments, styles, theme, architecture, docs, ESLint zero warnings), typecheck, `test:coverage` (statements 94.84%, branches 88.33%, functions 97.89%, lines 94.89%), docs checks, Prettier check, showcase build/verification, library build, package verification (`@nexglobalorg/nex-ui@0.13.0`, 58 production files, 80,915 compressed bytes), and isolated packed consumer verification all passed. `pnpm implementation:validate` and `pnpm format:check` passed; `node scripts/governance/validate-repository-governance.mjs` validated governance documentation and skills. Every skill declares Validation scripts, Configuration files and Regression tests with existing repository-relative paths; missing declarations and missing paths are rejected by governance validation with positive/negative coverage. No FlowGraph reference or legacy skill path remains in `.agents/skills`; all 13 skills are within the 200-line limit. The FlowGraph-removal PR remains a separate dependency for repository-wide historical references.
 
 ## 31. Migration and Compatibility
 
@@ -161,11 +161,13 @@ Historical FlowGraph references in other active PRs and baseline records are own
 
 ## 35. Implementation Deviations
 
-Validator additionally rejects obsolete legacy skill paths and retired FlowGraph guidance in skills, validates pnpm scripts referenced by skills against `package.json`, and requires 16 lifecycle phases plus traceability matrix markers. Skill content moved explanatory detail to existing canonical docs and kept every skill below 200 lines; the accessibility skill preserved the full proactive padding review checklist item while condensing duplicated validation prose to meet the limit; traceability script references use exact repository paths and a no-op test replacement was removed.
+Validator additionally rejects obsolete legacy skill paths and retired FlowGraph guidance in skills, validates pnpm scripts referenced by skills against `package.json`, requires explicit Validation scripts, Configuration files and Regression tests declarations whose repository-relative paths exist, and requires 16 lifecycle phases plus traceability matrix markers. The explicit reference declarations close the review gap where skills named commands without naming their governing scripts, configuration and regression tests. Skill content moved explanatory detail to existing canonical docs and kept every skill below 200 lines; the accessibility skill preserved the full proactive padding review checklist item while condensing duplicated validation prose to meet the limit; traceability script references use exact repository paths and a no-op test replacement was removed.
 
 ## 36. Implementation Progress
 
 2026-12-29: Created plan and changelog entry before edits; standardized all 13 skills, updated catalog and lifecycle activation matrix, added the traceability matrix, extended validator and tests, corrected oversized skill and obsolete path finding, and reran canonical gates. Atomic commit `0eb9856` is on `chore/skill-standards-traceability`; PR https://github.com/NexGlobalOrg/nex-ui/pull/41 is open against the stacked `.agents` migration branch `chore/repository-skill-agent-ownership` (PR #40). Independent review, required CI and owner-controlled merge remain pending.
+
+2026-12-29: Review gap closure added Validation scripts, Configuration files and Regression tests declarations to every skill and extended governance validation/tests to require non-empty declarations and existing repository-relative paths; no gate was weakened.
 
 ## 37. Related Resources
 
@@ -173,7 +175,7 @@ Validator additionally rejects obsolete legacy skill paths and retired FlowGraph
 
 ## 38. Final Outcome
 
-All skills, lifecycle activation, traceability documentation, validator rules, and positive/negative tests are implemented and locally validated with canonical `pnpm quality` passing. Implementation is committed and pushed; PR https://github.com/NexGlobalOrg/nex-ui/pull/41 remains open for independent review, required CI verification, retargeting after PR #40, and manual owner squash merge.
+All skills, lifecycle activation, traceability documentation, validator rules, and positive/negative tests are implemented and locally validated with canonical `pnpm quality` passing. Implementation is committed and pushed; correction commit adds explicit skill reference declarations and path validation. PR https://github.com/NexGlobalOrg/nex-ui/pull/41 remains open for independent review, required CI verification, retargeting after PR #40, and manual owner squash merge.
 
 ## 39. Validation Plan
 
