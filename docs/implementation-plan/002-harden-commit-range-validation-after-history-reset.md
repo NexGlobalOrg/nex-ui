@@ -92,10 +92,10 @@ instead of skipping commits.
   Commitlint, record, changelog, or quality requirements.
 - Do not change component source, public APIs, release metadata, or package
   versions.
-- Do not include IMP-003 (vendor-neutral `.agents/` agent-asset migration)
+- Do not include IMP-004 (vendor-neutral `.agents/` agent-asset migration)
   changes in this delivery; those interrupted changes are preserved separately
   for a future independent delivery, and this plan targets the baseline
-  `.agents/skills/` layout.
+  `.github/skills/` layout.
 
 ## 7. Requirements
 
@@ -173,9 +173,9 @@ instead of skipping commits.
   (range wording near lines 57-64), `docs/engineering/IMPLEMENTATION_WORKFLOW.md`
   where it references ranges, `docs/distribution/SHOWCASE_DEPLOYMENT.md` (line
   64), `docs/distribution/RELEASE_PROCESS.md` (lines 141 and 229),
-  `.agents/skills/implementation-traceability/SKILL.md`,
-  `.agents/skills/package-release-validation/SKILL.md` (line 47), and
-  `.agents/skills/quality-gate-integrity/SKILL.md` (line 39) describe the
+  `.github/skills/implementation-traceability/SKILL.md`,
+  `.github/skills/package-release-validation/SKILL.md` (line 47), and
+  `.github/skills/quality-gate-integrity/SKILL.md` (line 39) describe the
   centralized behavior.
 - Root `AGENTS.md` and applicable nested `AGENTS.md` files are inspected for
   range statements; whether each remains accurate is recorded in section 36 and
@@ -342,9 +342,9 @@ pre-push zero remote SHA path.
 4. Update `docs/engineering/IMPLEMENTATION_TRACEABILITY.md`,
    `docs/engineering/QUALITY_GATES.md`, `docs/engineering/IMPLEMENTATION_WORKFLOW.md`,
    `docs/distribution/SHOWCASE_DEPLOYMENT.md`, `docs/distribution/RELEASE_PROCESS.md`,
-   `.agents/skills/implementation-traceability/SKILL.md`,
-   `.agents/skills/package-release-validation/SKILL.md`, and
-   `.agents/skills/quality-gate-integrity/SKILL.md`; inspect `AGENTS.md`
+   `.github/skills/implementation-traceability/SKILL.md`,
+   `.github/skills/package-release-validation/SKILL.md`, and
+   `.github/skills/quality-gate-integrity/SKILL.md`; inspect `AGENTS.md`
    statements, record the verification in section 36, and edit any that are
    inaccurate.
 5. Refresh and verify Graphify from the repository root: run `pnpm graphify`
@@ -451,9 +451,9 @@ explicitDefaultBranch)` selects `options.defaultBranch`, then
 - `docs/distribution/SHOWCASE_DEPLOYMENT.md` (line 64),
   `docs/distribution/RELEASE_PROCESS.md` (lines 141 and 229): verify and update
   commit-range validation descriptions.
-- `.agents/skills/implementation-traceability/SKILL.md`,
-  `.agents/skills/package-release-validation/SKILL.md` (line 47),
-  `.agents/skills/quality-gate-integrity/SKILL.md` (line 39): skill guidance.
+- `.github/skills/implementation-traceability/SKILL.md`,
+  `.github/skills/package-release-validation/SKILL.md` (line 47),
+  `.github/skills/quality-gate-integrity/SKILL.md` (line 39): skill guidance.
 - `AGENTS.md` and applicable nested `AGENTS.md`: inspect range statements,
   record whether each remains accurate in section 36, and update only those
   found inaccurate.
@@ -648,10 +648,10 @@ Branch protections stay intact.
 ## 34. Known Limitations
 
 No historical commits are rewritten or ignored; full-history fallback may
-validate more commits after a rewrite, which is intentional. The IMP-003
+validate more commits after a rewrite, which is intentional. The IMP-004
 vendor-neutral agent-asset migration is preserved outside this branch for a
 future independent delivery; this IMP-002 change targets the baseline
-`.agents/skills/` layout and must not absorb IMP-003 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
+`.github/skills/` layout and must not absorb IMP-004 paths. Remote delivery requires GitHub permissions, required CI and owner-controlled manual merge beyond local runtime.
 
 ## 35. Implementation Deviations
 
@@ -668,10 +668,10 @@ targets, and added required delivery evidence fields.
 2026-12-28: Recovered IMP-002 working tree after interrupted implementation:
 verified a recovery snapshot outside the repository, classified every changed
 file and mixed diff hunk, isolated IMP-002 only on this branch, and preserved
-IMP-003 vendor-neutral agent-asset changes separately for a future delivery.
+IMP-004 vendor-neutral agent-asset changes separately for a future delivery.
 Revised delivery wording for owner-controlled manual merge
 and separate post-merge verification; plan path references target the baseline
-`.agents/skills/` layout and exclude IMP-003.
+`.github/skills/` layout and exclude IMP-004.
 2026-12-28: Revised plan after independent review: noted that section 9 baseline
 analysis predates the recovered worktree (the recovered validator and tests
 already exist and focused tests currently fail), and required replacing the

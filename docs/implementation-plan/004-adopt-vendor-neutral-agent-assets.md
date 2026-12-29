@@ -44,7 +44,7 @@ Use one vendor-neutral canonical location for AI assets, keep `.github/` for Git
 
 ## 5. Objectives
 
-Move `.agents/skills` to `.agents/skills` and `.agents/agents` to `.agents/agents`; update `opencode.jsonc`, workspace OpenCode configuration, AGENTS/skills/agents/docs, validators and tests; validate canonical gates.
+Move `.github/skills` to `.agents/skills` and `.github/agents` to `.agents/agents`; update `opencode.jsonc`, workspace OpenCode configuration, AGENTS/skills/agents/docs, validators and tests; validate canonical gates.
 
 ## 6. Non-Objectives
 
@@ -56,15 +56,15 @@ All repository-owned skills live under `.agents/skills/`; all repository-owned a
 
 ## 8. Acceptance Criteria
 
-`.agents/skills` and `.agents/agents` are absent from canonical repositories; `.agents/skills` and `.agents/agents` contain the moved assets; `opencode.jsonc`, workspace config, documentation, validators and tests reference `.agents`; focused and canonical validation passes or remaining unrelated baseline failures are documented.
+`.github/skills` and `.github/agents` are absent from canonical repositories; `.agents/skills` and `.agents/agents` contain the moved assets; `opencode.jsonc`, workspace config, documentation, validators and tests reference `.agents`; focused and canonical validation passes or remaining unrelated baseline failures are documented.
 
 ## 9. Existing Implementation Analysis
 
-Skills, agent profiles and references are still rooted in `.agents/skills` and `.agents/agents`; NexSignVault tracks `.vscode` and several references; workspace OpenCode configuration lists product `.agents/skills` paths.
+Skills, agent profiles and references are still rooted in `.github/skills` and `.github/agents`; NexSignVault tracks `.vscode` and several references; workspace OpenCode configuration lists product `.github/skills` paths.
 
 ## 10. Impact Analysis
 
-Affected: `.agents/skills`, `.agents/agents`, `.agents`, `opencode.jsonc`, AGENTS files, skills/agents content, documentation, governance/design validators and tests, `agents.config.json`, workspace and organization configuration. Unaffected: product source, contracts, dependencies, public API and remote PR worktrees.
+Affected: `.github/skills`, `.github/agents`, `.agents`, `opencode.jsonc`, AGENTS files, skills/agents content, documentation, governance/design validators and tests, `agents.config.json`, workspace and organization configuration. Unaffected: product source, contracts, dependencies, public API and remote PR worktrees.
 
 ## 11. Architecture and Design
 
@@ -76,7 +76,7 @@ Keeping `.github/` preserves GitHub coupling; `.opencode/` is OpenCode-specific;
 
 ## 13. Technical Decisions
 
-Move directories with history-preserving Git operations; perform global reference updates inside repository-owned text files; move `.agents/AGENTS.md` to `.agents/AGENTS.md` as the `.agents` boundary guidance; update validators to enforce new locations and reject legacy paths.
+Move directories with history-preserving Git operations; perform global reference updates inside repository-owned text files; move `.github/AGENTS.md` to `.agents/AGENTS.md` as the `.agents` boundary guidance; update validators to enforce new locations and reject legacy paths.
 
 ## 14. Implementation Strategy
 
@@ -92,11 +92,11 @@ Execute the approved canonical-repository and workspace migration without modify
 
 ## 17. Affected Files and Modules
 
-`.agents/skills/`, `.agents/agents/`, `.agents/`, `opencode.jsonc`, `AGENTS.md`, nested AGENTS files, agents/skills content, `agents.config.json`, docs, governance validators/tests and workspace organization configuration.
+`.github/skills/`, `.github/agents/`, `.agents/`, `opencode.jsonc`, `AGENTS.md`, nested AGENTS files, agents/skills content, `agents.config.json`, docs, governance validators/tests and workspace organization configuration.
 
 ## 18. Public API and Contract Changes
 
-No runtime API changes. Repository AI asset discovery paths change from `.agents/skills`/`.agents/agents` to `.agents/skills`/`.agents/agents`.
+No runtime API changes. Repository AI asset discovery paths change from `.github/skills`/`.github/agents` to `.agents/skills`/`.agents/agents`.
 
 ## 19. Dependencies
 
@@ -132,7 +132,7 @@ Validators report exact missing/obsolete paths; migration stops on unexpected ex
 
 ## 27. Edge Cases
 
-Preserve unrelated staged changes; handle paths in tests/fixtures and generated metadata; keep `.github` workflows and move `.agents/AGENTS.md` to `.agents/AGENTS.md`; update workspace config references without touching PR worktrees.
+Preserve unrelated staged changes; handle paths in tests/fixtures and generated metadata; keep `.github` workflows and move `.github/AGENTS.md` to `.agents/AGENTS.md`; update workspace config references without touching PR worktrees.
 
 ## 28. Unit Testing Strategy
 
@@ -148,7 +148,7 @@ Update existing governance, agent-instruction, skill-structure, design and quali
 
 ## 31. Migration and Compatibility
 
-Update all repository-owned references in one migration; no backward compatibility alias is added because legacy `.agents/skills` and `.agents/agents` paths are intentionally removed.
+Update all repository-owned references in one migration; no backward compatibility alias is added because legacy `.github/skills` and `.github/agents` paths are intentionally removed.
 
 ## 32. Rollback Strategy
 
@@ -164,11 +164,11 @@ Existing unrelated pending branch work remains uncommitted; worktrees for docume
 
 - Workspace-root `opencode.jsonc` and Organization documentation live outside these product repository PRs; they must be synchronized to `./<repository>/.agents/skills` after the Nex UI and NexSignVault migration PRs are merged by the owner. Until then, product repository branches use their own `.agents/skills` configuration.
 - Delivery-hook compatibility: Git fixture helpers in affected-module-validation and governance validator tests scrub inherited `GIT_*` variables so real pre-commit hooks in linked worktrees cannot mutate parent repository metadata; no validation was skipped or weakened.
-- Legacy `harness: "vscode-copilot"` identifier remains in `agents.config.json` for configuration compatibility while repository-owned agent and skill assets live under `.agents/`.
+- Legacy `harness: "vscode-copilot"` identifier remains in `agents.config.json` for configuration compatibility while repository-owned agent and skill assets live under `.agents/`. Repository validation resolves profiles from `agentSystem.agentsDirectory` (`.agents/agents`) and skills from `agentSystem.skillsDirectory` (`.agents/skills`); OpenCode discovery is explicitly configured in `opencode.jsonc`, so the legacy harness label does not prevent `.agents` discovery.
 
 ## 35. Implementation Deviations
 
-No functional deviations. Legacy `.agents/skills` and `.agents/agents` paths are now rejected; Nex UI had no tracked `.vscode/` directory and none was removed; `.agents/AGENTS.md` moved to `.agents/AGENTS.md` and root AI configuration remains wired through `opencode.jsonc`.
+No functional deviations. Legacy `.github/skills` and `.github/agents` paths are now rejected; Nex UI had no tracked `.vscode/` directory and none was removed; `.github/AGENTS.md` moved to `.agents/AGENTS.md` and root AI configuration remains wired through `opencode.jsonc`.
 
 ## 36. Implementation Progress
 
