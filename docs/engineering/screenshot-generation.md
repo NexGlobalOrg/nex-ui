@@ -3,7 +3,7 @@
 README screenshots are captured from the locally running documentation gallery;
 do not create mockups or hand-edited recreations. Current README assets live in
 [`docs/screenshots/readme/`](../screenshots/readme/) and follow the shared
-[screenshot contract](./DOCUMENTATION_STANDARDS.md#screenshots-and-visual-assets).
+[screenshot contract](./documentation-standards.md#screenshots-and-visual-assets).
 
 ## Current assets
 

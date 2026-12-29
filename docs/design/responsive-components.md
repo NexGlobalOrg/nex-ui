@@ -38,13 +38,13 @@ placeholder in the same padding and height tokens so loading-to-loaded geometry
 does not shift. Match pending and loaded column geometry and inspect actual
 layouts in both themes.
 
-Dialogs use the [dialog composition](./COMPOSITION_PATTERNS.md#dialog-composition):
+Dialogs use the [dialog composition](./composition-patterns.md#dialog-composition):
 the surface stays within the viewport, the body scrolls independently, and
 footer actions wrap without hiding controls.
 
 Density, typography, container choice, dimension stability, theme parity, and
 skeleton-to-content structural parity are governed by the canonical
-[design quality requirements](./COMPOSITION_PATTERNS.md#design-quality-requirements).
+[design quality requirements](./composition-patterns.md#design-quality-requirements).
 Apply them when composing and reviewing responsive layouts rather than
 restating them here.
 
@@ -53,3 +53,7 @@ Record actual manual-browser viewport, container, theme and state observations
 separately, and report unverified conditions. Complete the recorded visual
 self-review before declaring a responsive change complete. Do not introduce
 automated browser, integration, end-to-end or visual regression suites.
+
+## Verification follow-up
+
+Render responsive inspections across the documented desktop, tablet, and mobile viewports, nested container widths, light/dark/system/custom themes, loading/loaded constraints, keyboard navigation, and assistive-technology states. Unresolved responsive verification items are tracked in the active documentation implementation record [IMP-003](../implementation-plan/003-documentation-structure-standardization.md); do not infer visual verification from jsdom or source review.

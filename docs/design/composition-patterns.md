@@ -2,7 +2,7 @@
 
 These are application-independent structural contracts, not new public
 components. Use existing public APIs from the
-[component inventory](./COMPONENT_INVENTORY.md); consumers own business state,
+[component inventory](./component-inventory.md); consumers own business state,
 localized copy, routes, data fetching, and product-specific decisions.
 
 ## Page and resource archetypes
@@ -121,7 +121,7 @@ allowing overlap.
 
 ### Measurable visual standards
 
-Use the [design token standards](./DESIGN_TOKENS.md#measurable-visual-standards)
+Use the [design token standards](./design-tokens.md#measurable-visual-standards)
 as concrete acceptance criteria rather than adjectives such as "modern" or
 "minimalist":
 
@@ -132,7 +132,7 @@ as concrete acceptance criteria rather than adjectives such as "modern" or
   menus; `--nex-radius-sm` (6px) for small inner elements; `--nex-radius-lg`
   (12px) for dialogs/overlays; `--nex-radius-full` for pills/avatars. Avoid
   `--nex-radius-xl` for ordinary content.
-- **Typography:** follow the [typography roles](./DESIGN_TOKENS.md#typography-roles):
+- **Typography:** follow the [typography roles](./design-tokens.md#typography-roles):
   product page titles cap at 24px (`--nex-font-size-2xl`); semibold only for
   titles/headings; medium for form labels, table headers, group legends and
   selected indicators; normal for values/body/descriptions/secondary metadata.
@@ -258,7 +258,7 @@ second component library.
 
 The overall visual character, reference-derived principles, and additional
 acceptable/unacceptable visual examples are defined in the
-[visual identity](./VISUAL_IDENTITY.md). These pairs focus on composition
+[visual identity](./visual-identity.md). These pairs focus on composition
 quality.
 
 These pairs make the design quality requirements concrete. They illustrate the
@@ -385,7 +385,7 @@ labels, validation, focus target choice, and dismissal policy.
   that exceed the available container.
 - Define initial loading, background refresh, success, empty, and recoverable
   error behavior for asynchronous collections; use the
-  [asynchronous feedback contract](./ASYNC_FEEDBACK.md).
+  [asynchronous feedback contract](./async-feedback.md).
 
 ## Review boundary
 

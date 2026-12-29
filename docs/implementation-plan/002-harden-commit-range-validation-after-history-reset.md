@@ -719,9 +719,9 @@ required CI checks, owner manual merge, and post-merge verification actions.
 
 ## 37. Related Resources
 
-[Implementation traceability](../engineering/IMPLEMENTATION_TRACEABILITY.md),
-[quality gates](../engineering/QUALITY_GATES.md),
-[implementation workflow](../engineering/IMPLEMENTATION_WORKFLOW.md),
+[Implementation traceability](../engineering/implementation-traceability.md),
+[quality gates](../engineering/quality-gates.md),
+[implementation workflow](../engineering/implementation-workflow.md),
 [implementation-traceability skill](../../.github/skills/implementation-traceability/SKILL.md),
 NexSignVault cross-repository record `nexsignvault/frontend:IMP-002`.
 

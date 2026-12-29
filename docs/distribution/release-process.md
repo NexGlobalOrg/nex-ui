@@ -220,7 +220,7 @@ finalize jobs.
   GitHub Packages registry/scope, and supplies `GITHUB_TOKEN` through
   `NODE_AUTH_TOKEN`; no PAT is necessary for that CI installation path.
 - **Local developers:** Follow the user-level token setup in
-  [local development](./LOCAL_DEVELOPMENT.md). Never commit tokens or an
+  [local development](./local-development.md). Never commit tokens or an
   authenticated `.npmrc` to this repository.
 
 ## Release verification checklist

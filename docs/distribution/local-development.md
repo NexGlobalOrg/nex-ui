@@ -70,7 +70,7 @@ preview the next semantic version or release pull request without mutating
 GitHub, set a repository read token and run `pnpm release:dry-run`; the command
 does not create a release PR, tag, release, or package. Workflow dispatch
 defaults to the same read-only dry run. See the
-[release process](./RELEASE_PROCESS.md) for pipeline ordering, manual GitHub
+[release process](./release-process.md) for pipeline ordering, manual GitHub
 settings, and retry behavior. Showcase documentation deployment is a separate
 GitHub Pages workflow described in
-[showcase deployment](./SHOWCASE_DEPLOYMENT.md).
+[showcase deployment](./showcase-deployment.md).

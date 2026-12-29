@@ -44,8 +44,8 @@ on NexSignVault or application-specific workspace packages.
 
 The component set covers actions and layout, inputs and selection, data display,
 feedback and motion, overlays and search, and theming. Planned capability gaps
-are tracked in the [component inventory](./docs/design/COMPONENT_INVENTORY.md);
-the [public API](./docs/architecture/PUBLIC_API.md) records the supported
+are tracked in the [component inventory](./docs/design/component-inventory.md);
+the [public API](./docs/architecture/public-api.md) records the supported
 exports and contracts.
 
 ## Why Nex UI?
@@ -145,18 +145,18 @@ preview, generated source, and the contract-derived API properties table.
 
 ## Documentation
 
-- [Component inventory](./docs/design/COMPONENT_INVENTORY.md): implemented components, responsibilities, and capability gaps
-- [Public API](./docs/architecture/PUBLIC_API.md): exports, component contracts, and package boundary
-- [Theme customization](./docs/design/THEME_CUSTOMIZATION.md) and [theme architecture](./docs/design/THEME_ARCHITECTURE.md): semantic tokens, configuration, and scoped themes
-- [Package architecture](./docs/architecture/PACKAGE_ARCHITECTURE.md): build outputs, dependency direction, and rendering model
+- [Component inventory](./docs/design/component-inventory.md): implemented components, responsibilities, and capability gaps
+- [Public API](./docs/architecture/public-api.md): exports, component contracts, and package boundary
+- [Theme customization](./docs/design/theme-customization.md) and [theme architecture](./docs/design/theme-architecture.md): semantic tokens, configuration, and scoped themes
+- [Package architecture](./docs/architecture/package-architecture.md): build outputs, dependency direction, and rendering model
 - [Live showcase](https://nexglobalorg.github.io/nex-ui/): published component documentation and API reference
-- [Package build](./docs/distribution/PACKAGE_BUILD.md), [release process](./docs/distribution/RELEASE_PROCESS.md), [showcase deployment](./docs/distribution/SHOWCASE_DEPLOYMENT.md), and [local development](./docs/distribution/LOCAL_DEVELOPMENT.md): distribution, Pages publishing, authentication, and verification
-- [Design governance](./docs/design/README.md), [documentation standards](./docs/engineering/DOCUMENTATION_STANDARDS.md), and [screenshot generation](./docs/engineering/SCREENSHOT_GENERATION.md)
-- [Quality gates](./docs/engineering/QUALITY_GATES.md) and [changelog](./CHANGELOG.md)
+- [Package build](./docs/distribution/package-build.md), [release process](./docs/distribution/release-process.md), [showcase deployment](./docs/distribution/showcase-deployment.md), and [local development](./docs/distribution/local-development.md): distribution, Pages publishing, authentication, and verification
+- [Design governance](./docs/design/README.md), [documentation standards](./docs/engineering/documentation-standards.md), and [screenshot generation](./docs/engineering/screenshot-generation.md)
+- [Quality gates](./docs/engineering/quality-gates.md) and [changelog](./CHANGELOG.md)
 
 Brand assets live in [`showcase/public/branding`](./showcase/public/branding/)
 for the gallery and documentation only; they are not included in the reusable
-runtime package. See [brand identity and logo usage](./docs/design/BRAND_IDENTITY.md).
+runtime package. See [brand identity and logo usage](./docs/design/brand-identity.md).
 
 ## Installation
 
@@ -196,8 +196,8 @@ access grant under GitHub Packages **Manage Actions access** settings, with
 `packages: read` in their workflow. Do not commit tokens, place credentials in
 a project `.npmrc`, redirect unrelated dependencies to GitHub Packages, or use
 a token with unnecessary repository permissions. See the
-[local development guide](./docs/distribution/LOCAL_DEVELOPMENT.md) and
-[release process](./docs/distribution/RELEASE_PROCESS.md) for authentication,
+[local development guide](./docs/distribution/local-development.md) and
+[release process](./docs/distribution/release-process.md) for authentication,
 permissions, package access, and retry behavior.
 
 ## Quick start
@@ -238,7 +238,7 @@ The documentation application lives under `showcase/`. `pnpm showcase` is the
 compatible explicit command, and `pnpm build:showcase` builds the production
 site into `showcase/dist/` under the `/nex-ui/` GitHub Pages base path
 (`pnpm showcase:build` remains an alias). Generated output is ignored by Git;
-see [showcase deployment](./docs/distribution/SHOWCASE_DEPLOYMENT.md) for the
+see [showcase deployment](./docs/distribution/showcase-deployment.md) for the
 production base, fallback routing, and workflow.
 
 Routes are directly addressable, including `/components/actions/button` and
@@ -300,8 +300,8 @@ export function App() {
 }
 ```
 
-See [theme customization](./docs/design/THEME_CUSTOMIZATION.md) and
-[theme architecture](./docs/design/THEME_ARCHITECTURE.md) for the allowlisted
+See [theme customization](./docs/design/theme-customization.md) and
+[theme architecture](./docs/design/theme-architecture.md) for the allowlisted
 configuration, scoped themes, and preference behavior.
 
 ## Accessibility
@@ -338,7 +338,7 @@ documentation and design governance, formatting, showcase production build
 (`pnpm build:showcase`), package build, package artifact verification, and
 isolated consumer verification.
 Validation findings are corrected at their source; gates are not suppressed or
-weakened. See [quality gates](./docs/engineering/QUALITY_GATES.md) for the
+weakened. See [quality gates](./docs/engineering/quality-gates.md) for the
 execution graph and ownership.
 
 ## Development setup
@@ -360,8 +360,8 @@ mandatory before closure and merge.
 
 Focused commands are also available for component tests, documentation checks,
 design checks, and package verification. See
-[local development](./docs/distribution/LOCAL_DEVELOPMENT.md) and
-[documentation standards](./docs/engineering/DOCUMENTATION_STANDARDS.md) before
+[local development](./docs/distribution/local-development.md) and
+[documentation standards](./docs/engineering/documentation-standards.md) before
 changing components, gallery pages, or screenshots.
 
 ## Contributing
@@ -370,11 +370,11 @@ Contributions must preserve the package boundary, accessibility behavior,
 semantic theme tokens, and zero-suppression quality policy. Read
 [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request and report
 vulnerabilities through [SECURITY.md](./SECURITY.md) rather than public issues.
-Follow [documentation standards](./docs/engineering/DOCUMENTATION_STANDARDS.md)
-and [screenshot generation](./docs/engineering/SCREENSHOT_GENERATION.md) when
+Follow [documentation standards](./docs/engineering/documentation-standards.md)
+and [screenshot generation](./docs/engineering/screenshot-generation.md) when
 changing documentation or visual examples. Release publication runs only from
 the ordered `main` pipeline described in the
-[release process](./docs/distribution/RELEASE_PROCESS.md).
+[release process](./docs/distribution/release-process.md).
 
 ## License
 

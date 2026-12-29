@@ -4,9 +4,9 @@ This document is the canonical standard for Nex UI component documentation and
 showcase design. It applies to documentation routes, navigation, templates,
 prose, code blocks, live examples, playgrounds, API tables, themes, responsive
 behavior, and visual review. Visual values come from
-[DESIGN_TOKENS.md](./DESIGN_TOKENS.md); component composition comes from
-[COMPOSITION_PATTERNS.md](./COMPOSITION_PATTERNS.md); brand character comes from
-[VISUAL_IDENTITY.md](./VISUAL_IDENTITY.md).
+[design-tokens.md](./design-tokens.md); component composition comes from
+[composition-patterns.md](./composition-patterns.md); brand character comes from
+[visual-identity.md](./visual-identity.md).
 
 ## Reference analysis
 
@@ -199,7 +199,7 @@ Objectively measurable requirements are automated through:
 - `pnpm docs:check` / `pnpm docs:components`: governance, skill/section/line
   limits, design checks, component documentation completeness, generated
   TypeScript reference freshness, and the README/repository documentation
-  checks defined by [documentation standards](../engineering/DOCUMENTATION_STANDARDS.md).
+  checks defined by [documentation standards](../engineering/documentation-standards.md).
 - `pnpm lint:styles`, `pnpm check:theme`, `pnpm lint`, `pnpm typecheck`,
   `pnpm format:check`, and `pnpm test`: token/typography/alignment/style rules,
   theme parity, contract types, formatting, and behavior/unit/integration tests

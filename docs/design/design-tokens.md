@@ -1,7 +1,7 @@
 # Design tokens
 
 The authoritative visual character and approved/unacceptable visual examples
-are defined in the [visual identity](./VISUAL_IDENTITY.md); this document owns
+are defined in the [visual identity](./visual-identity.md); this document owns
 the exact token values and measurable token roles that implement that identity.
 
 The token hierarchy is primitive typography, spacing, dimensions, radii,

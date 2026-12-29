@@ -175,7 +175,7 @@ affected_versions: []
 ## 39. Validation Plan
 
 <Before implementation, follow the
-[mandatory implementation workflow](../engineering/IMPLEMENTATION_WORKFLOW.md)
+[mandatory implementation workflow](../engineering/implementation-workflow.md)
 and define the concrete validation plan for this change: focused unit tests,
 manual or visual checks, exact quality-gate commands, acceptance-criteria
 evidence, and how each check proves the result. Follow this plan during

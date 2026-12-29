@@ -22,7 +22,7 @@ Use for a repository-wide audit or a cross-cutting compliance request.
    source comments, themes/tokens, accessibility, component reuse, docs,
    skills, and package consumer behavior.
    Review instruction boundaries semantically using
-   [instruction governance](../../../docs/engineering/AGENT_INSTRUCTION_GOVERNANCE.md);
+   [instruction governance](../../../docs/engineering/agent-governance.md);
    placement checks cannot prove usefulness or completeness.
 4. Confirm each suspected finding in source or a reproducible check. Preserve
    unrelated user changes. Correct confirmed issues narrowly and update
@@ -45,7 +45,7 @@ planned features implemented. Ask only for a material contract, destructive,
 or unresolved ownership decision.
 
 For Git ownership and generated-artifact policy, follow
-[REPOSITORY_HYGIENE.md](../../../docs/engineering/REPOSITORY_HYGIENE.md). Do not
+[repository-hygiene.md](../../../docs/engineering/repository-hygiene.md). Do not
 remove tracked or local files until their purpose and ownership are verified.
 
 ## Definition of done

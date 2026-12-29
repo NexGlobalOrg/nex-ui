@@ -3,9 +3,9 @@
 This directory is the canonical historical record for meaningful Nex UI
 changes. The current schema, lifecycle, changelog relationship, and commit
 policy are defined in
-[implementation traceability](../engineering/IMPLEMENTATION_TRACEABILITY.md).
+[implementation traceability](../engineering/implementation-traceability.md).
 Use [TEMPLATE.md](./TEMPLATE.md) when creating a record. Every record follows
-the [mandatory implementation workflow](../engineering/IMPLEMENTATION_WORKFLOW.md);
+the [mandatory implementation workflow](../engineering/implementation-workflow.md);
 the template includes the required checklist and Validation Plan.
 
 ## Identifier and filename rules
