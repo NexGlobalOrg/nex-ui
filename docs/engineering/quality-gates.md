@@ -110,14 +110,6 @@ mandatory gates through `lint` keeps the gate contract enforced. Use
 `pnpm lint:affected` and `pnpm test:affected` while developing and complete
 `pnpm quality` before final closure.
 
-## FlowGraph workflow validation
-
-FlowGraph validation is centralized at the workspace/organization level using
-the pinned native CLI and canonical runtime parity checks. Nex UI has no local
-`.flowgraph` directory or FlowGraph dependency, so its quality gates do not
-require OpenCode, FlowGraph, or a sibling workspace. See
-[workflow automation](./implementation-traceability.md).
-
 ## Code quality policy
 
 - Keep the strict TypeScript options in `tsconfig.json`; do not weaken compiler

@@ -24,7 +24,11 @@ Read `docs/engineering/implementation-workflow.md`, `docs/engineering/implementa
 1. Read
    the [mandatory implementation workflow](../../../docs/engineering/implementation-workflow.md),
    [the canonical traceability policy](../../../docs/engineering/implementation-traceability.md),
-   the record index, template, and applicable `AGENTS.md` instructions.
+   the record index, template, and applicable `AGENTS.md` instructions. Work on
+   a dedicated branch from the updated base, never directly on `main`; obtain
+   independent plan review before implementation and independent PR review of
+   the actual diff, reviewed HEAD/base and required CI before leaving the PR
+   open for manual owner merge. Never auto-merge or bypass hooks.
 2. Allocate the next unused repository-local `IMP-###` identifier. Create or
    update the record, including its concrete Validation Plan and mandatory
    workflow checklist, and one concise linked `CHANGELOG.md` `[Unreleased]`
